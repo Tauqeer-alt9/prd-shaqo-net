@@ -1,0 +1,109 @@
+{
+  "users": [
+    {
+      "id": "mock-1",
+      "name": "Updated Test User",
+      "email": "q@gmail.com",
+      "password": "123",
+      "role": "Senior Project Manager",
+      "location": "Lagos, Nigeria",
+      "avatarUrl": "https://i.pravatar.cc/300?u=amina",
+      "skills": [
+        "AGILE",
+        "STRATEGIC PLANNING",
+        "TEAM LEADERSHIP",
+        "RISK MGMT"
+      ],
+      "cvName": "Amina_CV_2024.pdf",
+      "cvDate": "Updated 2 days ago"
+    },
+    {
+      "id": "user-1778495164619",
+      "name": "Test User",
+      "email": "test@example.com",
+      "password": "password123",
+      "created_at": "2026-05-11T10:26:04.619Z"
+    },
+    {
+      "id": "user-1778495217557",
+      "name": "Test User",
+      "email": "test_unique_99@example.com",
+      "password": "password123",
+      "created_at": "2026-05-11T10:26:57.557Z"
+    },
+    {
+      "id": "user-1778496170805",
+      "name": "Auditor",
+      "email": "audit_fresh@gmail.com",
+      "password": "123",
+      "created_at": "2026-05-11T10:42:50.805Z"
+    },
+    {
+      "id": "user-1778496220347",
+      "name": "Auditor",
+      "email": "audit_final_test@gmail.com",
+      "password": "Password123!",
+      "created_at": "2026-05-11T10:43:40.347Z"
+    },
+    {
+      "id": "user-1778498743217",
+      "name": "Test User",
+      "email": "newtestuser1@example.com",
+      "password": "password123",
+      "created_at": "2026-05-11T11:25:43.217Z"
+    },
+    {
+      "id": "user-1778499862394",
+      "name": "Test User",
+      "email": "testuser@example.com",
+      "password": "Password123!",
+      "created_at": "2026-05-11T11:44:22.394Z"
+    },
+    {
+      "id": "user-1778333279610",
+      "name": "Test User One",
+      "email": "testuser1@shaqonet.com",
+      "password": "Password123!",
+      "created_at": "2026-05-09T13:27:59.610Z"
+    }
+  ],
+  "tenders": [
+    {
+      "id": "t-1",
+      "type": "PRIVATE SECTOR",
+      "status": "OPEN",
+      "title": "Supply of Renewable Energy Solar Panels - Phase II",
+      "company": "Lumina Power Solutions",
+      "location": "Nairobi, Kenya",
+      "description": "Request for proposals for the bulk supply and installation of high-efficiency monocrystalline solar panels for urban residential developments across the East African region.",
+      "postedDate": "Oct 12, 2023",
+      "deadline": "Nov 25, 2023",
+      "category": "Energy & Power"
+    },
+    {
+      "id": "t-2",
+      "type": "NGO",
+      "status": "OPEN",
+      "title": "Water Sanitation & Hygiene (WASH) Project Equipment",
+      "company": "Global Health Initiative",
+      "location": "Lagos, Nigeria",
+      "description": "Seeking qualified vendors for the provision of industrial water pumps, filtration systems, and community-level sanitation units for rural outreach programs in Nigeria.",
+      "postedDate": "Oct 15, 2023",
+      "deadline": "Nov 05, 2023",
+      "category": "Healthcare / NGO",
+      "bookmarked": true
+    },
+    {
+      "id": "t-3",
+      "type": "GOVERNMENT",
+      "status": "OPEN",
+      "title": "Digital Transformation Infrastructure Project",
+      "company": "Ministry of ICT",
+      "location": "Kigali, Rwanda",
+      "description": "Nationwide procurement of networking equipment, servers, and cybersecurity solutions for government agencies.",
+      "postedDate": "Oct 20, 2023",
+      "deadline": "Dec 10, 2023",
+      "category": "Technology"
+    }
+  ]
+}

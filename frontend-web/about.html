@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>About WorkMate Pro - Institutional Intelligence</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-body text-on-surface bg-background overflow-x-hidden max-w-full">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header h-20 flex items-center justify-between px-4 md:px-20">
+        <a href="landing.html" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 bg-primary rounded-none flex items-center justify-center group-hover:opacity-80 transition-opacity">
+                <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">work</span>
+            </div>
+            <h2 class="text-xl font-bold tracking-tight text-on-surface group-hover:text-primary transition-colors">WorkMate Pro</h2>
+        </a>
+        
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="landing.html" class="hover:text-primary transition-colors">Home</a>
+            <a href="features.html" class="hover:text-primary transition-colors">Features</a>
+            <a href="about.html" class="text-primary font-bold">About Us</a>
+            <a href="jobs.html" class="hover:text-primary transition-colors">Explore Jobs</a>
+            <a href="tenders.html" class="hover:text-primary transition-colors">Tenders</a>
+            <a href="marketplace.html" class="hover:text-primary transition-colors">Marketplace</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <a href="login.html" class="text-sm font-semibold hover:text-primary transition-colors">Sign In</a>
+            <a href="signup.html" class="px-4 md:px-6 py-2.5 bg-primary text-white border-2 border-on-surface rounded-none text-[10px] md:text-xs font-black uppercase tracking-widest box_shadow-sm hover:translate-y-[-2px] transition-all">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-40 pb-20 px-8 md:px-20 bg-surface-container-lowest border-b-4 border-on-surface">
+        <div class="container mx-auto">
+            <div class="max-w-4xl">
+                <span class="inline-block px-4 py-1.5 bg-primary/10 text-primary border-2 border-primary rounded-none text-xs font-black tracking-widest uppercase mb-6 animate-slide-in">Our Mission</span>
+                <h1 class="text-5xl md:text-8xl font-h1 font-black leading-none mb-8 uppercase tracking-tighter animate-slide-in">
+                    We Build <span class="text-primary italic">Systems</span> For Success.
+                </h1>
+                <p class="text-xl md:text-2xl font-medium text-on-surface max-w-2xl leading-tight border-l-8 border-primary pl-8 animate-slide-in" style="animation-delay: 0.1s;">
+                    WorkMate Pro was born out of a single realization: the traditional career market is broken. We've replaced noise with intelligence and placeholders with precision.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Philosophy -->
+    <section class="py-32 px-8 md:px-20">
+        <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-4xl md:text-6xl font-h1 font-black mb-12 uppercase tracking-tighter">The Institutional Standard.</h2>
+                <div class="space-y-12">
+                    <div class="flex gap-8">
+                        <div class="shrink-0 w-12 h-12 bg-on-surface text-white flex items-center justify-center font-black text-xl">01</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2 uppercase tracking-tight">Zero-Noise Intelligence</h4>
+                            <p class="text-on-surface-variant leading-relaxed">We don't do social feeds. We do data. Our platform is a clean, focused environment designed for high-stakes decision making.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8">
+                        <div class="shrink-0 w-12 h-12 bg-on-surface text-white flex items-center justify-center font-black text-xl">02</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2 uppercase tracking-tight">Verified Opportunities</h4>
+                            <p class="text-on-surface-variant leading-relaxed">Every tender and job listing is pre-validated through our analytical layer to ensure value and authenticity.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8">
+                        <div class="shrink-0 w-12 h-12 bg-on-surface text-white flex items-center justify-center font-black text-xl">03</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2 uppercase tracking-tight">Radical Transparency</h4>
+                            <p class="text-on-surface-variant leading-relaxed">We provide you with the same competitive intelligence that firms use. Know your fit before you even apply.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="assets/img/office.png" alt="Our Workspace" class="w-full border-4 border-on-surface boxy-shadow">
+                <div class="absolute -bottom-10 -right-10 bg-primary p-10 border-4 border-on-surface boxy-shadow text-white animate-float">
+                    <p class="text-6xl font-black mb-2">2026</p>
+                    <p class="font-bold uppercase tracking-widest text-xs">Foundation Year</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team / Vision -->
+    <section class="py-32 px-8 md:px-20 bg-on-surface text-white overflow-hidden relative">
+        <div class="container mx-auto relative z-10">
+            <div class="max-w-3xl">
+                <h2 class="text-5xl md:text-7xl font-h1 font-black mb-12 uppercase tracking-tighter leading-none">Engineering the Future of Professional Mobility.</h2>
+                <p class="text-xl md:text-2xl text-slate-400 leading-relaxed mb-16">
+                    Our team consists of industry veterans from infrastructure, finance, and software engineering. We didn't just build a website; we built a professional operating system.
+                </p>
+                <div class="grid grid-cols-2 gap-12">
+                    <div>
+                        <p class="text-5xl font-black text-primary mb-2">99.8%</p>
+                        <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Uptime Reliability</p>
+                    </div>
+                    <div>
+                        <p class="text-5xl font-black text-primary mb-2">256-bit</p>
+                        <p class="text-xs font-bold uppercase tracking-widest text-slate-500">AES Encryption</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative Grid -->
+        <div class="absolute right-0 top-0 w-1/2 h-full opacity-10 pointer-events-none">
+            <div class="grid grid-cols-10 h-full w-full">
+                <div class="border-l border-white h-full"></div>
+                <div class="border-l border-white h-full"></div>
+                <div class="border-l border-white h-full"></div>
+                <div class="border-l border-white h-full"></div>
+                <div class="border-l border-white h-full"></div>
+                <div class="border-l border-white h-full"></div>
+                <div class="border-l border-white h-full"></div>
+                <div class="border-l border-white h-full"></div>
+                <div class="border-l border-white h-full"></div>
+                <div class="border-l border-white h-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t-4 border-on-surface py-20 px-8 md:px-20">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-8 h-8 bg-primary rounded-none flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1;">work</span>
+                    </div>
+                    <h2 class="text-lg font-bold tracking-tight text-on-surface uppercase">WorkMate Pro</h2>
+                </div>
+                <p class="text-on-surface-variant max-w-sm mb-8">The institutional standard for professional intelligence. Built for the elite, verified by data.</p>
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 rounded-none bg-white border-2 border-on-surface flex items-center justify-center cursor-pointer hover:bg-primary hover:text-white transition-all">
+                        <span class="material-symbols-outlined text-lg">public</span>
+                    </div>
+                    <div class="w-10 h-10 rounded-none bg-white border-2 border-on-surface flex items-center justify-center cursor-pointer hover:bg-primary hover:text-white transition-all">
+                        <span class="material-symbols-outlined text-lg">mail</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-black mb-6 uppercase text-xs tracking-widest text-slate-400">Navigation</h4>
+                <ul class="space-y-4 text-sm font-bold uppercase tracking-tight">
+                    <li><a href="landing.html" class="hover:text-primary transition-colors">Home</a></li>
+                    <li><a href="jobs.html" class="hover:text-primary transition-colors">Jobs</a></li>
+                    <li><a href="tenders.html" class="hover:text-primary transition-colors">Tenders</a></li>
+                    <li><a href="marketplace.html" class="hover:text-primary transition-colors">Marketplace</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-black mb-6 uppercase text-xs tracking-widest text-slate-400">Company</h4>
+                <ul class="space-y-4 text-sm font-bold uppercase tracking-tight">
+                    <li><a href="about.html" class="text-primary">About Us</a></li>
+                    <li><a href="features.html" class="hover:text-primary transition-colors">Features</a></li>
+                    <li><a href="features.html" class="hover:text-primary transition-colors">Privacy</a></li>
+                    <li><a href="features.html" class="hover:text-primary transition-colors">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-20 pt-8 border-t-2 border-on-surface text-center text-[10px] font-black text-on-surface-variant tracking-[0.2em] uppercase">
+            © 2026 WorkMate Pro Intelligence Systems // Built for the next era of work.
+        </div>
+    </footer>
+
+</body>
+</html>

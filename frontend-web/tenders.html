@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com\?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+    
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+                <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
+
+<!-- Main Content Canvas -->
+<main class="ml-0 lg:mr-80 min-h-screen flex flex-col pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-4 md:px-lg glass-header">
+<a href="landing.html" class="flex items-center gap-4 group"><div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors"><span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span></div><div><h2 class="font-h2 text-xl font-black text-on-surface uppercase tracking-tighter leading-none group-hover:text-primary transition-colors">WorkMate Pro</h2></div></a>
+
+<nav class="hidden xl:flex items-center gap-1 mx-auto">
+<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="index.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-body-sm whitespace-nowrap">Dashboard</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="jobs.html">
+<span class="material-symbols-outlined text-[20px]">work</span>
+<span class="text-body-sm whitespace-nowrap">Explore Jobs</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-none text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:bg-primary-container transition-colors duration-200" href="tenders.html">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">request_quote</span>
+<span class="text-body-sm whitespace-nowrap">Tenders</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="marketplace.html">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span class="text-body-sm whitespace-nowrap">Marketplace</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="applications.html">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+<span class="text-body-sm whitespace-nowrap">Applications</span>
+</a>
+</nav>
+
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-low px-sm py-1.5 rounded-none border-2 border-on-surface w-full max-w-[200px] boxy-shadow-sm">
+<span class="material-symbols-outlined text-outline text-body-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-outline" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-2 md:gap-sm">
+<button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
+<img alt="User profile" data-alt="Professional profile illustration" src="assets/img/profile_icon.jpg"/>
+</a>
+</div>
+</div>
+</header>
+<!-- Tenders Workspace -->
+<main class="ml-0 pt-24 min-h-screen bg-background pb-32 flex flex-col">
+<section class="p-4 md:p-lg flex flex-col gap-8 md:gap-lg">
+<!-- Smart Filter Chips -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h1 class="font-h1 text-2xl md:text-h1 text-on-surface font-black uppercase tracking-tighter">Analytical Workspace</h1>
+<button class="md:hidden flex items-center gap-xs px-3 py-1.5 bg-surface border-2 border-on-surface rounded-none text-xs font-black uppercase tracking-widest boxy-shadow-sm">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+Sort
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-sm">
+<span class="hidden md:inline font-label-caps text-label-caps text-on-surface-variant mr-xs">FILTERS:</span>
+<div class="flex items-center gap-xs px-sm py-1.5 bg-primary text-on-primary rounded-none font-body-sm text-xs cursor-pointer border-2 border-on-surface boxy-shadow-sm">
+<span>Status: Open</span>
+<span class="material-symbols-outlined text-sm">close</span>
+</div>
+<div class="flex items-center gap-xs px-sm py-1.5 bg-surface border-2 border-on-surface rounded-none font-body-sm text-xs cursor-pointer boxy-shadow-sm">
+<span>Value: &gt; $500k</span>
+<span class="material-symbols-outlined text-sm">close</span>
+</div>
+<div class="hidden sm:flex items-center gap-xs px-sm py-1.5 bg-surface border-2 border-on-surface rounded-none font-body-sm text-xs cursor-pointer boxy-shadow-sm">
+<span>Sector: Infra</span>
+<span class="material-symbols-outlined text-sm">close</span>
+</div>
+<button class="flex items-center gap-xs px-sm py-1.5 text-primary font-black uppercase text-[10px] tracking-widest">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>Add Filter</span>
+</button>
+</div>
+</div>
+<!-- Financial Terminal Table (Desktop) / Cards (Mobile) -->
+<div class="bg-surface rounded-none border-2 border-on-surface overflow-hidden flex flex-col flex-1 boxy-shadow">
+<div class="hidden md:block overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b-2 border-on-surface">
+<tr>
+<th class="p-md font-black uppercase text-[10px] tracking-widest text-on-surface-variant">ID</th>
+<th class="p-md font-black uppercase text-[10px] tracking-widest text-on-surface-variant">Tender Title</th>
+<th class="p-md font-black uppercase text-[10px] tracking-widest text-on-surface-variant">Issuer</th>
+<th class="p-md font-black uppercase text-[10px] tracking-widest text-on-surface-variant text-right">Value (USD)</th>
+<th class="p-md font-black uppercase text-[10px] tracking-widest text-on-surface-variant">Risk Score</th>
+<th class="p-md font-black uppercase text-[10px] tracking-widest text-on-surface-variant">Deadline</th>
+<th class="p-md font-black uppercase text-[10px] tracking-widest text-on-surface-variant text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-2 divide-on-surface/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-md font-stats-tabular text-xs font-bold text-on-surface-variant">#TND-9042</td>
+<td class="p-md font-body-md font-black text-primary uppercase tracking-tight">Smart City Grid Expansion Phase II</td>
+<td class="p-md font-body-sm font-medium">Metropolitan Dev. Auth.</td>
+<td class="p-md font-stats-tabular text-on-surface font-black text-right">1,240,000.00</td>
+<td class="p-md">
+<div class="flex items-center gap-xs">
+<div class="w-16 h-2 bg-surface-container rounded-none border border-on-surface overflow-hidden">
+<div class="w-4/5 h-full bg-primary"></div>
+</div>
+<span class="font-black text-[10px] uppercase text-primary">Low</span>
+</div>
+</td>
+<td class="p-md font-stats-tabular text-on-surface font-bold">12 Oct 2023</td>
+<td class="p-md text-center">
+<button class="p-2 hover:bg-primary/10 rounded-none border-2 border-transparent hover:border-on-surface transition-all">
+<span class="material-symbols-outlined text-primary">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group bg-surface-container-low/20">
+<td class="p-md font-stats-tabular text-xs font-bold text-on-surface-variant">#TND-1108</td>
+<td class="p-md font-body-md font-black text-primary uppercase tracking-tight">Cloud Infrastructure Modernization</td>
+<td class="p-md font-body-sm font-medium">Federal Digital Bureau</td>
+<td class="p-md font-stats-tabular text-on-surface font-black text-right">8,900,000.00</td>
+<td class="p-md">
+<div class="flex items-center gap-xs">
+<div class="w-16 h-2 bg-surface-container rounded-none border border-on-surface overflow-hidden">
+<div class="w-1/3 h-full bg-on-tertiary-container"></div>
+</div>
+<span class="font-black text-[10px] uppercase text-on-tertiary-container">High</span>
+</div>
+</td>
+<td class="p-md font-stats-tabular text-on-error font-black">24h Left</td>
+<td class="p-md text-center">
+<button class="p-2 hover:bg-primary/10 rounded-none border-2 border-transparent hover:border-on-surface transition-all">
+<span class="material-symbols-outlined text-primary">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- Mobile Card View -->
+<div class="md:hidden flex flex-col divide-y-2 divide-on-surface/10">
+<!-- Card 1 -->
+<div class="p-4 bg-surface active:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-black text-on-surface-variant bg-surface-container px-2 py-0.5 border border-on-surface">#TND-9042</span>
+<span class="text-xs font-black text-primary uppercase tracking-widest">12 Oct 2023</span>
+</div>
+<h3 class="font-black text-lg text-on-surface uppercase tracking-tighter leading-tight mb-2">Smart City Grid Expansion Phase II</h3>
+<p class="text-body-sm text-on-surface-variant mb-4">Issuer: Metropolitan Dev. Auth.</p>
+<div class="flex items-end justify-between">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-black uppercase text-on-surface-variant">Value (USD)</span>
+<span class="text-xl font-black text-primary">1,240,000.00</span>
+</div>
+<button class="bg-primary text-on-primary border-2 border-on-surface p-2 boxy-shadow-sm active:translate-y-1 transition-transform">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-4 bg-surface active:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-black text-on-surface-variant bg-surface-container px-2 py-0.5 border border-on-surface">#TND-1108</span>
+<span class="text-xs font-black text-on-error uppercase tracking-widest">24h Left</span>
+</div>
+<h3 class="font-black text-lg text-on-surface uppercase tracking-tighter leading-tight mb-2">Cloud Infrastructure Modernization</h3>
+<p class="text-body-sm text-on-surface-variant mb-4">Issuer: Federal Digital Bureau</p>
+<div class="flex items-end justify-between">
+<div class="flex flex-col gap-1">
+<span class="text-[10px] font-black uppercase text-on-surface-variant">Value (USD)</span>
+<span class="text-xl font-black text-primary">8,900,000.00</span>
+</div>
+<button class="bg-primary text-on-primary border-2 border-on-surface p-2 boxy-shadow-sm active:translate-y-1 transition-transform">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Comparison Drawer (Minimized) -->
+<div class="mt-auto border-t-2 border-on-surface bg-surface-container p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-md w-full">
+<span class="font-black text-[10px] uppercase tracking-widest text-primary">Comparison Drawer</span>
+<div class="flex flex-wrap gap-2">
+<div class="bg-surface border-2 border-on-surface px-sm py-1 rounded-none flex items-center gap-xs text-[10px] font-black uppercase boxy-shadow-sm">
+<span>#TND-9042</span>
+<span class="material-symbols-outlined text-xs">close</span>
+</div>
+<div class="bg-surface border-2 border-on-surface px-sm py-1 rounded-none flex items-center gap-xs text-[10px] font-black uppercase boxy-shadow-sm">
+<span>#TND-1108</span>
+<span class="material-symbols-outlined text-xs">close</span>
+</div>
+</div>
+</div>
+<button class="w-full md:w-auto bg-primary text-on-primary border-2 border-on-surface px-6 py-2 rounded-none font-black uppercase tracking-widest text-[10px] boxy-shadow-sm hover:translate-y-[-2px] transition-all">Compare Selected (2)</button>
+</div>
+</div>
+<!-- Urgent Alerts / Intelligence -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<div class="bg-white p-md border border-outline-variant rounded-none flex flex-col gap-xs">
+<div class="flex items-center gap-xs text-on-tertiary-container">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-label-caps text-label-caps">URGENT ALERT</span>
+</div>
+<h4 class="font-body-md font-bold text-on-surface">Budget Reallocation</h4>
+<p class="font-body-sm text-on-surface-variant">Metropolitan Dev. Auth. has reduced capital expenditure for Q4. Expect tender shifts.</p>
+</div>
+<div class="bg-white p-md border border-outline-variant rounded-none flex flex-col gap-xs">
+<div class="flex items-center gap-xs text-secondary">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-caps text-label-caps">MARKET TREND</span>
+</div>
+<h4 class="font-body-md font-bold text-on-surface">Green Tech Priority</h4>
+<p class="font-body-sm text-on-surface-variant">Federal mandates now offer 15% weighted advantage for ESG compliant bids.</p>
+</div>
+<div class="bg-white p-md border border-outline-variant rounded-none flex flex-col gap-xs">
+<div class="flex items-center gap-xs text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span class="font-label-caps text-label-caps">AI INSIGHT</span>
+</div>
+<h4 class="font-body-md font-bold text-on-surface">Bid Win Probability</h4>
+<p class="font-body-sm text-on-surface-variant">Historical data suggests 78% success rate for your profile on Infrastructure tenders.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Intelligence Panel (Right Sidebar) -->
+<aside class="hidden lg:flex fixed right-0 top-0 h-full w-80 z-30 flex flex-col p-md bg-surface-container-low dark:bg-surface-container border-l-2 border-on-surface overflow-y-auto pt-20">
+<div class="mb-lg">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-1">Intelligence Panel</h2>
+<p class="font-body-sm text-body-sm text-on-surface">Context Layer &amp; Market Analytics</p>
+</div>
+<div class="flex flex-col gap-lg">
+<!-- Intelligence Section: Recommendations -->
+<section class="flex flex-col gap-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+<div class="flex items-center gap-sm text-primary">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="font-body-md font-bold">Recommendations</span>
+</div>
+<span class="text-xs bg-primary-container text-white px-2 py-0.5 rounded-none">New</span>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="p-sm bg-white border-2 border-on-surface rounded-none hover:bg-surface-container-high transition-colors cursor-pointer group boxy-shadow-sm">
+<p class="text-xs font-label-caps text-on-surface-variant mb-1">HIGH MATCH</p>
+<h5 class="font-body-sm font-bold text-primary group-hover:underline">Cyber-Defense Cluster</h5>
+<p class="text-xs text-on-surface-variant mt-1">$4.2M • Security Sector</p>
+</div>
+<div class="p-sm bg-white border-2 border-on-surface rounded-none hover:bg-surface-container-high transition-colors cursor-pointer group boxy-shadow-sm">
+<p class="text-xs font-label-caps text-on-surface-variant mb-1">STRATEGIC</p>
+<h5 class="font-body-sm font-bold text-primary group-hover:underline">Airport Logistics AI</h5>
+<p class="text-xs text-on-surface-variant mt-1">$2.1M • Aviation</p>
+</div>
+</div>
+</section>
+<!-- Intelligence Section: Alerts -->
+<section class="flex flex-col gap-md">
+<div class="flex items-center gap-sm text-primary">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-body-md font-bold">Market Alerts</span>
+</div>
+<div class="space-y-4">
+<div class="flex gap-sm">
+<div class="w-1 bg-on-tertiary-container rounded-none"></div>
+<div>
+<p class="font-body-sm font-semibold">Tender Deadline Advanced</p>
+<p class="text-xs text-on-surface-variant">#TND-1108 moved to Oct 12.</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<div class="w-1 bg-secondary rounded-none"></div>
+<div>
+<p class="font-body-sm font-semibold">New Competitor Entry</p>
+<p class="text-xs text-on-surface-variant">Global-Infra Ltd just viewed 3 tenders in your watchlist.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Intelligence Section: Insights -->
+<section class="flex flex-col gap-md">
+<div class="flex items-center gap-sm text-primary">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md font-bold">Insights</span>
+</div>
+<div class="bg-surface p-md rounded-none border border-outline-variant">
+<div class="flex justify-between items-end mb-sm">
+<div class="flex flex-col">
+<span class="text-xs font-label-caps text-on-surface-variant">AVG. BID SUCCESS</span>
+<span class="text-h3 font-h3 text-primary">64.2%</span>
+</div>
+<span class="text-secondary text-xs font-stats-tabular">+4.2%</span>
+</div>
+<div class="w-full h-12 bg-surface-container-high rounded-none relative overflow-hidden">
+<!-- Mockup sparkline using SVG -->
+<svg class="absolute inset-0 w-full h-full" viewbox="0 0 200 40">
+<path d="M0 35 L20 30 L40 32 L60 20 L80 25 L100 15 L120 18 L140 10 L160 12 L180 5 L200 8" fill="none" stroke="#1a146b" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</section>
+</div>
+<div class="mt-auto pt-lg border-t border-outline-variant">
+<button class="w-full py-md bg-primary text-on-primary border-2 border-on-surface font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] transition-all flex items-center justify-center gap-sm btn-pop">
+<span class="material-symbols-outlined">download</span>
+<span>Export Market Report</span>
+</button>
+</div>
+</aside>
+<!-- Mobile Bottom Navigation -->
+<nav class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface border-t-4 border-on-surface flex justify-around items-center h-16 safe-area-pb boxy-shadow">
+<a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
+</a>
+<a href="jobs.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">work</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Jobs</span>
+</a>
+<a href="tenders.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">request_quote</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Tenders</span>
+</a>
+<a href="marketplace.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Market</span>
+</a>
+<a href="applications.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Apps</span>
+</a>
+</nav>
+
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-6 lg:bottom-10 lg:right-10 z-50">
+<button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow hover:translate-y-[-4px] transition-all btn-pop group">
+<span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
+</button>
+</div>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

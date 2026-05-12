@@ -1,0 +1,55 @@
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-slide-in { animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+.boxy-shadow { box-shadow: 6px 6px 0px 0px #0F172A; transition: all 0.2s ease; }
+.boxy-shadow-sm { box-shadow: 4px 4px 0px 0px #0F172A; transition: all 0.2s ease; }
+
+/* Brutalist Shadow Inversion for Dark Mode */
+.dark .boxy-shadow { box-shadow: 6px 6px 0px 0px #ffffff; }
+.dark .boxy-shadow-sm { box-shadow: 4px 4px 0px 0px #ffffff; }
+
+.boxy-shadow-hover:hover, .boxy-shadow:hover, .boxy-shadow-sm:hover { 
+    box-shadow: 10px 10px 0px 0px #0D9488 !important; 
+    transform: translate(-4px, -4px); 
+}
+
+.btn-pop {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btn-pop::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: #0D9488;
+    z-index: -1;
+    transition: height 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btn-pop:hover::after {
+    height: 100%;
+}
+.btn-pop:hover, .btn-pop:active {
+    color: white !important;
+}
+
+.glass-header { 
+    background: rgba(255, 255, 255, 0.95); 
+    border-bottom: 2px solid #0F172A; 
+    transition: all 0.3s ease; 
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>WorkMate Pro - Create Account</title>
+    <script src="https://cdn.tailwindcss.com\?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+                    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-body text-on-surface bg-surface-container-low min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header h-20 flex items-center justify-between px-8 md:px-20">
+        <a href="landing.html" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 bg-primary border-2 border-on-surface flex items-center justify-center group-hover:bg-on-surface transition-colors">
+                <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">work</span>
+            </div>
+            <h2 class="text-xl font-black tracking-tighter text-on-surface uppercase group-hover:text-primary transition-colors">WorkMate Pro</h2>
+        </a>
+        <div class="flex items-center gap-4">
+            <span class="text-xs font-black uppercase tracking-widest text-secondary hidden md:block">Already registered?</span>
+            <a href="login.html" class="px-6 py-2.5 bg-on-surface text-white text-xs font-black uppercase tracking-widest hover:bg-primary transition-colors">Sign In</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-center justify-center pt-32 pb-20 px-8">
+        <div class="w-full max-w-2xl bg-white border-4 border-on-surface p-10 boxy-shadow">
+            <div class="mb-10">
+                <h1 class="text-4xl font-black uppercase tracking-tighter mb-2">Initialize Account</h1>
+                <p class="text-on-surface-variant font-medium">Join the intelligence-first career infrastructure.</p>
+            </div>
+
+            <form action="index.html" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-2">Full Identity</label>
+                        <input type="text" required class="w-full border-2 border-on-surface p-4 text-sm font-medium bg-surface focus:bg-white transition-all" placeholder="Alexander Sterling">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-2">Professional Email</label>
+                        <input type="email" required class="w-full border-2 border-on-surface p-4 text-sm font-medium bg-surface focus:bg-white transition-all" placeholder="name@firm.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-2">Secure Password</label>
+                        <input type="password" required class="w-full border-2 border-on-surface p-4 text-sm font-medium bg-surface focus:bg-white transition-all" placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-2">Primary Domain</label>
+                        <select class="w-full border-2 border-on-surface p-4 text-sm font-medium bg-surface focus:bg-white transition-all">
+                            <option>Product & Design</option>
+                            <option>Engineering & Infrastructure</option>
+                            <option>Financial Intelligence</option>
+                            <option>Legal & Compliance</option>
+                            <option>Executive Leadership</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-2">Intelligence Stream Preference</label>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                            <button type="button" class="px-2 py-3 border-2 border-on-surface text-[10px] font-black uppercase bg-primary text-white btn-pop">Jobs Focus</button>
+                            <button type="button" class="px-2 py-3 border-2 border-on-surface text-[10px] font-black uppercase hover:bg-primary hover:text-white transition-all">Tenders Focus</button>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-2">
+                        <label class="flex items-start gap-3 cursor-pointer group">
+                            <input type="checkbox" required class="mt-1 border-2 border-on-surface text-primary focus:ring-0 w-4 h-4 rounded-none">
+                            <span class="text-[10px] font-black uppercase tracking-widest leading-relaxed">I consent to institutional terms of service and professional data protocols.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 pt-4">
+                    <button type="submit" class="w-full py-5 bg-primary text-white border-4 border-on-surface font-black uppercase tracking-widest text-xl boxy-shadow-sm transition-all btn-pop">
+                        Create Professional Profile
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-10 text-center">
+                <p class="text-[10px] font-black uppercase tracking-widest text-secondary">By creating an account, you agree to our <a href="#" class="text-primary hover:underline">Privacy Charter</a>.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-8 md:px-20 border-t-4 border-on-surface flex flex-col lg:flex-row justify-between items-center gap-8 bg-white">
+        <p class="font-black uppercase tracking-widest text-sm">© 2026 WorkMate Pro Systems</p>
+        <div class="flex gap-8 font-black uppercase tracking-widest text-xs text-secondary">
+            <a href="features.html" class="hover:text-primary">Operational Status: Clear</a>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
