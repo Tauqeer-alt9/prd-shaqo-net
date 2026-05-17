@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 
                 <link rel="stylesheet" href="style.css">
+    <script src="guard.js"></script>
 </head>
 <body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
 
@@ -52,6 +53,9 @@
 </button>
 <button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
 <span class="material-symbols-outlined">settings</span>
+</button>
+<button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
+<span class="material-symbols-outlined">logout</span>
 </button>
 <a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
 <img alt="User profile" data-alt="Professional profile illustration" src="assets/img/profile_icon.jpg"/>
@@ -107,8 +111,9 @@
 </button>
 </div>
 </aside>
-<!-- Mobile Bottom Navigation -->
-<nav class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface border-t-4 border-on-surface flex justify-around items-center h-16 safe-area-pb boxy-shadow">
+<!-- Mobile Top Navigation -->
+<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-on-surface flex justify-around items-center h-16 boxy-shadow">
+
 <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
 <span class="material-symbols-outlined text-[20px]">dashboard</span>
 <span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
@@ -132,7 +137,7 @@
 </nav>
 
 <!<!-- Main Content Canvas -->
-<main class="ml-0 lg:mr-80 pt-20 md:h-screen flex flex-col md:flex-row bg-surface overflow-x-hidden md:overflow-hidden">
+<main class="ml-0 lg:mr-80 pt-36 lg:pt-20 md:h-screen flex flex-col md:flex-row bg-surface overflow-x-hidden md:overflow-hidden">
     
     <!-- Left: Job List -->
     <section class="w-full md:w-[380px] md:h-full flex flex-col border-b-4 md:border-b-0 md:border-r-4 border-on-surface bg-surface-container-low shrink-0">
@@ -145,29 +150,34 @@
         <!-- List Content -->
         <div class="flex-1 md:overflow-y-auto no-scrollbar p-4 space-y-4">
             <!-- Job Card Active -->
-            <div class="p-4 bg-surface border-2 border-on-surface boxy-shadow-sm ring-4 ring-primary/20 cursor-pointer">
-                <div class="flex justify-between items-start mb-2">
-                    <div class="w-10 h-10 border-2 border-on-surface flex items-center justify-center bg-primary-container">
-                        <img src="assets/img/logo.png" class="w-full h-full object-cover">
+            <div class="animate-slide-in">
+                <div class="p-4 bg-surface border-2 border-on-surface boxy-shadow-sm ring-4 ring-primary/20 cursor-pointer">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="w-10 h-10 border-2 border-on-surface flex items-center justify-center bg-primary-container">
+                            <img src="assets/img/logo.png" class="w-full h-full object-cover">
+                        </div>
+                        <span class="text-primary font-black text-[9px] uppercase tracking-widest bg-primary/10 px-2 py-0.5 border border-primary">SELECTED</span>
                     </div>
-                    <span class="text-primary font-black text-[9px] uppercase tracking-widest bg-primary/10 px-2 py-0.5 border border-primary">SELECTED</span>
+                    <h4 class="font-black text-base text-primary uppercase tracking-tight leading-none mb-1">Senior Product Architect</h4>
+                    <p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-tight">Stratis Global • London</p>
                 </div>
-                <h4 class="font-black text-base text-primary uppercase tracking-tight leading-none mb-1">Senior Product Architect</h4>
-                <p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-tight">Stratis Global • London</p>
             </div>
 
             <!-- Job Card 2 -->
-            <div class="p-4 bg-surface border-2 border-on-surface hover:translate-y-[-2px] transition-all cursor-pointer group">
-                <div class="flex justify-between items-start mb-2">
-                    <div class="w-10 h-10 border-2 border-on-surface flex items-center justify-center">
-                        <span class="material-symbols-outlined text-outline">rocket_launch</span>
+            <div class="animate-slide-in" style="animation-delay: 0.1s;">
+                <div class="p-4 bg-surface border-2 border-on-surface hover:translate-y-[-2px] transition-all cursor-pointer group boxy-shadow-sm">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="w-10 h-10 border-2 border-on-surface flex items-center justify-center">
+                            <span class="material-symbols-outlined text-outline">rocket_launch</span>
+                        </div>
+                        <span class="text-on-surface-variant font-black text-[9px] uppercase tracking-widest">2D AGO</span>
                     </div>
-                    <span class="text-on-surface-variant font-black text-[9px] uppercase tracking-widest">2D AGO</span>
+                    <h4 class="font-black text-base text-on-surface group-hover:text-primary transition-colors uppercase tracking-tight leading-none mb-1">Lead UX Strategist</h4>
+                    <p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-tight">Veridia Systems • NYC</p>
                 </div>
-                <h4 class="font-black text-base text-on-surface group-hover:text-primary transition-colors uppercase tracking-tight leading-none mb-1">Lead UX Strategist</h4>
-                <p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-tight">Veridia Systems • NYC</p>
             </div>
         </div>
+
     </section>
 
     <!-- Right: Detailed Intelligence -->
@@ -247,11 +257,12 @@
 </main>
 
 <!-- Floating Action Button -->
-<div class="fixed bottom-24 right-6 lg:bottom-10 lg:right-10 z-50">
-<button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow hover:translate-y-[-4px] transition-all btn-pop group pulse-primary">
+<div class="fixed bottom-24 right-6 lg:right-[340px] z-50">
+<button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow-sm hover:translate-y-[-4px] transition-all btn-pop group pulse-primary">
 <span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300">bolt</span>
 </button>
 </div>
+
 </body></html>
 l>
 

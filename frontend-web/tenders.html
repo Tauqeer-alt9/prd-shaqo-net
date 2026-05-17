@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
                 <link rel="stylesheet" href="style.css">
 
+    <script src="guard.js"></script>
 </head>
 <body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
 
@@ -55,6 +56,9 @@
 <button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
 <span class="material-symbols-outlined">settings</span>
 </button>
+<button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
+<span class="material-symbols-outlined">logout</span>
+</button>
 <a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
 <img alt="User profile" data-alt="Professional profile illustration" src="assets/img/profile_icon.jpg"/>
 </a>
@@ -62,7 +66,7 @@
 </div>
 </header>
 <!-- Tenders Workspace -->
-<main class="ml-0 pt-24 min-h-screen bg-background pb-32 flex flex-col">
+<main class="ml-0 pt-40 lg:pt-24 min-h-screen bg-background pb-32 flex flex-col">
 <section class="p-4 md:p-lg flex flex-col gap-8 md:gap-lg">
 <!-- Smart Filter Chips -->
 <div class="flex flex-col gap-4">
@@ -323,8 +327,9 @@ Sort
 </button>
 </div>
 </aside>
-<!-- Mobile Bottom Navigation -->
-<nav class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface border-t-4 border-on-surface flex justify-around items-center h-16 safe-area-pb boxy-shadow">
+<!-- Mobile Top Navigation -->
+<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-on-surface flex justify-around items-center h-16 boxy-shadow">
+
 <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
 <span class="material-symbols-outlined text-[20px]">dashboard</span>
 <span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
@@ -348,11 +353,12 @@ Sort
 </nav>
 
 <!-- Floating Action Button -->
-<div class="fixed bottom-24 right-6 lg:bottom-10 lg:right-10 z-50">
-<button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow hover:translate-y-[-4px] transition-all btn-pop group">
+<div class="fixed bottom-24 right-6 lg:right-[340px] z-50">
+<button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow-sm hover:translate-y-[-4px] transition-all btn-pop group">
 <span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
 </button>
 </div>
+
 </body></html>
 
 

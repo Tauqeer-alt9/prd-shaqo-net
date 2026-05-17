@@ -29,3 +29,17 @@ Thumbs.db
 
 # Brain (Antigravity internal)
 brain/
+
+# Python local files
+backend-flask/venv/
+backend-flask/__pycache__/
+backend-flask/backend.log
+backend-flask/employees.db
+*.pyc
+
+# Local Backups & Temp Helper Scripts
+profile_orig.html
+frontend-web/fix.py
+*orig*
+
+

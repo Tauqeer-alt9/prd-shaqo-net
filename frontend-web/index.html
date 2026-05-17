@@ -75,7 +75,7 @@
 <h1 class="font-h1 text-h1 text-primary">Good morning, Alexander.</h1>
 </div>
 <div class="flex gap-sm w-full md:w-auto">
-<button class="w-full md:w-auto px-md py-sm rounded-none border-2 border-on-surface bg-primary text-on-primary font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2 btn-pop">
+<button id="open-app-modal-btn" class="w-full md:w-auto px-md py-sm rounded-none border-2 border-on-surface bg-primary text-on-primary font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2 btn-pop">
 <span class="material-symbols-outlined text-body-md">add</span> New Application
 </button>
 </div>
@@ -311,6 +311,127 @@
 <span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
 </button>
 </div>
+    <!-- NEW APPLICATION MODAL (Neobrutalist Light Mode Style) -->
+    <div id="new-app-modal" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/60 backdrop-blur-sm hidden">
+        <div class="bg-white border-4 border-on-surface boxy-shadow-lg max-w-lg w-full p-8 rounded-none relative">
+            <button id="close-app-modal-btn" class="absolute top-4 right-4 text-on-surface hover:text-primary font-black text-2xl">&times;</button>
+            
+            <h2 class="text-2xl font-black uppercase tracking-tight mb-1 text-on-surface">Submit New Application</h2>
+            <p class="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-6 border-b-2 border-on-surface pb-3">Deploy your application pipeline sync'd directly to MySQL.</p>
+            
+            <form id="new-app-form" class="space-y-4">
+                <!-- Select Job -->
+                <div>
+                    <label class="block text-[10px] font-black uppercase tracking-widest text-on-surface mb-1.5">Select Active Vacancy</label>
+                    <select id="app-job-select" class="w-full bg-white border-2 border-on-surface text-xs font-black uppercase p-3 text-on-surface focus:border-primary focus:ring-0 focus:outline-none" required>
+                        <!-- Dynamic list -->
+                    </select>
+                </div>
+
+                <!-- Cover Letter -->
+                <div>
+                    <label class="block text-[10px] font-black uppercase tracking-widest text-on-surface mb-1.5">Cover Letter / Comments</label>
+                    <textarea id="app-cover-letter" rows="4" class="w-full bg-white border-2 border-on-surface text-xs font-semibold p-3 text-on-surface focus:border-primary focus:ring-0 focus:outline-none" placeholder="State your qualifications or professional summary..." required></textarea>
+                </div>
+
+                <div class="pt-4 flex items-center justify-end gap-3">
+                    <button type="button" id="cancel-app-modal-btn" class="px-5 py-2.5 border-2 border-on-surface text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-on-surface transition-all">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 bg-primary text-on-primary border-2 border-on-surface text-[10px] font-black uppercase tracking-widest boxy-shadow-sm hover:translate-y-[-2px] transition-all">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Dynamic AJAX Controller -->
+    <script>
+        (function() {
+            const API_BASE = `http://${window.location.hostname}:5000/api`;
+            const appModal = document.getElementById('new-app-modal');
+            const openAppModalBtn = document.getElementById('open-app-modal-btn');
+            const closeAppModalBtn = document.getElementById('close-app-modal-btn');
+            const cancelAppModalBtn = document.getElementById('cancel-app-modal-btn');
+            const appForm = document.getElementById('new-app-form');
+            const jobSelect = document.getElementById('app-job-select');
+
+            let localUser = JSON.parse(localStorage.getItem('user'));
+
+            if (openAppModalBtn) {
+                openAppModalBtn.addEventListener('click', async () => {
+                    try {
+                        jobSelect.innerHTML = '<option value="">Loading opportunities...</option>';
+                        const res = await fetch(`${API_BASE}/jobs/list`);
+                        if (!res.ok) throw new Error('Failed to load active jobs');
+                        const jobs = await res.json();
+                        
+                        jobSelect.innerHTML = '';
+                        if (jobs.length === 0) {
+                            jobSelect.innerHTML = '<option value="">No active vacancies found</option>';
+                        } else {
+                            jobs.forEach(job => {
+                                const opt = document.createElement('option');
+                                opt.value = job.id;
+                                opt.textContent = `${job.title} - ${job.company} (${job.salary})`;
+                                jobSelect.appendChild(opt);
+                            });
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        jobSelect.innerHTML = '<option value="">Error loading active vacancies</option>';
+                    }
+                    appModal.classList.remove('hidden');
+                });
+            }
+
+            function hideAppModal() {
+                appModal.classList.add('hidden');
+            }
+
+            if (closeAppModalBtn) closeAppModalBtn.addEventListener('click', hideAppModal);
+            if (cancelAppModalBtn) cancelAppModalBtn.addEventListener('click', hideAppModal);
+
+            if (appForm) {
+                appForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const jobId = jobSelect.value;
+                    const coverLetter = document.getElementById('app-cover-letter').value;
+
+                    if (!jobId) {
+                        alert('Please select an active vacancy.');
+                        return;
+                    }
+
+                    try {
+                        const res = await fetch(`${API_BASE}/applications/create`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                user_id: localUser ? localUser.id : null,
+                                email: localUser ? localUser.email : null,
+                                job_id: jobId,
+                                cover_letter: coverLetter
+                            })
+                        });
+
+                        if (!res.ok) {
+                            const err = await res.json();
+                            throw new Error(err.message || 'Application submission failed');
+                        }
+
+                        alert('Application successfully created in live MySQL DB!');
+                        hideAppModal();
+                        appForm.reset();
+                        
+                        window.location.reload();
+                        
+                    } catch (err) {
+                        console.error(err);
+                        alert(`Error: ${err.message}`);
+                    }
+                });
+            }
+        })();
+    </script>
 </body></html>
 
 
