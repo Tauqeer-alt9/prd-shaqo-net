@@ -36,9 +36,9 @@ The backend is fully designed in Python Flask and connects directly to a MySQL d
 
 ### 1. Database Requirements
 Configure your local or cloud MySQL instance:
-- **Database Name**: `shaqo_net`
+- **Database Name**: `shaqonet`
 - **Default Database User**: `shaqo_admin`
-- **Secure Password**: `ShaqoSecure2026!`
+- **Secure Password**: `shaqonetpwd123!`
 
 ### 2. Install Dependencies
 Make sure you have Python 3.8+ installed on your server, then run:
