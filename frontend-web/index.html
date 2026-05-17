@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 
 <link rel="stylesheet" href="style.css">
+    <script src="guard.js"></script>
 </head>
 <body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
 
@@ -54,12 +55,17 @@
 <input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-outline" placeholder="Search..." type="text"/>
 </div>
 <div class="flex items-center gap-4">
+
 <button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
 <span class="material-symbols-outlined">notifications</span>
 </button>
 <button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
 <span class="material-symbols-outlined">settings</span>
 </button>
+<button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
+<span class="material-symbols-outlined">logout</span>
+</button>
+
 <a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
 <img alt="User profile" data-alt="Professional profile illustration" src="assets/img/profile_icon.jpg"/>
 </a>
@@ -67,7 +73,9 @@
 </div>
 </header>
 <!-- Main Content Area -->
-<main class="ml-0 lg:mr-80 min-h-screen flex flex-col pt-24 px-4 md:px-lg pb-32 gap-lg">
+<main class="ml-0 lg:mr-80 min-h-screen flex flex-col pt-40 lg:pt-24 px-4 md:px-lg pb-32 gap-lg">
+
+
 <!-- Dashboard Header -->
 <div class="flex flex-col lg:flex-row justify-between lg:items-end gap-4">
 <div>
@@ -75,7 +83,7 @@
 <h1 class="font-h1 text-h1 text-primary">Good morning, Alexander.</h1>
 </div>
 <div class="flex gap-sm w-full md:w-auto">
-<button id="open-app-modal-btn" class="w-full md:w-auto px-md py-sm rounded-none border-2 border-on-surface bg-primary text-on-primary font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2 btn-pop">
+<button class="w-full md:w-auto px-md py-sm rounded-none border-2 border-on-surface bg-primary text-on-primary font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2 btn-pop">
 <span class="material-symbols-outlined text-body-md">add</span> New Application
 </button>
 </div>
@@ -90,88 +98,276 @@
 <span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-none border-2 border-on-surface boxy-shadow-sm text-label-caps">Recommended for you</span>
 </div>
 </div>
-<!-- Opportunity Card 1 -->
-<div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-md boxy-shadow boxy-shadow-sm transition-all duration-200 group cursor-pointer">
-<div class="flex flex-col md:flex-row justify-between mb-sm gap-4">
-<div class="flex gap-md">
-<div class="w-12 h-12 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center">
-<span class="material-symbols-outlined text-primary">corporate_fare</span>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="animate-slide-in">
+    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+        <div class="flex justify-between mb-2 gap-2">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary text-xl">corporate_fare</span>
+                </div>
+                <div>
+                    <h4 class="text-md font-bold text-primary group-hover:text-on-surface transition-colors leading-tight">Senior UX Architect</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase font-medium">Lumina Systems • SF (Hybrid)</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="font-stats-tabular text-md font-black text-primary">$180k+</span>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-1 mb-2">
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Figma</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">SaaS</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-secondary text-[14px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+                <span class="text-[10px] text-secondary font-bold">98% Match</span>
+            </div>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+        </div>
+    </div>
 </div>
-<div>
-<h4 class="font-body-lg font-semibold text-primary group-hover:text-on-surface transition-colors">Senior UX Architect</h4>
-<p class="font-body-sm text-on-surface-variant">Lumina Systems • San Francisco, CA (Hybrid)</p>
-</div>
-</div>
-<div class="text-left md:text-right">
-<span class="font-stats-tabular text-h3 text-primary">$180k - $220k</span>
-<p class="font-label-caps text-outline uppercase">Annual Base</p>
-</div>
-</div>
-<div class="flex flex-wrap gap-sm mb-md">
-<span class="px-2 py-1 bg-surface-container rounded-none text-body-sm text-on-surface-variant border-2 border-on-surface boxy-shadow-sm">Figma Expert</span>
-<span class="px-2 py-1 bg-surface-container rounded-none text-body-sm text-on-surface-variant border-2 border-on-surface boxy-shadow-sm">Product Strategy</span>
-<span class="px-2 py-1 bg-surface-container rounded-none text-body-sm text-on-surface-variant border-2 border-on-surface boxy-shadow-sm">SaaS</span>
-</div>
-<div class="flex items-center justify-between pt-md border-t border-outline-variant">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-secondary text-body-sm" style="font-variation-settings: 'FILL' 1;">stars</span>
-<span class="font-body-sm text-secondary font-medium">98% Match Rating</span>
-</div>
-<button class="text-primary font-label-caps group-hover:underline hover:underline">View Intelligence Details</button>
-</div>
-</div>
+
+
+
 <!-- Opportunity Card 2 -->
-<div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-md boxy-shadow-sm transition-all duration-220 group cursor-pointer">
-<div class="flex flex-col md:flex-row justify-between mb-sm gap-4">
-<div class="flex gap-md">
-<div class="w-12 h-12 rounded-none bg-surface-variant flex items-center justify-center">
-<span class="material-symbols-outlined text-primary">rocket_launch</span>
+<div class="animate-slide-in" style="animation-delay: 0.05s;">
+    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+        <div class="flex justify-between mb-2 gap-2">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary text-xl">rocket_launch</span>
+                </div>
+                <div>
+                    <h4 class="text-md font-bold text-primary group-hover:text-on-surface transition-colors leading-tight">Lead Product Designer</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase font-medium">Nexthaven AI • NYC (Remote)</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="font-stats-tabular text-md font-black text-primary">$165k+</span>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-1 mb-2">
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">AI Design</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Mobile</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-tertiary text-[14px]" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+                <span class="text-[10px] text-tertiary font-bold">Urgent</span>
+            </div>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+        </div>
+    </div>
 </div>
-<div>
-<h4 class="font-body-lg font-semibold text-primary group-hover:text-on-surface transition-colors">Lead Product Designer</h4>
-<p class="font-body-sm text-on-surface-variant">Nexthaven AI • New York (Remote)</p>
+
+
+
+<!-- Opportunity Card 3 -->
+<div class="animate-slide-in" style="animation-delay: 0.1s;">
+    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+        <div class="flex justify-between mb-2 gap-2">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+                </div>
+                <div>
+                    <h4 class="text-md font-bold text-primary group-hover:text-on-surface transition-colors leading-tight">Blockchain Developer</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase font-medium">CryptoScale • London</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="font-stats-tabular text-md font-black text-primary">$190k+</span>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-1 mb-2">
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Solidity</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Rust</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-secondary text-[14px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+                <span class="text-[10px] text-secondary font-bold">95% Match</span>
+            </div>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+        </div>
+    </div>
 </div>
+
+
+
+<!-- Opportunity Card 4 -->
+<div class="animate-slide-in" style="animation-delay: 0.15s;">
+    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+        <div class="flex justify-between mb-2 gap-2">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary text-xl">psychology</span>
+                </div>
+                <div>
+                    <h4 class="text-md font-bold text-primary group-hover:text-on-surface transition-colors leading-tight">AI Research Engineer</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase font-medium">DeepMind Labs • Hybrid</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="font-stats-tabular text-md font-black text-primary">$210k+</span>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-1 mb-2">
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Python</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">PyTorch</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-tertiary text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                <span class="text-[10px] text-tertiary font-bold">Featured</span>
+            </div>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+        </div>
+    </div>
 </div>
-<div class="text-left md:text-right">
-<span class="font-stats-tabular text-h3 text-primary">$165k + Equity</span>
-<p class="font-label-caps text-outline uppercase">Total Comp</p>
+
+
 </div>
+
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 mt-8 mb-4">
+<h3 class="text-3xl font-black text-on-surface uppercase tracking-tighter">Trending Opportunities</h3>
 </div>
-<div class="flex flex-wrap gap-sm mb-md">
-<span class="px-2 py-1 bg-surface-container rounded-none text-body-sm text-on-surface-variant border-2 border-on-surface boxy-shadow-sm">AI Workflow</span>
-<span class="px-2 py-1 bg-surface-container rounded-none text-body-sm text-on-surface-variant border-2 border-on-surface boxy-shadow-sm">Mobile-First</span>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Opportunity Card 5 -->
+<div class="animate-slide-in" style="animation-delay: 0.2s;">
+    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+        <div class="flex justify-between mb-2 gap-2">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary text-xl">store</span>
+                </div>
+                <div>
+                    <h4 class="text-md font-bold text-primary group-hover:text-on-surface transition-colors leading-tight">E-commerce Lead</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase font-medium">ShopFlow • Remote</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="font-stats-tabular text-md font-black text-primary">$150k+</span>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-1 mb-2">
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">React</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Node</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-secondary text-[14px]">history</span>
+                <span class="text-[10px] text-secondary font-bold">New</span>
+            </div>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+        </div>
+    </div>
 </div>
-<div class="flex items-center justify-between pt-md border-t border-outline-variant">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-on-tertiary-container text-body-sm" style="font-variation-settings: 'FILL' 1;">trending_up</span>
-<span class="font-body-sm text-on-tertiary-container font-medium">Urgent Requirement</span>
+
+
+
+<!-- Opportunity Card 6 -->
+<div class="animate-slide-in" style="animation-delay: 0.25s;">
+    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+        <div class="flex justify-between mb-2 gap-2">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary text-xl">security</span>
+                </div>
+                <div>
+                    <h4 class="text-md font-bold text-primary group-hover:text-on-surface transition-colors leading-tight">Security Architect</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase font-medium">SafeNet • Hybrid</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="font-stats-tabular text-md font-black text-primary">$200k+</span>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-1 mb-2">
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Infra</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">DevSecOps</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-tertiary text-[14px]">verified</span>
+                <span class="text-[10px] text-tertiary font-bold">Verified</span>
+            </div>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+        </div>
+    </div>
 </div>
-<button class="text-primary font-label-caps group-hover:underline hover:underline">View Intelligence Details</button>
+
+
+
+<!-- Opportunity Card 7 -->
+<div class="animate-slide-in" style="animation-delay: 0.3s;">
+    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+        <div class="flex justify-between mb-2 gap-2">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary text-xl">language</span>
+                </div>
+                <div>
+                    <h4 class="text-md font-bold text-primary group-hover:text-on-surface transition-colors leading-tight">Fullstack Dev</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase font-medium">Web3Flow • Remote</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="font-stats-tabular text-md font-black text-primary">$170k+</span>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-1 mb-2">
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Vue</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Go</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-secondary text-[14px]">bolt</span>
+                <span class="text-[10px] text-secondary font-bold">Active</span>
+            </div>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+        </div>
+    </div>
 </div>
+
+
+
+<!-- Opportunity Card 8 -->
+<div class="animate-slide-in" style="animation-delay: 0.35s;">
+    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+        <div class="flex justify-between mb-2 gap-2">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-primary text-xl">palette</span>
+                </div>
+                <div>
+                    <h4 class="text-md font-bold text-primary group-hover:text-on-surface transition-colors leading-tight">UI/UX Designer</h4>
+                    <p class="text-[10px] text-on-surface-variant uppercase font-medium">DesignHub • London</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="font-stats-tabular text-md font-black text-primary">$140k+</span>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-1 mb-2">
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">UI</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">UX</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+            <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-tertiary text-[14px]">star</span>
+                <span class="text-[10px] text-tertiary font-bold">Top</span>
+            </div>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+        </div>
+    </div>
 </div>
-<!-- Bento Style Grid for Secondary Items -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-md">
-<div class="bg-surface-container-low border-2 border-on-surface rounded-none p-md boxy-shadow-sm">
-<div class="flex items-center gap-2 mb-xs">
-<span class="material-symbols-outlined text-primary text-body-sm">history</span>
-<h5 class="font-label-caps text-primary uppercase">Draft Application</h5>
+
+
 </div>
-<p class="font-body-md font-semibold text-primary">Senior Interaction Lead</p>
-<p class="font-body-sm text-on-surface-variant mb-md">Saved 4 hours ago • Completion 85%</p>
-<div class="w-full bg-surface-variant h-1 rounded-none overflow-hidden">
-<div class="bg-primary h-full w-[85%]"></div>
-</div>
-</div>
-<div class="bg-surface-container-low border-2 border-on-surface rounded-none p-md boxy-shadow-sm">
-<div class="flex items-center gap-2 mb-xs">
-<span class="material-symbols-outlined text-secondary text-body-sm">chat_bubble</span>
-<h5 class="font-label-caps text-secondary uppercase">Interview Request</h5>
-</div>
-<p class="font-body-md font-semibold text-primary">Quantum Dynamics</p>
-<p class="font-body-sm text-on-surface-variant mb-md">Proposed: Thursday 14th Oct</p>
-<button class="w-full py-2 text-label-caps text-primary border-2 border-on-surface bg-surface boxy-shadow-sm font-black uppercase tracking-widest text-[10px] hover:translate-y-[-2px] transition-all btn-pop">Accept Schedule</button>
-</div>
-</div>
+
 </section>
 <!-- Left: Activity stream (Timeline style) -->
 <aside class="lg:col-span-4 flex flex-col gap-md order-2 lg:order-2">
@@ -231,31 +427,39 @@
 </div>
 </main>
 <!-- SideNavBar (Right Context Panel) -->
-<aside class="hidden lg:flex fixed right-0 top-0 h-full w-80 z-30 flex flex-col p-md bg-surface-container-low dark:bg-surface-container border-l-2 border-on-surface overflow-y-auto pt-20">
-<div class="mt-16 flex flex-col h-full">
-<div class="py-md">
+<aside class="hidden lg:flex fixed right-0 top-0 h-full w-80 z-30 flex flex-col bg-surface-container-low dark:bg-surface-container border-l-2 border-on-surface pt-20">
+<div class="flex flex-col h-full p-md">
+<div class="mb-md">
 <p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-1">Intelligence Panel</p>
-<h4 class="font-h3 text-h3 text-primary mb-md">Context Layer</h4>
+<h4 class="font-h3 text-h3 text-primary uppercase tracking-tighter">Context Layer</h4>
 </div>
+
 <div class="space-y-md overflow-y-auto pr-xs">
-<!-- Insight 1: Recommendations -->
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all cursor-pointer">
+
+<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.4s;">
+
 <div class="flex items-center gap-2 mb-xs text-primary">
 <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
 <span class="font-body-sm font-bold">Recommendations</span>
 </div>
 <p class="font-body-sm text-on-surface-variant">Based on your activity, we recommend updating your 'System Thinking' case study.</p>
 </div>
+
+
 <!-- Insight 2: Alerts -->
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all cursor-pointer border-l-8 border-l-tertiary">
+<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer border-l-8 border-l-tertiary" style="animation-delay: 0.45s;">
+
 <div class="flex items-center gap-2 mb-xs text-on-tertiary-container">
 <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">warning</span>
 <span class="font-body-sm font-bold">Alerts</span>
 </div>
 <p class="font-body-sm text-on-surface-variant">A tender for 'Gov-Tech Design' expires in 4 hours. No draft found.</p>
 </div>
+
+
 <!-- Insight 3: Insights -->
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all cursor-pointer">
+<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.5s;">
+
 <div class="flex items-center gap-2 mb-xs text-primary">
 <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">analytics</span>
 <span class="font-body-sm font-bold">Market Insights</span>
@@ -263,14 +467,19 @@
 <img alt="Data trend" class="w-full h-24 object-cover rounded-none mb-sm border border-outline-variant" data-alt="A clean, minimalist data visualization showing a line graph with an upward trend. The chart is rendered in a sophisticated dark indigo and emerald green palette against a pristine white background. The lighting is bright and even, conveying a sense of clarity, professional intelligence, and successful performance metrics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfMFzqvpSLgw1tyaqPJbSwT8Py6XHBCvjA72m1dCYbPg2PyrpWGDVivENxNpTOTHaGqIRFBr_5hQPvJsFeDflGUDgQAVgrs-7UxAe2d1xvVqTuh8U0cD7zOrRtm4TirKpV3a0MUCVhZgdpsov8wjltNoID30dgsz5io25z9tN10Ra5obbQ0f8zGVB7l_DoCj3e4ySaQOr7RfwgTwwhktuDc-AZWRBAfHxuOUd1hpNlxnrPyHlrj2vZfhPZuC3jL1yA6TnhxhCqznE"/>
 <p class="font-body-sm text-on-surface-variant">Skills in 'Product Strategy' are up 12% in demand this month.</p>
 </div>
+
+
 <!-- Insight 4: History -->
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all cursor-pointer">
+<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.55s;">
+
 <div class="flex items-center gap-2 mb-xs text-on-surface-variant">
 <span class="material-symbols-outlined text-body-md">history</span>
 <span class="font-body-sm font-bold">History</span>
 </div>
 <p class="font-body-sm text-on-surface-variant italic">Last intelligence refresh: 12 mins ago</p>
 </div>
+
+
 </div>
 <!-- Context Footer -->
 <div class="mt-auto pt-md border-t border-outline-variant">
@@ -278,10 +487,13 @@
                     Download Intelligence Report
                 </button>
 </div>
+
 </div>
 </aside>
-<!-- Mobile Bottom Navigation -->
-<nav class="xl:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface border-t-4 border-on-surface flex justify-around items-center h-16 safe-area-pb boxy-shadow">
+
+<!-- Mobile Top Navigation -->
+<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-on-surface flex justify-around items-center h-16 boxy-shadow">
+
 <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
 <span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
@@ -306,132 +518,15 @@
 
 
 <!-- Floating Action Button -->
-<div class="fixed bottom-24 right-6 lg:bottom-10 lg:right-10 z-50">
+<div class="fixed bottom-24 right-6 lg:right-[340px] z-50">
+
+
+
+
 <button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow hover:translate-y-[-4px] transition-all btn-pop group">
 <span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
 </button>
 </div>
-    <!-- NEW APPLICATION MODAL (Neobrutalist Light Mode Style) -->
-    <div id="new-app-modal" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/60 backdrop-blur-sm hidden">
-        <div class="bg-white border-4 border-on-surface boxy-shadow-lg max-w-lg w-full p-8 rounded-none relative">
-            <button id="close-app-modal-btn" class="absolute top-4 right-4 text-on-surface hover:text-primary font-black text-2xl">&times;</button>
-            
-            <h2 class="text-2xl font-black uppercase tracking-tight mb-1 text-on-surface">Submit New Application</h2>
-            <p class="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-6 border-b-2 border-on-surface pb-3">Deploy your application pipeline sync'd directly to MySQL.</p>
-            
-            <form id="new-app-form" class="space-y-4">
-                <!-- Select Job -->
-                <div>
-                    <label class="block text-[10px] font-black uppercase tracking-widest text-on-surface mb-1.5">Select Active Vacancy</label>
-                    <select id="app-job-select" class="w-full bg-white border-2 border-on-surface text-xs font-black uppercase p-3 text-on-surface focus:border-primary focus:ring-0 focus:outline-none" required>
-                        <!-- Dynamic list -->
-                    </select>
-                </div>
-
-                <!-- Cover Letter -->
-                <div>
-                    <label class="block text-[10px] font-black uppercase tracking-widest text-on-surface mb-1.5">Cover Letter / Comments</label>
-                    <textarea id="app-cover-letter" rows="4" class="w-full bg-white border-2 border-on-surface text-xs font-semibold p-3 text-on-surface focus:border-primary focus:ring-0 focus:outline-none" placeholder="State your qualifications or professional summary..." required></textarea>
-                </div>
-
-                <div class="pt-4 flex items-center justify-end gap-3">
-                    <button type="button" id="cancel-app-modal-btn" class="px-5 py-2.5 border-2 border-on-surface text-[10px] font-black uppercase tracking-widest text-gray-500 hover:text-on-surface transition-all">Cancel</button>
-                    <button type="submit" class="px-6 py-2.5 bg-primary text-on-primary border-2 border-on-surface text-[10px] font-black uppercase tracking-widest boxy-shadow-sm hover:translate-y-[-2px] transition-all">Submit Application</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Application Dynamic AJAX Controller -->
-    <script>
-        (function() {
-            const API_BASE = `http://${window.location.hostname}:5000/api`;
-            const appModal = document.getElementById('new-app-modal');
-            const openAppModalBtn = document.getElementById('open-app-modal-btn');
-            const closeAppModalBtn = document.getElementById('close-app-modal-btn');
-            const cancelAppModalBtn = document.getElementById('cancel-app-modal-btn');
-            const appForm = document.getElementById('new-app-form');
-            const jobSelect = document.getElementById('app-job-select');
-
-            let localUser = JSON.parse(localStorage.getItem('user'));
-
-            if (openAppModalBtn) {
-                openAppModalBtn.addEventListener('click', async () => {
-                    try {
-                        jobSelect.innerHTML = '<option value="">Loading opportunities...</option>';
-                        const res = await fetch(`${API_BASE}/jobs/list`);
-                        if (!res.ok) throw new Error('Failed to load active jobs');
-                        const jobs = await res.json();
-                        
-                        jobSelect.innerHTML = '';
-                        if (jobs.length === 0) {
-                            jobSelect.innerHTML = '<option value="">No active vacancies found</option>';
-                        } else {
-                            jobs.forEach(job => {
-                                const opt = document.createElement('option');
-                                opt.value = job.id;
-                                opt.textContent = `${job.title} - ${job.company} (${job.salary})`;
-                                jobSelect.appendChild(opt);
-                            });
-                        }
-                    } catch (err) {
-                        console.error(err);
-                        jobSelect.innerHTML = '<option value="">Error loading active vacancies</option>';
-                    }
-                    appModal.classList.remove('hidden');
-                });
-            }
-
-            function hideAppModal() {
-                appModal.classList.add('hidden');
-            }
-
-            if (closeAppModalBtn) closeAppModalBtn.addEventListener('click', hideAppModal);
-            if (cancelAppModalBtn) cancelAppModalBtn.addEventListener('click', hideAppModal);
-
-            if (appForm) {
-                appForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    
-                    const jobId = jobSelect.value;
-                    const coverLetter = document.getElementById('app-cover-letter').value;
-
-                    if (!jobId) {
-                        alert('Please select an active vacancy.');
-                        return;
-                    }
-
-                    try {
-                        const res = await fetch(`${API_BASE}/applications/create`, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                user_id: localUser ? localUser.id : null,
-                                email: localUser ? localUser.email : null,
-                                job_id: jobId,
-                                cover_letter: coverLetter
-                            })
-                        });
-
-                        if (!res.ok) {
-                            const err = await res.json();
-                            throw new Error(err.message || 'Application submission failed');
-                        }
-
-                        alert('Application successfully created in live MySQL DB!');
-                        hideAppModal();
-                        appForm.reset();
-                        
-                        window.location.reload();
-                        
-                    } catch (err) {
-                        console.error(err);
-                        alert(`Error: ${err.message}`);
-                    }
-                });
-            }
-        })();
-    </script>
 </body></html>
 
 
