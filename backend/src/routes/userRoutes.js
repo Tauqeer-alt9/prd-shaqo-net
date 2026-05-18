@@ -1,15 +1,22 @@
 const express = require('express');
 const router = express.Router();
 const userController = require('../controllers/userController');
+const auth = require('../middleware/authMiddleware');
+const { isSuperAdmin } = require('../middleware/roleMiddleware');
 
-// Auth Routes
+// Public Auth Routes
 router.post('/login', userController.login);
-router.post('/register', userController.createUser);
+router.post('/register', userController.register);
 
-// CRUD Routes
-router.get('/', userController.getUsers);
-router.get('/:id', userController.getProfile);
-router.put('/:id', userController.updateUser);
-router.delete('/:id', userController.deleteUser);
+// Protected Users CRUD & Stats (Secured with JWT and Roles)
+router.get('/stats', auth, userController.getStats);
+router.get('/table/:tableName', auth, userController.getTableData);
+router.get('/profile/:id', auth, userController.getProfile);
+
+// Admin-Only Routes
+router.get('/', auth, isSuperAdmin, userController.getUsers);
+router.post('/', auth, isSuperAdmin, userController.createUser);
+router.put('/:id', auth, isSuperAdmin, userController.updateUser);
+router.delete('/:id', auth, isSuperAdmin, userController.deleteUser);
 
 module.exports = router;

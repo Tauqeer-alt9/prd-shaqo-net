@@ -1,4 +1,11 @@
-const API_BASE_URL = `http://${window.location.hostname}:5000/api/employees`;
+const getApiBase = () => {
+    const port = window.location.port;
+    if (port && port !== '80' && port !== '443') {
+        return `${window.location.protocol}//${window.location.hostname}:5000/api`;
+    }
+    return '/api';
+};
+const API_BASE_URL = `${getApiBase()}/employees`;
 let employeeToDelete = null;
 
 document.addEventListener('DOMContentLoaded', () => {

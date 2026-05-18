@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>WorkMate Pro | Job Explorer</title>
-<script src="https://cdn.tailwindcss.com\?plugins=forms,container-queries"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script src="tailwind-config.js"></script>
     
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
@@ -65,8 +65,8 @@
 </header>
 <!-- Right Intelligence Panel -->
 <aside class="hidden lg:flex fixed right-0 top-0 h-full w-80 z-30 flex flex-col p-md bg-surface-container-low dark:bg-surface-container border-l-2 border-on-surface overflow-y-auto pt-20">
-<div class="mb-lg">
-<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-md">Intelligence Panel</h2>
+<div class="mb-4">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-3">Intelligence Panel</h2>
 <div class="space-y-sm">
 <div class="p-md bg-surface border-2 border-on-surface rounded-none boxy-shadow-sm">
 <div class="flex items-center gap-sm mb-xs text-primary">
@@ -85,7 +85,7 @@
 </div>
 </div>
 <div>
-<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-md">Market History</h2>
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-3">Market History</h2>
 <div class="space-y-xs">
 <div class="flex items-center gap-sm py-xs group cursor-pointer">
 <span class="material-symbols-outlined text-outline text-[18px]">history</span>
@@ -100,146 +100,142 @@
 </aside>
 <!-- Main Content: Job Feed -->
 <main class="ml-0 lg:mr-80 pt-36 lg:pt-20 min-h-screen bg-background pb-32">
-<div class="max-w-3xl mx-auto py-md px-4 md:px-md">
-<header class="mb-lg md:mb-xl text-left md:text-center mt-4 md:mt-0">
+<div class="max-w-6xl mx-auto py-md px-4 md:px-md">
+<header class="mb-4 md:mb-xl text-left md:text-center mt-4 md:mt-0">
 <div class="inline-block bg-primary/10 px-3 py-1 rounded-none border border-primary text-primary text-[10px] font-black uppercase tracking-widest mb-4">Live Career Feed</div>
-<h1 class="font-h1 text-3xl md:text-h1 text-on-surface mb-xs font-black uppercase tracking-tighter">Job Explorer</h1>
+<h1 class="font-h1 text-xl md:text-h1 text-on-surface mb-xs font-black uppercase tracking-tighter">Job Explorer</h1>
 <p class="text-body-md md:text-body-lg text-on-surface-variant">Intelligent opportunities matched to your profile.</p>
 </header>
 <!-- Continuous Feed -->
-<div class="space-y-lg">
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
 <!-- Job Card 1 -->
-<article class="bg-surface border-2 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 animate-slide-in">
-<div class="p-4 md:p-lg">
-<div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-md">
+<article class="bg-surface border-2 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 animate-slide-in flex flex-col h-full">
+<div class="p-4">
+<div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-3">
 <div class="flex items-center gap-4">
-<div class="w-14 h-14 bg-surface-container rounded-none flex items-center justify-center border-2 border-on-surface shrink-0">
-<span class="material-symbols-outlined text-primary text-3xl">domain</span>
+<div class="w-10 h-10 bg-surface-container rounded-none flex items-center justify-center border-2 border-on-surface shrink-0">
+<span class="material-symbols-outlined text-primary text-xl">domain</span>
 </div>
 <div>
-<h2 class="font-h2 text-xl md:text-h2 text-on-surface leading-tight mb-1 font-bold">Principal Systems Architect</h2>
-<p class="text-body-sm md:text-body-md text-on-surface-variant font-medium uppercase tracking-tight">NeuraLink Systems • SF, CA</p>
+<h2 class="font-h2 text-lg text-on-surface leading-tight mb-0.5 font-bold">Principal Systems Architect</h2>
+<p class="text-[10px] text-on-surface-variant font-black uppercase tracking-tight">NeuraLink Systems • SF, CA</p>
 </div>
 </div>
 <div class="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-2">
 <span class="bg-primary text-on-primary px-3 py-1 rounded-none border-2 border-on-surface text-[10px] font-black boxy-shadow-sm">98% MATCH</span>
-<span class="text-stats-tabular text-lg md:text-body-lg font-black text-primary">$220k - $310k</span>
+<span class="text-stats-tabular text-md font-black text-primary">$220k - $310k</span>
 </div>
 </div>
 
-<div class="bg-surface-container-low p-4 rounded-none border-l-4 border-primary mb-md">
-<p class="text-body-sm text-on-surface">
+<div class="bg-surface-container-low p-4 rounded-none border-l-4 border-primary mb-3">
+<p class="text-[12px] leading-relaxed text-on-surface">
 <span class="font-black text-primary uppercase text-[10px] block mb-1">AI Logic Match</span> 
 Your experience with distributed ledger systems and 8+ years of C++ leadership align perfectly with their upcoming infrastructure overhaul.
 </p>
 </div>
 
-<div class="flex flex-wrap gap-2 mb-lg">
+<div class="flex flex-wrap gap-2 mb-4">
 <span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Rust</span>
 <span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Distributed Systems</span>
 <span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Leadership</span>
 <span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Hybrid</span>
 </div>
 
-<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between border-t-2 border-on-surface/10 pt-lg gap-4">
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between border-t-2 border-on-surface/10 pt-4 gap-4 mt-auto">
 <div class="flex items-center gap-sm">
 <span class="material-symbols-outlined text-outline text-[20px]">schedule</span>
 <span class="text-body-sm text-outline font-medium">Posted 2 hours ago</span>
 </div>
 <div class="flex gap-3 items-center">
-<button class="flex-1 sm:flex-none px-6 py-3 text-on-surface font-black uppercase text-[10px] hover:bg-surface-container-high transition-colors rounded-none border-2 border-transparent hover:border-on-surface">Save</button>
-<button class="flex-[2] sm:flex-none bg-primary text-on-primary border-2 border-on-surface px-8 py-3 rounded-none font-black uppercase tracking-widest text-[11px] boxy-shadow-sm hover:translate-y-[-2px] transition-all btn-pop">Apply Now</button>
+<button class="flex-1 sm:flex-none px-3 py-2 text-on-surface font-black uppercase text-[10px] hover:bg-surface-container-high transition-colors rounded-none border-2 border-transparent hover:border-on-surface">Save</button>
+<button class="flex-[2] sm:flex-none bg-primary text-on-primary border-2 border-on-surface px-4 py-2 rounded-none font-black uppercase tracking-widest text-[11px] boxy-shadow-sm hover:translate-y-[-2px] transition-all btn-pop">Apply Now</button>
 </div>
 </div>
 </div>
 </article>
 <!-- Job Card 2 -->
-<div class="animate-slide-in" style="animation-delay: 0.1s;">
-    <article class="bg-surface border-2 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm transition-all duration-200">
-        <div class="p-4 md:p-lg">
-            <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-md">
+<article class="bg-surface border-2 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.1s;">
+        <div class="p-4">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-3">
                 <div class="flex items-center gap-4">
-                    <div class="w-14 h-14 bg-surface-container rounded-none flex items-center justify-center border-2 border-on-surface shrink-0">
-                        <span class="material-symbols-outlined text-primary text-3xl">rocket_launch</span>
+                    <div class="w-10 h-10 bg-surface-container rounded-none flex items-center justify-center border-2 border-on-surface shrink-0">
+                        <span class="material-symbols-outlined text-primary text-xl">rocket_launch</span>
                     </div>
                     <div>
-                        <h2 class="font-h2 text-xl md:text-h2 text-on-surface leading-tight mb-1 font-bold">Director of Product AI</h2>
-                        <p class="text-body-sm md:text-body-md text-on-surface-variant font-medium uppercase tracking-tight">Aether Intelligence • London (Remote)</p>
+                        <h2 class="font-h2 text-lg text-on-surface leading-tight mb-0.5 font-bold">Director of Product AI</h2>
+                        <p class="text-[10px] text-on-surface-variant font-black uppercase tracking-tight">Aether Intelligence • London (Remote)</p>
                     </div>
                 </div>
                 <div class="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-2">
                     <span class="bg-primary text-on-primary px-3 py-1 rounded-none border-2 border-on-surface text-[10px] font-black boxy-shadow-sm">94% MATCH</span>
-                    <span class="text-stats-tabular text-lg md:text-body-lg font-black text-primary">$180k - $250k</span>
+                    <span class="text-stats-tabular text-md font-black text-primary">$180k - $250k</span>
                 </div>
             </div>
 
-            <div class="bg-surface-container-low p-4 rounded-none border-l-4 border-primary mb-md">
-                <p class="text-body-sm text-on-surface">
+            <div class="bg-surface-container-low p-4 rounded-none border-l-4 border-primary mb-3">
+                <p class="text-[12px] leading-relaxed text-on-surface">
                     <span class="font-black text-primary uppercase text-[10px] block mb-1">AI Logic Match</span> 
                     Your recent certification in LLM architecture and previous role at DeepMind make you a top-tier candidate for this strategic position.
                 </p>
             </div>
 
-            <div class="flex flex-wrap gap-2 mb-lg">
+            <div class="flex flex-wrap gap-2 mb-4">
                 <span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">LLMs</span>
                 <span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Product Strategy</span>
                 <span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Scaling</span>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between border-t-2 border-on-surface/10 pt-lg gap-4">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between border-t-2 border-on-surface/10 pt-4 gap-4 mt-auto">
                 <div class="flex items-center gap-sm">
                     <span class="material-symbols-outlined text-outline text-[20px]">schedule</span>
                     <span class="text-body-sm text-outline font-medium">Posted 1 day ago</span>
                 </div>
                 <div class="flex gap-3 items-center">
-                    <button class="flex-1 sm:flex-none px-6 py-3 text-on-surface font-black uppercase text-[10px] hover:bg-surface-container-high transition-colors rounded-none border-2 border-transparent hover:border-on-surface">Save</button>
-                    <button class="flex-[2] sm:flex-none bg-primary text-on-primary border-2 border-on-surface px-8 py-3 rounded-none font-black uppercase tracking-widest text-[11px] boxy-shadow-sm transition-all btn-pop">Apply Now</button>
+                    <button class="flex-1 sm:flex-none px-3 py-2 text-on-surface font-black uppercase text-[10px] hover:bg-surface-container-high transition-colors rounded-none border-2 border-transparent hover:border-on-surface">Save</button>
+                    <button class="flex-[2] sm:flex-none bg-primary text-on-primary border-2 border-on-surface px-4 py-2 rounded-none font-black uppercase tracking-widest text-[11px] boxy-shadow-sm transition-all btn-pop">Apply Now</button>
                 </div>
             </div>
         </div>
     </article>
-</div>
 
 <!-- Job Card 3 -->
-<div class="animate-slide-in" style="animation-delay: 0.2s;">
-    <article class="bg-surface border-2 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm transition-all duration-200">
-        <div class="h-40 md:h-48 w-full relative overflow-hidden">
+<article class="bg-surface border-2 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.2s;">
+        <div class="h-24 w-full relative overflow-hidden">
             <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5AlVczLiuG2-WtAVWsJ2iN3JC8UVYCpfTghjJIi9E6myAtAtuEsR0FXRD7rpQ53ECoougu1Xwl3UbWNVVUa9UEUEdb6lu-4r9jN0BHhcjWqD7_H0c_5jePvL8gwX2lWxkjHMBXFEaBVjIouqFLSywcd8uQTMdzQlG1uXA-6q87gBFgc8IGemmZc0RFbYxPWgKHQUTKWMvWMZu3i3dHl7qXLX5MrQCahFzbLvzlk6We6qsdz4PgNC3CIVvfHJUbuqzQmAx9hdAETI"/>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
             <div class="absolute bottom-4 left-4 md:left-6">
                 <span class="text-on-primary font-black text-[10px] uppercase tracking-widest bg-primary px-3 py-1 rounded-none border-2 border-on-surface boxy-shadow-sm">HOT OPPORTUNITY</span>
             </div>
         </div>
-        <div class="p-4 md:p-lg">
-            <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-md">
+        <div class="p-4">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-3">
                 <div class="flex items-center gap-4">
-                    <div class="w-14 h-14 bg-surface-container rounded-none flex items-center justify-center border-2 border-on-surface shrink-0">
-                        <span class="material-symbols-outlined text-primary text-3xl">account_balance</span>
+                    <div class="w-10 h-10 bg-surface-container rounded-none flex items-center justify-center border-2 border-on-surface shrink-0">
+                        <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
                     </div>
                     <div>
-                        <h2 class="font-h2 text-xl md:text-h2 text-on-surface leading-tight mb-1 font-bold">Head of Quant Research</h2>
-                        <p class="text-body-sm md:text-body-md text-on-surface-variant font-medium uppercase tracking-tight">Bancroft Global • New York, NY</p>
+                        <h2 class="font-h2 text-lg text-on-surface leading-tight mb-0.5 font-bold">Head of Quant Research</h2>
+                        <p class="text-[10px] text-on-surface-variant font-black uppercase tracking-tight">Bancroft Global • New York, NY</p>
                     </div>
                 </div>
                 <div class="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-2">
                     <span class="bg-primary text-on-primary px-3 py-1 rounded-none border-2 border-on-surface text-[10px] font-black boxy-shadow-sm">92% MATCH</span>
-                    <span class="text-stats-tabular text-lg md:text-body-lg font-black text-primary">$350k+</span>
+                    <span class="text-stats-tabular text-md font-black text-primary">$350k+</span>
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between border-t-2 border-on-surface/10 pt-lg gap-4">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between border-t-2 border-on-surface/10 pt-4 gap-4 mt-auto">
                 <div class="flex items-center gap-sm">
                     <span class="material-symbols-outlined text-outline text-[20px]">schedule</span>
                     <span class="text-body-sm text-outline font-medium">Posted 5 hours ago</span>
                 </div>
                 <div class="flex gap-3 items-center">
-                    <button class="flex-1 sm:flex-none px-6 py-3 text-on-surface font-black uppercase text-[10px] hover:bg-surface-container-high transition-colors rounded-none border-2 border-transparent hover:border-on-surface">Save</button>
-                    <button class="flex-[2] sm:flex-none bg-primary text-on-primary border-2 border-on-surface px-8 py-3 rounded-none font-black uppercase tracking-widest text-[11px] boxy-shadow-sm transition-all btn-pop">Apply Now</button>
+                    <button class="flex-1 sm:flex-none px-3 py-2 text-on-surface font-black uppercase text-[10px] hover:bg-surface-container-high transition-colors rounded-none border-2 border-transparent hover:border-on-surface">Save</button>
+                    <button class="flex-[2] sm:flex-none bg-primary text-on-primary border-2 border-on-surface px-4 py-2 rounded-none font-black uppercase tracking-widest text-[11px] boxy-shadow-sm transition-all btn-pop">Apply Now</button>
                 </div>
             </div>
         </div>
     </article>
-</div>
 
 </div>
 </div>
@@ -273,7 +269,7 @@ Your experience with distributed ledger systems and 8+ years of C++ leadership a
 <!-- Floating Action Button -->
 <div class="fixed bottom-24 right-6 lg:right-[340px] z-50">
 <button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow-sm hover:translate-y-[-4px] transition-all btn-pop group">
-<span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
+<span class="material-symbols-outlined text-xl md:text-xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
 </button>
 </div>
 

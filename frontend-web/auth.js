@@ -4,7 +4,10 @@
  */
 
 const GOOGLE_CLIENT_ID = "751382659601-22403qumlrpq9vv88rmohb7cb3tnaobl.apps.googleusercontent.com";
-const API_BASE_URL = `http://${window.location.hostname}:5000/api/users`;
+const getApiBase = () => {
+    return '/api';
+};
+const API_BASE_URL = `${getApiBase()}/users`;
 
 const authState = {
     isLoading: false,
@@ -206,8 +209,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         
                         if (res.ok) {
                             localStorage.setItem('user', JSON.stringify(data.user));
-                            toggleLoading(true, "Authentication Verified. Redirecting...");
-                            setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+                            if (data.token) localStorage.setItem('token', data.token);
+                            toggleLoading(true, `Authenticated as ${data.user.role}. Redirecting...`);
+                            setTimeout(() => {
+                                const roleId = data.user.role_id;
+                                if (roleId === 1) window.location.href = 'admin.html';
+                                else if (roleId === 2) window.location.href = 'staff.html';
+                                else window.location.href = 'index.html'; // employer & candidate → normal dashboard
+                            }, 1000);
                         } else {
                             toggleLoading(false);
                             alert('Login failed: ' + data.message);
@@ -250,6 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const data = await res.json();
                         if (res.ok) {
                             localStorage.setItem('user', JSON.stringify(data.user));
+                            if (data.token) localStorage.setItem('token', data.token);
                             toggleLoading(true, "Profile Deployed. Redirecting...");
                             setTimeout(() => { window.location.href = 'index.html'; }, 1000);
                         } else {

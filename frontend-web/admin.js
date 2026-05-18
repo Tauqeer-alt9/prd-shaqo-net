@@ -1,6 +1,9 @@
-// Dynamic Admin Console Controller
-// Connects to local or public cloud backend on port 5000 based on window parameters
-const API_BASE = `http://${window.location.hostname}:5000/api`;
+const API_BASE = '/api';
+
+const getAuthHeaders = () => {
+    const token = localStorage.getItem('token');
+    return token ? { 'Authorization': `Bearer ${token}` } : {};
+};
 
 document.addEventListener('DOMContentLoaded', () => {
     initStats();
@@ -20,7 +23,9 @@ async function initStats() {
     };
 
     try {
-        const res = await fetch(`${API_BASE}/admin/stats`);
+        const res = await fetch(`${API_BASE}/users/stats`, {
+            headers: getAuthHeaders()
+        });
         if (!res.ok) throw new Error('Stats endpoint failed');
         const data = await res.json();
         
@@ -51,7 +56,9 @@ function initTableBrowser() {
         bodyContainer.innerHTML = '<tr><td class="p-8 text-center text-gray-400">Fetching live records from MySQL...</td></tr>';
 
         try {
-            const res = await fetch(`${API_BASE}/admin/table/${tableName}`);
+            const res = await fetch(`${API_BASE}/users/table/${tableName}`, {
+                headers: getAuthHeaders()
+            });
             if (!res.ok) throw new Error(`Failed to load database table: ${tableName}`);
             const data = await res.json();
 

@@ -380,9 +380,15 @@
         </div>
     </div>
 
-    <!-- Interactive Profile Loader Engine -->
     <script>
-        const API_BASE = `http://${window.location.hostname}:5000/api`;
+        const getApiBase = () => {
+            const port = window.location.port;
+            if (port && port !== '80' && port !== '443') {
+                return `${window.location.protocol}//${window.location.hostname}:5000/api`;
+            }
+            return '/api';
+        };
+        const API_BASE = getApiBase();
         
         // Modal Selectors
         const modal = document.getElementById('edit-profile-modal');

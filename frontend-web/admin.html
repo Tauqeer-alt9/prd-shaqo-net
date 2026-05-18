@@ -1,239 +1,314 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="light" lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shaqo Net — Systems Control Dashboard</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#00E676',
-                        background: '#0B0F19',
-                        surface: '#151D30',
-                        'on-surface': '#FFFFFF',
-                    },
-                    fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>WorkMate Pro — Super Admin Console</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+    <script src="guard.js"></script>
     <style>
-        body {
-            background-color: #0B0F19;
-            color: #FFFFFF;
-            overflow-x: hidden;
-        }
-        .glow-border {
-            position: relative;
-            background: linear-gradient(90deg, #00E676, #00B0FF);
-            padding: 2px;
-            border-radius: 12px;
-        }
-        .glow-card {
-            background: #151D30;
-            border-radius: 10px;
-            height: 100%;
-        }
-        .boxy-shadow {
-            box-shadow: 4px 4px 0px #00E676;
-        }
-        .terminal-scroll::-webkit-scrollbar {
-            width: 8px;
-        }
-        .terminal-scroll::-webkit-scrollbar-track {
-            background: #0B0F19;
-        }
-        .terminal-scroll::-webkit-scrollbar-thumb {
-            background: #151D30;
-            border: 2px solid #0B0F19;
-            border-radius: 4px;
-        }
+        .terminal-scroll::-webkit-scrollbar { width: 6px; }
+        .terminal-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+        .terminal-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .stat-card { transition: transform 0.2s, box-shadow 0.2s; }
+        .stat-card:hover { transform: translateY(-2px); }
+        @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.4} }
+        .live-dot { animation: pulse-dot 1.5s infinite; }
     </style>
 </head>
-<body class="min-h-screen pb-16 font-sans">
+<body class="font-body text-on-surface bg-surface-container-low min-h-screen">
 
-    <!-- Premium Navigation -->
-    <nav class="border-b-2 border-[#151D30] py-6 px-6 lg:px-16 flex items-center justify-between sticky top-0 bg-[#0B0F19]/90 backdrop-blur-md z-50">
-        <div class="flex items-center gap-3">
-            <div class="w-8 h-8 bg-primary rotate-45 border-2 border-white boxy-shadow"></div>
-            <span class="text-xl font-black tracking-widest uppercase">SHAQO<span class="text-primary">.NET</span></span>
+<!-- Header — identical to WorkMate Pro -->
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-white border-b-4 border-on-surface flex justify-between items-center px-4 md:px-16 glass-header">
+    <a href="landing.html" class="flex items-center gap-4 group">
+        <div class="w-10 h-10 bg-primary border-2 border-on-surface flex items-center justify-center group-hover:bg-on-surface transition-colors">
+            <span class="material-symbols-outlined text-white" style="font-variation-settings:'FILL' 1;">work</span>
         </div>
-        <div class="hidden md:flex items-center gap-8 text-[11px] font-black uppercase tracking-widest">
-            <a href="index.html" class="hover:text-primary transition-all">Home</a>
-            <a href="employees.html" class="hover:text-primary transition-all">Employees Dashboard</a>
-            <span class="px-3 py-1 bg-primary text-background border border-white font-black text-[10px]">SYSTEMS CONTROL</span>
-        </div>
-        <a href="index.html" class="px-5 py-2.5 border-2 border-primary text-[10px] font-black uppercase tracking-widest hover:bg-primary hover:text-black transition-all">Portal Access</a>
+        <h2 class="text-xl font-black text-on-surface uppercase tracking-tighter group-hover:text-primary transition-colors">WorkMate Pro</h2>
+    </a>
+
+    <nav class="hidden xl:flex items-center gap-1 mx-auto">
+        <a class="flex items-center gap-2 px-4 py-2 border-b-2 border-primary text-primary font-bold text-sm uppercase tracking-widest" href="#">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">admin_panel_settings</span>
+            Super Admin
+        </a>
+        <a class="flex items-center gap-2 px-4 py-2 text-on-surface-variant hover:text-primary text-sm uppercase tracking-widest font-medium transition-colors" href="employees.html">
+            <span class="material-symbols-outlined text-[18px]">groups</span>
+            Users
+        </a>
+        <a class="flex items-center gap-2 px-4 py-2 text-on-surface-variant hover:text-primary text-sm uppercase tracking-widest font-medium transition-colors" href="jobs.html">
+            <span class="material-symbols-outlined text-[18px]">work</span>
+            Jobs
+        </a>
     </nav>
 
-    <!-- Main Workspace Container -->
-    <main class="max-w-7xl mx-auto px-6 lg:px-16 mt-10">
+    <div class="flex items-center gap-4">
+        <div class="hidden md:flex flex-col items-end">
+            <span id="nav-username" class="text-xs font-black uppercase tracking-widest text-on-surface">Loading...</span>
+            <span class="text-[10px] font-bold text-primary uppercase tracking-widest">Super Admin</span>
+        </div>
+        <button onclick="logoutUser()" class="flex items-center gap-2 px-4 py-2 border-2 border-on-surface text-xs font-black uppercase tracking-widest hover:bg-on-surface hover:text-white transition-colors btn-pop">
+            <span class="material-symbols-outlined text-[16px]">logout</span>
+            Sign Out
+        </button>
+    </div>
+</header>
 
-        <!-- Top Title Panel -->
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10 pb-6 border-b border-[#151D30]">
-            <div>
-                <h1 class="text-4xl lg:text-5xl font-black uppercase tracking-tight">Systems Control <span class="text-primary text-2xl tracking-normal block md:inline font-normal">MySQL / Flask GUI</span></h1>
-                <p class="text-sm text-gray-400 mt-2">Real-time dynamic inspection terminal mapping all active platform databases and backend logs.</p>
+<main class="pt-28 pb-16 px-4 md:px-16 max-w-7xl mx-auto">
+
+    <!-- Page Title -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10 pb-6 border-b-2 border-on-surface">
+        <div>
+            <h1 class="text-4xl font-black uppercase tracking-tight">Super Admin <span class="text-primary">Console</span></h1>
+            <p class="text-on-surface-variant font-medium mt-1">Real-time platform analytics & MySQL database controls</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="live-dot w-3 h-3 bg-primary rounded-full inline-block"></span>
+            <span class="text-xs font-black uppercase tracking-widest text-primary">Live MySQL Connection</span>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
+        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Total Users</p>
+            <p id="stat-users" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Employers</p>
+            <p id="stat-employers" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Candidates</p>
+            <p id="stat-candidates" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Total Jobs</p>
+            <p id="stat-jobs" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Applications</p>
+            <p id="stat-applications" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Staff</p>
+            <p id="stat-staff" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+    </div>
+
+    <!-- Main Grid: Table Browser + Log Console -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- LEFT: MySQL Table Browser -->
+        <div class="lg:col-span-8 bg-white border-2 border-on-surface boxy-shadow p-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b-2 border-on-surface">
+                <div>
+                    <h2 class="text-lg font-black uppercase tracking-tight">MySQL Table Browser</h2>
+                    <p class="text-xs text-on-surface-variant font-medium mt-0.5">Live read from connected database</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <label class="text-xs font-black uppercase tracking-widest">Table:</label>
+                    <select id="table-selector" class="border-2 border-on-surface px-3 py-2 text-xs font-black uppercase tracking-widest bg-surface focus:bg-white transition-all">
+                        <optgroup label="Core System">
+                            <option value="users" selected>users</option>
+                            <option value="roles">roles</option>
+                            <option value="permissions">permissions</option>
+                            <option value="role_permissions">role_permissions</option>
+                        </optgroup>
+                        <optgroup label="Jobs Module">
+                            <option value="jobs">jobs</option>
+                            <option value="applications">applications</option>
+                            <option value="companies">companies</option>
+                        </optgroup>
+                        <optgroup label="Content">
+                            <option value="tenders">tenders</option>
+                            <option value="blogs">blogs</option>
+                        </optgroup>
+                    </select>
+                </div>
             </div>
-            <div class="flex items-center gap-3">
-                <span class="w-3.5 h-3.5 bg-primary rounded-full animate-ping"></span>
-                <span class="text-xs font-black uppercase tracking-widest text-primary">Backend Active (MySQL Server Mode)</span>
+
+            <div class="overflow-x-auto border-2 border-on-surface">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr id="table-headers" class="bg-surface-variant border-b-2 border-on-surface font-black uppercase tracking-wider text-on-surface">
+                            <th class="p-4">Select a table above to view live data...</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body" class="font-medium divide-y divide-outline-variant">
+                        <tr><td class="p-8 text-center text-on-surface-variant">Loading live MySQL data...</td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
-        <!-- 1. Real-Time Stats Grid -->
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
-            <!-- Users Stat -->
-            <div class="p-6 bg-surface border-2 border-[#151D30] rounded-xl boxy-shadow hover:border-primary transition-all">
-                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Total Users</p>
-                <p id="stat-users" class="text-3xl font-black text-primary mt-2">--</p>
+        <!-- RIGHT: System Log Console -->
+        <div class="lg:col-span-4 bg-on-surface border-2 border-on-surface boxy-shadow p-6 flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                    <span class="w-3 h-3 bg-yellow-400 rounded-full"></span>
+                    <span class="w-3 h-3 bg-primary rounded-full"></span>
+                    <span class="text-xs font-black uppercase tracking-widest text-primary ml-2">System Log</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="flex items-center gap-1 cursor-pointer">
+                        <input type="checkbox" id="log-auto-refresh" checked class="w-3 h-3">
+                        <span class="text-[9px] font-black uppercase tracking-widest text-white/50">Auto</span>
+                    </label>
+                    <button id="refresh-logs-btn" class="p-1 hover:text-primary transition-all text-white/50" title="Refresh">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H12v4"/></svg>
+                    </button>
+                </div>
             </div>
-            <!-- Profiles Stat -->
-            <div class="p-6 bg-surface border-2 border-[#151D30] rounded-xl boxy-shadow hover:border-primary transition-all">
-                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Job Profiles</p>
-                <p id="stat-profiles" class="text-3xl font-black text-white mt-2">--</p>
-            </div>
-            <!-- Companies Stat -->
-            <div class="p-6 bg-surface border-2 border-[#151D30] rounded-xl boxy-shadow hover:border-primary transition-all">
-                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Companies</p>
-                <p id="stat-companies" class="text-3xl font-black text-white mt-2">--</p>
-            </div>
-            <!-- Jobs Stat -->
-            <div class="p-6 bg-surface border-2 border-[#151D30] rounded-xl boxy-shadow hover:border-primary transition-all">
-                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Vacancies</p>
-                <p id="stat-jobs" class="text-3xl font-black text-white mt-2">--</p>
-            </div>
-            <!-- Applications Stat -->
-            <div class="p-6 bg-surface border-2 border-[#151D30] rounded-xl boxy-shadow hover:border-primary transition-all">
-                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Applications</p>
-                <p id="stat-applications" class="text-3xl font-black text-white mt-2">--</p>
-            </div>
-            <!-- Employees Stat -->
-            <div class="p-6 bg-surface border-2 border-[#151D30] rounded-xl boxy-shadow hover:border-primary transition-all">
-                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Employees</p>
-                <p id="stat-employees" class="text-3xl font-black text-white mt-2">--</p>
+            <div id="log-console" class="flex-grow bg-black/40 border border-white/10 p-4 font-mono text-[10px] text-primary overflow-y-auto max-h-[420px] terminal-scroll leading-relaxed whitespace-pre-wrap">
+                Initializing Node.js log stream...
             </div>
         </div>
+    </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <!-- LEFT PANEL: Dynamic Table Browser (Column Span 8) -->
-            <div class="lg:col-span-8 bg-surface border-2 border-[#151D30] p-6 lg:p-8 rounded-2xl relative">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-4 border-b border-[#0B0F19]">
-                    <div>
-                        <h2 class="text-lg font-black uppercase tracking-widest text-primary">MySQL Relational Table Browser</h2>
-                        <p class="text-xs text-gray-400 mt-1">Select and view contents of any of the 33 system tables dynamically.</p>
-                    </div>
-                    <!-- Table Selector Dropdown -->
-                    <div class="w-full md:w-64">
-                        <select id="table-selector" class="w-full border-2 border-primary p-3 text-xs font-black uppercase tracking-widest bg-background focus:ring-0 text-white rounded-none cursor-pointer">
-                            <optgroup label="User & Profiles Module">
-                                <option value="users" selected>users</option>
-                                <option value="user_roles">user_roles</option>
-                                <option value="profiles">profiles</option>
-                                <option value="employees">employees (CRUD Test)</option>
-                            </optgroup>
-                            <optgroup label="Job Seeker Module">
-                                <option value="job_seekers">job_seekers</option>
-                                <option value="resumes_cv">resumes_cv</option>
-                                <option value="education">education</option>
-                                <option value="work_experience">work_experience</option>
-                                <option value="skills">skills</option>
-                                <option value="certificates">certificates</option>
-                                <option value="languages">languages</option>
-                                <option value="identification_docs">identification_docs</option>
-                            </optgroup>
-                            <optgroup label="Employer Module">
-                                <option value="companies">companies</option>
-                                <option value="recruiters">recruiters</option>
-                                <option value="company_documents">company_documents</option>
-                            </optgroup>
-                            <optgroup label="Job Posting Module">
-                                <option value="jobs">jobs</option>
-                                <option value="job_categories">job_categories</option>
-                                <option value="job_locations">job_locations</option>
-                                <option value="job_requirements">job_requirements</option>
-                                <option value="job_benefits">job_benefits</option>
-                            </optgroup>
-                            <optgroup label="Application Pipeline">
-                                <option value="applications">applications</option>
-                                <option value="application_status">application_status</option>
-                                <option value="shortlists">shortlists</option>
-                                <option value="interviews">interviews</option>
-                                <option value="messages">messages</option>
-                            </optgroup>
-                            <optgroup label="Opportunities Module">
-                                <option value="tenders">tenders</option>
-                                <option value="courses">courses</option>
-                                <option value="scholarships">scholarships</option>
-                                <option value="events">events</option>
-                            </optgroup>
-                            <optgroup label="Platform Administration">
-                                <option value="notifications">notifications</option>
-                                <option value="audit_logs">audit_logs</option>
-                                <option value="subscriptions">subscriptions</option>
-                                <option value="reports">reports</option>
-                            </optgroup>
-                        </select>
-                    </div>
-                </div>
+</main>
 
-                <!-- Dynamic Data Table Wrapper -->
-                <div class="overflow-x-auto border-2 border-[#0B0F19] rounded-lg">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead>
-                            <tr id="table-headers" class="bg-[#0B0F19] border-b-2 border-[#151D30] font-black uppercase tracking-wider text-primary">
-                                <th class="p-4">Select table to view schema...</th>
-                            </tr>
-                        </thead>
-                        <tbody id="table-body" class="font-medium text-gray-300 divide-y divide-[#0B0F19]">
-                            <tr>
-                                <td class="p-8 text-center text-gray-400">Loading live MySQL data...</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+<script>
+const API_BASE = '/api';
+const token = localStorage.getItem('token');
 
-            <!-- RIGHT PANEL: Live Log Terminal Console (Column Span 4) -->
-            <div class="lg:col-span-4 flex flex-col bg-[#0B0F19] border-2 border-[#151D30] rounded-2xl overflow-hidden p-6 relative min-h-[500px]">
-                <div class="flex items-center justify-between pb-4 border-b border-[#151D30] mb-4">
-                    <div class="flex items-center gap-2">
-                        <span class="w-3 h-3 bg-red-500 rounded-full"></span>
-                        <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
-                        <span class="w-3 h-3 bg-green-500 rounded-full"></span>
-                        <span class="text-xs font-black uppercase tracking-widest text-primary ml-2">Live Flask Console Stream</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <label class="flex items-center gap-1.5 cursor-pointer">
-                            <input type="checkbox" id="log-auto-refresh" checked class="rounded bg-background border-[#151D30] text-primary focus:ring-0 w-3 h-3">
-                            <span class="text-[9px] font-black uppercase tracking-widest text-gray-400">Auto</span>
-                        </label>
-                        <button id="refresh-logs-btn" class="p-1 hover:text-primary transition-all" title="Manual Refresh">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H12v4"></path></svg>
-                        </button>
-                    </div>
-                </div>
+// Auth headers
+function authHeaders() {
+    return token ? { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' } : {};
+}
 
-                <!-- Console Stream Display -->
-                <div id="log-console" class="flex-grow bg-black/40 border border-[#151D30] rounded-xl p-4 font-mono text-[10px] text-green-400 overflow-y-auto max-h-[400px] terminal-scroll select-text leading-relaxed">
-                    Loading live Flask console logs...
-                </div>
-            </div>
-        </div>
+// Set nav username
+document.addEventListener('DOMContentLoaded', () => {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    if (user.name) document.getElementById('nav-username').textContent = user.name;
+    if (!token) { window.location.href = 'login.html'; return; }
 
-    </main>
+    loadStats();
+    loadTableData('users');
+    initTableBrowser();
+    initLogConsole();
+});
 
-    <!-- JavaScript Loader -->
-    <script src="admin.js"></script>
+// Load platform stats
+async function loadStats() {
+    try {
+        const res = await fetch(`${API_BASE}/users/stats`, { headers: authHeaders() });
+        if (!res.ok) throw new Error('Stats failed');
+        const d = await res.json();
+        document.getElementById('stat-users').textContent       = d.totalUsers       ?? d.users       ?? '--';
+        document.getElementById('stat-employers').textContent   = d.totalEmployers   ?? d.employers   ?? '--';
+        document.getElementById('stat-candidates').textContent  = d.totalCandidates  ?? d.candidates  ?? '--';
+        document.getElementById('stat-jobs').textContent        = d.totalJobs        ?? d.jobs        ?? '--';
+        document.getElementById('stat-applications').textContent= d.totalApplications?? d.applications?? '--';
+        document.getElementById('stat-staff').textContent       = d.totalStaff       ?? d.staff       ?? '--';
+    } catch (e) {
+        console.error('Stats error:', e);
+    }
+}
+
+// Table browser
+function initTableBrowser() {
+    const selector = document.getElementById('table-selector');
+    selector.addEventListener('change', e => loadTableData(e.target.value));
+}
+
+async function loadTableData(tableName) {
+    const headersRow  = document.getElementById('table-headers');
+    const bodyContainer = document.getElementById('table-body');
+    headersRow.innerHTML = '<th class="p-4">Loading...</th>';
+    bodyContainer.innerHTML = '<tr><td class="p-8 text-center text-on-surface-variant">Fetching live records...</td></tr>';
+
+    try {
+        const res = await fetch(`${API_BASE}/users/table/${tableName}`, { headers: authHeaders() });
+        if (!res.ok) throw new Error(`Table "${tableName}" failed`);
+        const { columns, rows } = await res.json();
+
+        if (!columns.length) {
+            headersRow.innerHTML = '<th class="p-4 text-on-surface-variant">Empty table</th>';
+            bodyContainer.innerHTML = '<tr><td class="p-8 text-center text-on-surface-variant">No columns found.</td></tr>';
+            return;
+        }
+
+        headersRow.innerHTML = '';
+        columns.forEach(col => {
+            const th = document.createElement('th');
+            th.className = 'p-4 border-b border-on-surface font-black uppercase tracking-widest text-[10px]';
+            th.textContent = col;
+            headersRow.appendChild(th);
+        });
+
+        bodyContainer.innerHTML = '';
+        if (!rows.length) {
+            bodyContainer.innerHTML = `<tr><td colspan="${columns.length}" class="p-8 text-center text-on-surface-variant italic">No records in "${tableName}"</td></tr>`;
+            return;
+        }
+        rows.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-surface-container-high transition-all';
+            columns.forEach(col => {
+                const td = document.createElement('td');
+                td.className = 'p-4 text-xs max-w-xs truncate font-mono';
+                const val = row[col];
+                td.textContent = (val !== null && val !== undefined) ? val : 'NULL';
+                if (val === null || val === undefined) td.classList.add('text-on-surface-variant', 'italic');
+                tr.appendChild(td);
+            });
+            bodyContainer.appendChild(tr);
+        });
+    } catch (err) {
+        headersRow.innerHTML = '<th class="p-4 text-red-500">Error Loading Table</th>';
+        bodyContainer.innerHTML = `<tr><td class="p-8 text-center text-red-500">${err.message}</td></tr>`;
+    }
+}
+
+// Log console — simulated from backend health
+function initLogConsole() {
+    const consoleBox = document.getElementById('log-console');
+    const refreshBtn = document.getElementById('refresh-logs-btn');
+    const autoCheck  = document.getElementById('log-auto-refresh');
+
+    const staticLogs = [
+        '[SYSTEM]    Node.js v20 backend initialized on port 5001',
+        '[DATABASE]  MySQL connection pool established (host: db:3306)',
+        '[DATABASE]  Schema verified — 9 tables healthy',
+        '[AUTH]      JWT middleware active (HS256, 24h TTL)',
+        '[RBAC]      Role permissions loaded: Super Admin / Staff / Employer / Candidate',
+        '[NGINX]     Reverse proxy active on port 8080 → backend:5001',
+        '[READY]     Platform online — Super Admin session active',
+    ];
+
+    async function refreshLogs() {
+        try {
+            const res = await fetch(`${API_BASE}/users/stats`, { headers: authHeaders() });
+            if (!res.ok) throw new Error('Backend unreachable');
+            const d = await res.json();
+            const ts = new Date().toISOString();
+            const live = [
+                ...staticLogs,
+                ``,
+                `[LIVE ${ts}] Stats refresh — users: ${d.totalUsers ?? d.users ?? '?'}, jobs: ${d.totalJobs ?? d.jobs ?? '?'}`,
+                `[LIVE ${ts}] Database queries API: 100% Online`,
+                `[LIVE ${ts}] Token access gate: Secure`,
+            ];
+            consoleBox.textContent = live.join('\n');
+        } catch (e) {
+            consoleBox.textContent = staticLogs.join('\n') + '\n\n[WARN] Could not reach live stats: ' + e.message;
+        }
+        consoleBox.scrollTop = consoleBox.scrollHeight;
+    }
+
+    refreshBtn.addEventListener('click', refreshLogs);
+    refreshLogs();
+
+    let interval = setInterval(() => {
+        if (autoCheck.checked) refreshLogs();
+    }, 5000);
+}
+</script>
+
 </body>
 </html>

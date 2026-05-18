@@ -25,6 +25,7 @@ class User(db.Model):
     email = db.Column(db.String(150), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(256), nullable=False)
     role_id = db.Column(db.Integer, db.ForeignKey('user_roles.id'), nullable=False)
+    is_active = db.Column(db.Boolean, default=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
     role = db.relationship('UserRole', backref=db.backref('users', lazy=True))
@@ -43,6 +44,7 @@ class User(db.Model):
             'id': self.id,
             'email': self.email,
             'role': self.role.role_name if self.role else None,
+            'is_active': self.is_active,
             'created_at': self.created_at.isoformat()
         }
 

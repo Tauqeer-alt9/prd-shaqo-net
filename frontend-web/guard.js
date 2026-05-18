@@ -1,26 +1,20 @@
-// guard.js - Global Authentication Guard
-(function() {
-    const publicPages = [
-        'landing.html',
-        'features.html',
-        'about.html',
-        'login.html',
-        'signup.html',
-        'landing',
-        'features',
-        'about',
-        'login',
-        'signup'
-    ];
-    
-    // Normalize current path
+// guard.js — Role-Based Authentication Guard
+(function () {
+    const publicPages = ['landing.html', 'features.html', 'about.html', 'login.html', 'signup.html'];
+
+    // Pages only Super Admin (role_id=1) can access
+    const adminOnlyPages = ['admin.html'];
+
+    // Pages only Staff (role_id=2) can access
+    const staffOnlyPages = ['staff.html'];
+
     const path = window.location.pathname;
-    let page = path.split('/').pop();
-    
-    // If it's a directory-like path, split might return empty or we're at root
+    let page = path.split('/').pop() || '';
+
+    // Root path handling
     if (path === '/' || path === '' || page === '') {
-        const user = localStorage.getItem('user');
-        if (user) {
+        const token = localStorage.getItem('token');
+        if (token) {
             window.location.replace('index.html');
         } else {
             window.location.replace('landing.html');
@@ -28,21 +22,51 @@
         return;
     }
 
-    const user = localStorage.getItem('user');
+    const token = localStorage.getItem('token');
+    const userRaw = localStorage.getItem('user');
     const isPublicPage = publicPages.includes(page);
 
-    if (!user && !isPublicPage) {
-        // Force redirect to login for protected pages
-        console.log("Access Denied: Redirecting to login.html...");
+    // Not logged in → send to login
+    if (!token && !isPublicPage) {
+        console.warn('[GUARD] No token — redirecting to login');
         window.location.replace('login.html');
-    } else if (user && (page === 'login.html' || page === 'signup.html' || page === 'login' || page === 'signup')) {
-        // Redirect to dashboard if already logged in
-        window.location.replace('index.html');
+        return;
+    }
+
+    // Already logged in → don't let them hit login/signup again
+    if (token && (page === 'login.html' || page === 'signup.html')) {
+        const user = userRaw ? JSON.parse(userRaw) : null;
+        const roleId = user ? user.role_id : 4;
+        if (roleId === 1) window.location.replace('admin.html');
+        else if (roleId === 2) window.location.replace('staff.html');
+        else window.location.replace('index.html');
+        return;
+    }
+
+    // Role-based page protection
+    if (token && userRaw) {
+        const user = JSON.parse(userRaw);
+        const roleId = user.role_id;
+
+        // Non-admins trying to access admin.html → kick out
+        if (adminOnlyPages.includes(page) && roleId !== 1) {
+            console.warn('[GUARD] Unauthorized access to admin page — role:', roleId);
+            window.location.replace('login.html');
+            return;
+        }
+
+        // Non-staff trying to access staff.html → kick out
+        if (staffOnlyPages.includes(page) && roleId !== 2) {
+            console.warn('[GUARD] Unauthorized access to staff page — role:', roleId);
+            window.location.replace('login.html');
+            return;
+        }
     }
 })();
 
 // Global logout function
-window.logoutUser = function() {
+window.logoutUser = function () {
+    localStorage.removeItem('token');
     localStorage.removeItem('user');
     window.location.replace('login.html');
 };
