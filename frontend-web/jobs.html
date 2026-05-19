@@ -1,290 +1,785 @@
 <!DOCTYPE html>
-
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>WorkMate Pro | Job Explorer</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>WorkMate Pro | Job Explorer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script src="tailwind-config.js"></script>
     
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-
-                <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="style.css">
     <script src="guard.js"></script>
 </head>
 <body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
-<!-- TopAppBar -->
-<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-4 md:px-lg glass-header">
-<a href="landing.html" class="flex items-center gap-4 group"><div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors"><span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span></div><div><h2 class="font-h2 text-xl font-black text-on-surface uppercase tracking-tighter leading-none group-hover:text-primary transition-colors">WorkMate Pro</h2></div></a>
 
-<nav class="hidden xl:flex items-center gap-1 mx-auto">
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="index.html">
-<span class="material-symbols-outlined text-[20px]">dashboard</span>
-<span class="text-body-sm whitespace-nowrap">Dashboard</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:bg-primary-container transition-colors duration-200" href="jobs.html">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">work</span>
-<span class="text-body-sm whitespace-nowrap">Explore Jobs</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="tenders.html">
-<span class="material-symbols-outlined text-[20px]">request_quote</span>
-<span class="text-body-sm whitespace-nowrap">Tenders</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="marketplace.html">
-<span class="material-symbols-outlined text-[20px]">storefront</span>
-<span class="text-body-sm whitespace-nowrap">Marketplace</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="applications.html">
-<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
-<span class="text-body-sm whitespace-nowrap">Applications</span>
-</a>
-</nav>
+    <!-- TopAppBar -->
+    <header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-8 md:px-20 glass-header">
+        <a href="landing.html" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 bg-primary border-2 border-on-surface flex items-center justify-center group-hover:bg-on-surface transition-colors">
+                <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">work</span>
+            </div>
+            <h2 class="text-xl font-black tracking-tighter text-on-surface uppercase group-hover:text-primary transition-colors">WorkMate Pro</h2>
+        </a>
 
-<div class="flex items-center gap-4">
-<div class="hidden md:flex items-center bg-surface-container-low px-sm py-1.5 rounded-none border-2 border-on-surface w-full max-w-[200px] boxy-shadow-sm">
-<span class="material-symbols-outlined text-outline text-body-sm">search</span>
-<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-outline" placeholder="Search..." type="text"/>
-</div>
-<div class="flex items-center gap-2 md:gap-sm">
-<button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
-<span class="material-symbols-outlined">notifications</span>
-</button>
-<button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
-<span class="material-symbols-outlined">settings</span>
-</button>
-<button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
-<span class="material-symbols-outlined">logout</span>
-</button>
-<a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
-<img alt="User profile" class="w-full h-full object-cover" data-alt="Professional profile illustration" src="assets/img/profile_icon.jpg"/>
-</a>
-</div>
-</div>
-</header>
-<!-- Right Intelligence Panel -->
-<aside class="hidden lg:flex fixed right-0 top-0 h-full w-80 z-30 flex flex-col p-md bg-surface-container-low dark:bg-surface-container border-l-2 border-on-surface overflow-y-auto pt-20">
-<div class="mb-4">
-<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-3">Intelligence Panel</h2>
-<div class="space-y-sm">
-<div class="p-md bg-surface border-2 border-on-surface rounded-none boxy-shadow-sm">
-<div class="flex items-center gap-sm mb-xs text-primary">
-<span class="material-symbols-outlined text-[20px]">lightbulb</span>
-<span class="font-label-caps">Recommendation</span>
-</div>
-<p class="text-body-sm leading-relaxed">Based on your recent search for 'Solidity Engineer', there are 3 new tenders matching your criteria.</p>
-</div>
-<div class="p-md bg-surface border-2 border-on-surface rounded-none boxy-shadow-sm">
-<div class="flex items-center gap-sm mb-xs text-on-tertiary-container">
-<span class="material-symbols-outlined text-[20px]">analytics</span>
-<span class="font-label-caps">Insights</span>
-</div>
-<p class="text-body-sm leading-relaxed">Salary trends in Fintech are up 12% this quarter for your current skill profile.</p>
-</div>
-</div>
-</div>
-<div>
-<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-3">Market History</h2>
-<div class="space-y-xs">
-<div class="flex items-center gap-sm py-xs group cursor-pointer">
-<span class="material-symbols-outlined text-outline text-[18px]">history</span>
-<span class="text-body-sm group-hover:text-primary transition-colors">VP of Engineering - $240k</span>
-</div>
-<div class="flex items-center gap-sm py-xs group cursor-pointer">
-<span class="material-symbols-outlined text-outline text-[18px]">history</span>
-<span class="text-body-sm group-hover:text-primary transition-colors">Blockchain Architect - $190k</span>
-</div>
-</div>
-</div>
-</aside>
-<!-- Main Content: Job Feed -->
-<main class="ml-0 lg:mr-80 pt-36 lg:pt-20 min-h-screen bg-background pb-32">
-<div class="max-w-6xl mx-auto py-md px-4 md:px-md">
-<header class="mb-4 md:mb-xl text-left md:text-center mt-4 md:mt-0">
-<div class="inline-block bg-primary/10 px-3 py-1 rounded-none border border-primary text-primary text-[10px] font-black uppercase tracking-widest mb-4">Live Career Feed</div>
-<h1 class="font-h1 text-xl md:text-h1 text-on-surface mb-xs font-black uppercase tracking-tighter">Job Explorer</h1>
-<p class="text-body-md md:text-body-lg text-on-surface-variant">Intelligent opportunities matched to your profile.</p>
-</header>
-<!-- Continuous Feed -->
-<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-<!-- Job Card 1 -->
-<article class="bg-surface border-2 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 animate-slide-in flex flex-col h-full">
-<div class="p-4">
-<div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-3">
-<div class="flex items-center gap-4">
-<div class="w-10 h-10 bg-surface-container rounded-none flex items-center justify-center border-2 border-on-surface shrink-0">
-<span class="material-symbols-outlined text-primary text-xl">domain</span>
-</div>
-<div>
-<h2 class="font-h2 text-lg text-on-surface leading-tight mb-0.5 font-bold">Principal Systems Architect</h2>
-<p class="text-[10px] text-on-surface-variant font-black uppercase tracking-tight">NeuraLink Systems • SF, CA</p>
-</div>
-</div>
-<div class="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-2">
-<span class="bg-primary text-on-primary px-3 py-1 rounded-none border-2 border-on-surface text-[10px] font-black boxy-shadow-sm">98% MATCH</span>
-<span class="text-stats-tabular text-md font-black text-primary">$220k - $310k</span>
-</div>
-</div>
+        <nav class="hidden xl:flex items-center gap-1 mx-auto text-xs font-black uppercase tracking-widest">
+            <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="index.html">
+                <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                <span class="whitespace-nowrap">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-2 px-3 py-2 rounded-none text-primary font-bold bg-surface-container-high transition-colors duration-200" href="jobs.html">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">work</span>
+                <span class="whitespace-nowrap">Explore Jobs</span>
+            </a>
+            <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="tenders.html">
+                <span class="material-symbols-outlined text-[20px]">request_quote</span>
+                <span class="whitespace-nowrap">Tenders</span>
+            </a>
+            <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="marketplace.html">
+                <span class="material-symbols-outlined text-[20px]">storefront</span>
+                <span class="whitespace-nowrap">Marketplace</span>
+            </a>
+            <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="applications.html">
+                <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+                <span class="whitespace-nowrap">Applications</span>
+            </a>
+        </nav>
 
-<div class="bg-surface-container-low p-4 rounded-none border-l-4 border-primary mb-3">
-<p class="text-[12px] leading-relaxed text-on-surface">
-<span class="font-black text-primary uppercase text-[10px] block mb-1">AI Logic Match</span> 
-Your experience with distributed ledger systems and 8+ years of C++ leadership align perfectly with their upcoming infrastructure overhaul.
-</p>
-</div>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2 md:gap-4">
+                <button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+                <button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
+                    <span class="material-symbols-outlined">logout</span>
+                </button>
+                <a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
+                    <img alt="User profile" class="w-full h-full object-cover" src="assets/img/profile_icon.jpg"/>
+                </a>
+            </div>
+        </div>
+    </header>
 
-<div class="flex flex-wrap gap-2 mb-4">
-<span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Rust</span>
-<span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Distributed Systems</span>
-<span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Leadership</span>
-<span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Hybrid</span>
-</div>
+    <!-- Main Content: Job Feed -->
+    <main class="ml-0 pt-32 min-h-screen bg-background pb-32">
+        <div class="max-w-6xl mx-auto py-6 px-4 md:px-8">
+            
+            <header class="mb-10 text-center">
+                <div class="inline-block bg-primary/10 px-4 py-1.5 rounded-none border-2 border-primary text-primary text-xs font-black uppercase tracking-widest mb-4">Live Career Feed</div>
+                <h1 class="font-h1 text-5xl md:text-7xl text-on-surface mb-2 font-black uppercase tracking-tighter">Job Explorer</h1>
+                <p class="text-lg text-on-surface-variant max-w-xl mx-auto">Discover premium corporate placements, strategic regional projects, and engineering vacancies.</p>
+            </header>
 
-<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between border-t-2 border-on-surface/10 pt-4 gap-4 mt-auto">
-<div class="flex items-center gap-sm">
-<span class="material-symbols-outlined text-outline text-[20px]">schedule</span>
-<span class="text-body-sm text-outline font-medium">Posted 2 hours ago</span>
-</div>
-<div class="flex gap-3 items-center">
-<button class="flex-1 sm:flex-none px-3 py-2 text-on-surface font-black uppercase text-[10px] hover:bg-surface-container-high transition-colors rounded-none border-2 border-transparent hover:border-on-surface">Save</button>
-<button class="flex-[2] sm:flex-none bg-primary text-on-primary border-2 border-on-surface px-4 py-2 rounded-none font-black uppercase tracking-widest text-[11px] boxy-shadow-sm hover:translate-y-[-2px] transition-all btn-pop">Apply Now</button>
-</div>
-</div>
-</div>
-</article>
-<!-- Job Card 2 -->
-<article class="bg-surface border-2 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.1s;">
-        <div class="p-4">
-            <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-3">
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 bg-surface-container rounded-none flex items-center justify-center border-2 border-on-surface shrink-0">
-                        <span class="material-symbols-outlined text-primary text-xl">rocket_launch</span>
+            <!-- Brutalist Filter & Control Panel -->
+            <section class="mb-10 bg-white border-4 border-on-surface p-6 boxy-shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="col-span-1 md:col-span-2 relative">
+                        <span class="absolute left-3 top-3.5 material-symbols-outlined text-outline">search</span>
+                        <input type="text" id="search-input" oninput="filterJobs()" placeholder="Search by job title, stack, or company name..." class="w-full pl-10 pr-4 py-3 border-2 border-on-surface font-medium text-sm rounded-none bg-surface focus:bg-white transition-all"/>
                     </div>
                     <div>
-                        <h2 class="font-h2 text-lg text-on-surface leading-tight mb-0.5 font-bold">Director of Product AI</h2>
-                        <p class="text-[10px] text-on-surface-variant font-black uppercase tracking-tight">Aether Intelligence • London (Remote)</p>
-                    </div>
-                </div>
-                <div class="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-2">
-                    <span class="bg-primary text-on-primary px-3 py-1 rounded-none border-2 border-on-surface text-[10px] font-black boxy-shadow-sm">94% MATCH</span>
-                    <span class="text-stats-tabular text-md font-black text-primary">$180k - $250k</span>
-                </div>
-            </div>
-
-            <div class="bg-surface-container-low p-4 rounded-none border-l-4 border-primary mb-3">
-                <p class="text-[12px] leading-relaxed text-on-surface">
-                    <span class="font-black text-primary uppercase text-[10px] block mb-1">AI Logic Match</span> 
-                    Your recent certification in LLM architecture and previous role at DeepMind make you a top-tier candidate for this strategic position.
-                </p>
-            </div>
-
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">LLMs</span>
-                <span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Product Strategy</span>
-                <span class="bg-surface-container-high px-2 py-1 rounded-none border border-on-surface text-[10px] font-bold uppercase">Scaling</span>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between border-t-2 border-on-surface/10 pt-4 gap-4 mt-auto">
-                <div class="flex items-center gap-sm">
-                    <span class="material-symbols-outlined text-outline text-[20px]">schedule</span>
-                    <span class="text-body-sm text-outline font-medium">Posted 1 day ago</span>
-                </div>
-                <div class="flex gap-3 items-center">
-                    <button class="flex-1 sm:flex-none px-3 py-2 text-on-surface font-black uppercase text-[10px] hover:bg-surface-container-high transition-colors rounded-none border-2 border-transparent hover:border-on-surface">Save</button>
-                    <button class="flex-[2] sm:flex-none bg-primary text-on-primary border-2 border-on-surface px-4 py-2 rounded-none font-black uppercase tracking-widest text-[11px] boxy-shadow-sm transition-all btn-pop">Apply Now</button>
-                </div>
-            </div>
-        </div>
-    </article>
-
-<!-- Job Card 3 -->
-<article class="bg-surface border-2 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.2s;">
-        <div class="h-24 w-full relative overflow-hidden">
-            <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5AlVczLiuG2-WtAVWsJ2iN3JC8UVYCpfTghjJIi9E6myAtAtuEsR0FXRD7rpQ53ECoougu1Xwl3UbWNVVUa9UEUEdb6lu-4r9jN0BHhcjWqD7_H0c_5jePvL8gwX2lWxkjHMBXFEaBVjIouqFLSywcd8uQTMdzQlG1uXA-6q87gBFgc8IGemmZc0RFbYxPWgKHQUTKWMvWMZu3i3dHl7qXLX5MrQCahFzbLvzlk6We6qsdz4PgNC3CIVvfHJUbuqzQmAx9hdAETI"/>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-            <div class="absolute bottom-4 left-4 md:left-6">
-                <span class="text-on-primary font-black text-[10px] uppercase tracking-widest bg-primary px-3 py-1 rounded-none border-2 border-on-surface boxy-shadow-sm">HOT OPPORTUNITY</span>
-            </div>
-        </div>
-        <div class="p-4">
-            <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-3">
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 bg-surface-container rounded-none flex items-center justify-center border-2 border-on-surface shrink-0">
-                        <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+                        <select id="region-selector" onchange="filterJobs()" class="w-full py-3 border-2 border-on-surface font-black uppercase tracking-wider text-xs rounded-none bg-surface focus:bg-white transition-all">
+                            <option value="all">All Regions</option>
+                            <option value="somali">East Africa (Somali Regions)</option>
+                            <option value="intl">International (US / EU / Remote)</option>
+                        </select>
                     </div>
                     <div>
-                        <h2 class="font-h2 text-lg text-on-surface leading-tight mb-0.5 font-bold">Head of Quant Research</h2>
-                        <p class="text-[10px] text-on-surface-variant font-black uppercase tracking-tight">Bancroft Global • New York, NY</p>
+                        <select id="sector-selector" onchange="filterJobs()" class="w-full py-3 border-2 border-on-surface font-black uppercase tracking-wider text-xs rounded-none bg-surface focus:bg-white transition-all">
+                            <option value="all">All Sectors</option>
+                            <option value="Engineering & Infra">Engineering & Infra</option>
+                            <option value="Product & Design">Product & Design</option>
+                            <option value="Fintech & Banking">Fintech & Banking</option>
+                        </select>
                     </div>
                 </div>
-                <div class="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-2">
-                    <span class="bg-primary text-on-primary px-3 py-1 rounded-none border-2 border-on-surface text-[10px] font-black boxy-shadow-sm">92% MATCH</span>
-                    <span class="text-stats-tabular text-md font-black text-primary">$350k+</span>
+                
+                <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t-2 border-on-surface/10">
+                    <span class="text-xs font-black uppercase tracking-widest text-outline mr-2 flex items-center">Trending Filters:</span>
+                    <button onclick="setQuickFilter('Mogadishu')" class="px-3 py-1.5 bg-primary/10 border-2 border-primary text-primary text-[10px] font-black uppercase tracking-widest rounded-none">Mogadishu</button>
+                    <button onclick="setQuickFilter('Hargeisa')" class="px-3 py-1.5 border-2 border-on-surface text-on-surface text-[10px] font-black uppercase tracking-widest rounded-none hover:bg-surface transition-all">Hargeisa</button>
+                    <button onclick="setQuickFilter('Kubernetes')" class="px-3 py-1.5 border-2 border-on-surface text-on-surface text-[10px] font-black uppercase tracking-widest rounded-none hover:bg-surface transition-all">Kubernetes</button>
+                    <button onclick="setQuickFilter('Remote')" class="px-3 py-1.5 border-2 border-on-surface text-on-surface text-[10px] font-black uppercase tracking-widest rounded-none hover:bg-surface transition-all">Remote</button>
+                </div>
+            </section>
+
+            <!-- Grid of 9 Job Cards (Uniform Height & Fully Defined) -->
+            <div id="jobs-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                
+                <!-- Job Card 1 -->
+                <article class="bg-white border-4 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 flex flex-col h-full animate-slide-in">
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start gap-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-primary border-2 border-on-surface rounded-none flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-2xl">dns</span>
+                                </div>
+                                <div>
+                                    <h2 class="font-h2 text-md text-on-surface leading-tight font-black uppercase tracking-tight">Cloud Infra Lead</h2>
+                                    <p class="text-[9px] text-on-surface-variant font-black uppercase tracking-widest mt-0.5">Somali Telecom • Mogadishu</p>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white border-2 border-on-surface px-2 py-0.5 text-[9px] font-black tracking-widest uppercase boxy-shadow-sm shrink-0">97% MATCH</span>
+                        </div>
+
+                        <div class="bg-surface-container-low p-3.5 border-l-4 border-primary mb-4 flex-grow">
+                            <p class="text-xs leading-relaxed text-on-surface">
+                                <span class="font-black text-primary uppercase text-[9px] block mb-1">AI Logic Match</span> 
+                                Your Kubernetes expertise aligns with their new cloud billing and Mogadishu regional core gateway upgrades.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">AWS</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Kubernetes</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Go</span>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t-2 border-on-surface/10 pt-4 mt-auto">
+                            <span class="text-[10px] font-bold text-primary tracking-wider">$95k - $130k</span>
+                            <button class="bg-primary text-white border-2 border-on-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest boxy-shadow-sm btn-pop">Apply Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Job Card 2 -->
+                <article class="bg-white border-4 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.05s;">
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start gap-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-secondary border-2 border-on-surface rounded-none flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-2xl">account_balance_wallet</span>
+                                </div>
+                                <div>
+                                    <h2 class="font-h2 text-md text-on-surface leading-tight font-black uppercase tracking-tight">React/Next.js Dev</h2>
+                                    <p class="text-[9px] text-on-surface-variant font-black uppercase tracking-widest mt-0.5">SomaliPay Fintech • Hargeisa</p>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white border-2 border-on-surface px-2 py-0.5 text-[9px] font-black tracking-widest uppercase boxy-shadow-sm shrink-0">95% MATCH</span>
+                        </div>
+
+                        <div class="bg-surface-container-low p-3.5 border-l-4 border-secondary mb-4 flex-grow">
+                            <p class="text-xs leading-relaxed text-on-surface">
+                                <span class="font-black text-secondary uppercase text-[9px] block mb-1">AI Logic Match</span> 
+                                Your front-end portfolio fits their strategic goal of shipping zero-noise transaction tools across the Somali region.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Next.js</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">React</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">TypeScript</span>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t-2 border-on-surface/10 pt-4 mt-auto">
+                            <span class="text-[10px] font-bold text-primary tracking-wider">$75k - $110k</span>
+                            <button class="bg-primary text-white border-2 border-on-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest boxy-shadow-sm btn-pop">Apply Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Job Card 3 -->
+                <article class="bg-white border-4 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.1s;">
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start gap-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-tertiary border-2 border-on-surface rounded-none flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-2xl">security</span>
+                                </div>
+                                <div>
+                                    <h2 class="font-h2 text-md text-on-surface leading-tight font-black uppercase tracking-tight">Security Director</h2>
+                                    <p class="text-[9px] text-on-surface-variant font-black uppercase tracking-widest mt-0.5">East Africa Trade • Nairobi</p>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white border-2 border-on-surface px-2 py-0.5 text-[9px] font-black tracking-widest uppercase boxy-shadow-sm shrink-0">92% MATCH</span>
+                        </div>
+
+                        <div class="bg-surface-container-low p-3.5 border-l-4 border-tertiary mb-4 flex-grow">
+                            <p class="text-xs leading-relaxed text-on-surface">
+                                <span class="font-black text-tertiary uppercase text-[9px] block mb-1">AI Logic Match</span> 
+                                Strong operational match for managing secure logistic systems and encrypted databases along cross-border hubs.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">SecOps</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">ISO 27001</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Docker</span>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t-2 border-on-surface/10 pt-4 mt-auto">
+                            <span class="text-[10px] font-bold text-primary tracking-wider">$140k - $190k</span>
+                            <button class="bg-primary text-white border-2 border-on-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest boxy-shadow-sm btn-pop">Apply Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Job Card 4 -->
+                <article class="bg-white border-4 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.15s;">
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start gap-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-primary border-2 border-on-surface rounded-none flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-2xl">psychology</span>
+                                </div>
+                                <div>
+                                    <h2 class="font-h2 text-md text-on-surface leading-tight font-black uppercase tracking-tight">Director of AI</h2>
+                                    <p class="text-[9px] text-on-surface-variant font-black uppercase tracking-widest mt-0.5">Aether Intelligence • London</p>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white border-2 border-on-surface px-2 py-0.5 text-[9px] font-black tracking-widest uppercase boxy-shadow-sm shrink-0">94% MATCH</span>
+                        </div>
+
+                        <div class="bg-surface-container-low p-3.5 border-l-4 border-primary mb-4 flex-grow">
+                            <p class="text-xs leading-relaxed text-on-surface">
+                                <span class="font-black text-primary uppercase text-[9px] block mb-1">AI Logic Match</span> 
+                                Your LLM architecture and previous NLP deployment experience place you as a top strategic executive candidate.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">LLMs</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Strategy</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Scaling</span>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t-2 border-on-surface/10 pt-4 mt-auto">
+                            <span class="text-[10px] font-bold text-primary tracking-wider">$180k - $250k</span>
+                            <button class="bg-primary text-white border-2 border-on-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest boxy-shadow-sm btn-pop">Apply Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Job Card 5 -->
+                <article class="bg-white border-4 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.2s;">
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start gap-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-secondary border-2 border-on-surface rounded-none flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-2xl">bar_chart</span>
+                                </div>
+                                <div>
+                                    <h2 class="font-h2 text-md text-on-surface leading-tight font-black uppercase tracking-tight">Quant Research Head</h2>
+                                    <p class="text-[9px] text-on-surface-variant font-black uppercase tracking-widest mt-0.5">Bancroft Global • NYC</p>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white border-2 border-on-surface px-2 py-0.5 text-[9px] font-black tracking-widest uppercase boxy-shadow-sm shrink-0">91% MATCH</span>
+                        </div>
+
+                        <div class="bg-surface-container-low p-3.5 border-l-4 border-secondary mb-4 flex-grow">
+                            <p class="text-xs leading-relaxed text-on-surface">
+                                <span class="font-black text-secondary uppercase text-[9px] block mb-1">AI Logic Match</span> 
+                                High compatibility with your mathematical risk model projects and emerging liquidity forecasting structures.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Python</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Math</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Risk</span>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t-2 border-on-surface/10 pt-4 mt-auto">
+                            <span class="text-[10px] font-bold text-primary tracking-wider">$320k - $410k</span>
+                            <button class="bg-primary text-white border-2 border-on-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest boxy-shadow-sm btn-pop">Apply Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Job Card 6 -->
+                <article class="bg-white border-4 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.25s;">
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start gap-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-tertiary border-2 border-on-surface rounded-none flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-2xl">architecture</span>
+                                </div>
+                                <div>
+                                    <h2 class="font-h2 text-md text-on-surface leading-tight font-black uppercase tracking-tight">Systems Architect</h2>
+                                    <p class="text-[9px] text-on-surface-variant font-black uppercase tracking-widest mt-0.5">Neuralink Systems • SF</p>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white border-2 border-on-surface px-2 py-0.5 text-[9px] font-black tracking-widest uppercase boxy-shadow-sm shrink-0">98% MATCH</span>
+                        </div>
+
+                        <div class="bg-surface-container-low p-3.5 border-l-4 border-tertiary mb-4 flex-grow">
+                            <p class="text-xs leading-relaxed text-on-surface">
+                                <span class="font-black text-tertiary uppercase text-[9px] block mb-1">AI Logic Match</span> 
+                                High-performance system constraints match your distributed ledgers and multi-threaded systems architecture.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Rust</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">C++</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Ledgers</span>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t-2 border-on-surface/10 pt-4 mt-auto">
+                            <span class="text-[10px] font-bold text-primary tracking-wider">$220k - $310k</span>
+                            <button class="bg-primary text-white border-2 border-on-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest boxy-shadow-sm btn-pop">Apply Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Job Card 7 -->
+                <article class="bg-white border-4 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.3s;">
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start gap-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-primary border-2 border-on-surface rounded-none flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-2xl">anchor</span>
+                                </div>
+                                <div>
+                                    <h2 class="font-h2 text-md text-on-surface leading-tight font-black uppercase tracking-tight">Logistics Systems Lead</h2>
+                                    <p class="text-[9px] text-on-surface-variant font-black uppercase tracking-widest mt-0.5">Djibouti Port Auth • Djibouti</p>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white border-2 border-on-surface px-2 py-0.5 text-[9px] font-black tracking-widest uppercase boxy-shadow-sm shrink-0">93% MATCH</span>
+                        </div>
+
+                        <div class="bg-surface-container-low p-3.5 border-l-4 border-primary mb-4 flex-grow">
+                            <p class="text-xs leading-relaxed text-on-surface">
+                                <span class="font-black text-primary uppercase text-[9px] block mb-1">AI Logic Match</span> 
+                                Direct experience with heavy payload transaction APIs and queue scheduling perfectly fits port automation.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">APIs</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Go</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Logistics</span>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t-2 border-on-surface/10 pt-4 mt-auto">
+                            <span class="text-[10px] font-bold text-primary tracking-wider">$110k - $145k</span>
+                            <button class="bg-primary text-white border-2 border-on-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest boxy-shadow-sm btn-pop">Apply Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Job Card 8 -->
+                <article class="bg-white border-4 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.35s;">
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start gap-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-secondary border-2 border-on-surface rounded-none flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-2xl">location_city</span>
+                                </div>
+                                <div>
+                                    <h2 class="font-h2 text-md text-on-surface leading-tight font-black uppercase tracking-tight">Full-Stack Engineer</h2>
+                                    <p class="text-[9px] text-on-surface-variant font-black uppercase tracking-widest mt-0.5">Garowe Smart City • Garowe</p>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white border-2 border-on-surface px-2 py-0.5 text-[9px] font-black tracking-widest uppercase boxy-shadow-sm shrink-0">96% MATCH</span>
+                        </div>
+
+                        <div class="bg-surface-container-low p-3.5 border-l-4 border-secondary mb-4 flex-grow">
+                            <p class="text-xs leading-relaxed text-on-surface">
+                                <span class="font-black text-secondary uppercase text-[9px] block mb-1">AI Logic Match</span> 
+                                Your municipal database and ledger integrations make you an elite asset for regional ledger rollouts.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Node.js</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">SQL</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Docker</span>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t-2 border-on-surface/10 pt-4 mt-auto">
+                            <span class="text-[10px] font-bold text-primary tracking-wider">$80k - $115k</span>
+                            <button class="bg-primary text-white border-2 border-on-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest boxy-shadow-sm btn-pop">Apply Now</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Job Card 9 -->
+                <article class="bg-white border-4 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 flex flex-col h-full animate-slide-in" style="animation-delay: 0.4s;">
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start gap-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-tertiary border-2 border-on-surface rounded-none flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-2xl">phone_iphone</span>
+                                </div>
+                                <div>
+                                    <h2 class="font-h2 text-md text-on-surface leading-tight font-black uppercase tracking-tight">Lead UX Architect</h2>
+                                    <p class="text-[9px] text-on-surface-variant font-black uppercase tracking-widest mt-0.5">Telesom Systems • Hargeisa</p>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white border-2 border-on-surface px-2 py-0.5 text-[9px] font-black tracking-widest uppercase boxy-shadow-sm shrink-0">94% MATCH</span>
+                        </div>
+
+                        <div class="bg-surface-container-low p-3.5 border-l-4 border-tertiary mb-4 flex-grow">
+                            <p class="text-xs leading-relaxed text-on-surface">
+                                <span class="font-black text-tertiary uppercase text-[9px] block mb-1">AI Logic Match</span> 
+                                High alignment with mobile money wallet redesigns and robust, localized East African usability layouts.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">UX/UI</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Figma</span>
+                            <span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">Mobile</span>
+                        </div>
+
+                        <div class="flex items-center justify-between border-t-2 border-on-surface/10 pt-4 mt-auto">
+                            <span class="text-[10px] font-bold text-primary tracking-wider">$70k - $95k</span>
+                            <button class="bg-primary text-white border-2 border-on-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest boxy-shadow-sm btn-pop">Apply Now</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Top Navigation -->
+    <nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-on-surface flex justify-around items-center h-16 boxy-shadow">
+        <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
+        </a>
+        <a href="jobs.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">work</span>
+            <span class="text-[10px] font-black uppercase tracking-tighter">Jobs</span>
+        </a>
+        <a href="tenders.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">request_quote</span>
+            <span class="text-[10px] font-black uppercase tracking-tighter">Tenders</span>
+        </a>
+        <a href="marketplace.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">storefront</span>
+            <span class="text-[10px] font-black uppercase tracking-tighter">Market</span>
+        </a>
+        <a href="applications.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+            <span class="text-[10px] font-black uppercase tracking-tighter">Apps</span>
+        </a>
+    </nav>
+
+    <!-- Floating Action Button -->
+    <div class="fixed bottom-24 right-6 md:right-8 z-50">
+        <button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow-sm hover:translate-y-[-4px] transition-all btn-pop group">
+            <span class="material-symbols-outlined text-xl md:text-xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
+        </button>
+    </div>
+
+    <!-- Neo-Brutalist Job Details Modal -->
+    <div id="job-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white border-4 border-on-surface p-6 md:p-8 w-full max-w-2xl boxy-shadow relative max-h-[90vh] overflow-y-auto">
+            <!-- Close button -->
+            <button onclick="closeJobModal()" class="absolute top-4 right-4 bg-white border-2 border-on-surface p-1 hover:bg-surface transition-colors shrink-0 boxy-shadow-sm active:translate-y-0.5">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+            <!-- Header info -->
+            <div class="flex items-start gap-4 mb-6">
+                <div id="modal-icon-container" class="w-16 h-16 bg-primary border-2 border-on-surface flex items-center justify-center shrink-0">
+                    <span id="modal-icon" class="material-symbols-outlined text-white text-3xl">dns</span>
+                </div>
+                <div>
+                    <h2 id="modal-title" class="font-h1 text-2xl font-black text-on-surface uppercase tracking-tight leading-tight">Job Title</h2>
+                    <p id="modal-company-location" class="text-xs text-on-surface-variant font-black uppercase tracking-widest mt-1">Company • Location</p>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span id="modal-type" class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[10px] font-black uppercase tracking-wider">Full-time</span>
+                        <span id="modal-salary" class="bg-primary/10 text-primary px-2 py-0.5 border border-primary text-[10px] font-black uppercase tracking-wider">$95k - $130k</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between border-t-2 border-on-surface/10 pt-4 gap-4 mt-auto">
-                <div class="flex items-center gap-sm">
-                    <span class="material-symbols-outlined text-outline text-[20px]">schedule</span>
-                    <span class="text-body-sm text-outline font-medium">Posted 5 hours ago</span>
+            <!-- Content body -->
+            <div class="space-y-6">
+                <!-- Description -->
+                <div class="border-2 border-on-surface p-4 bg-surface-container-low boxy-shadow-sm">
+                    <h3 class="font-black text-xs uppercase tracking-widest text-primary mb-2">Job Description & AI Match Summary</h3>
+                    <p id="modal-description" class="text-sm leading-relaxed text-on-surface font-medium">Job description text goes here...</p>
                 </div>
-                <div class="flex gap-3 items-center">
-                    <button class="flex-1 sm:flex-none px-3 py-2 text-on-surface font-black uppercase text-[10px] hover:bg-surface-container-high transition-colors rounded-none border-2 border-transparent hover:border-on-surface">Save</button>
-                    <button class="flex-[2] sm:flex-none bg-primary text-on-primary border-2 border-on-surface px-4 py-2 rounded-none font-black uppercase tracking-widest text-[11px] boxy-shadow-sm transition-all btn-pop">Apply Now</button>
+
+                <!-- Job Requirements checklist -->
+                <div class="border-2 border-on-surface p-4 bg-white boxy-shadow-sm">
+                    <h3 class="font-black text-xs uppercase tracking-widest text-on-surface mb-3">Key Candidate Requirements</h3>
+                    <ul class="space-y-2 text-xs font-bold text-on-surface-variant">
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                            Strong English communication skills (verbal and written)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                            Professional experience with related tech stack & tools
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                            Relevant university degree or matching professional certifications
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                            Valid identification documents and work authorization
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Easy Apply Section -->
+                <div class="border-4 border-on-surface p-6 bg-surface-container-low boxy-shadow-sm">
+                    <h3 class="font-black text-md uppercase tracking-tight text-on-surface mb-3">Submit Easy Application</h3>
+                    <form id="apply-form" onsubmit="submitApplication(event)" class="space-y-4">
+                        <input type="hidden" id="apply-job-id"/>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Your Full Name</label>
+                                <input type="text" id="apply-name" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-white focus:bg-white transition-all"/>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Email Address</label>
+                                <input type="email" id="apply-email" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-white focus:bg-white transition-all"/>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Resume / CV Web URL (e.g. PDF link, Google Drive, LinkedIn)</label>
+                            <input type="url" id="apply-cv" required placeholder="https://example.com/my-resume.pdf" class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-white focus:bg-white transition-all"/>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white border-2 border-on-surface py-3 font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] active:translate-y-0.5 transition-all btn-pop">
+                            Submit Application to Recruiter
+                        </button>
+                    </form>
+                    <div id="apply-success-msg" class="hidden mt-3 p-3 bg-green-100 border-2 border-green-600 text-green-700 text-xs font-bold text-center">
+                        ✓ Application submitted successfully to the real-time database!
+                    </div>
                 </div>
             </div>
         </div>
-    </article>
+    </div>
 
-</div>
-</div>
-</main>
-<!-- Mobile Top Navigation -->
-<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-on-surface flex justify-around items-center h-16 boxy-shadow">
+    <!-- Script Block for real-time jobs & details views -->
+    <script>
+        const API_BASE = '/api';
+        let allJobs = [];
 
-<a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">dashboard</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
-</a>
-<a href="jobs.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">work</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Jobs</span>
-</a>
-<a href="tenders.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">request_quote</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Tenders</span>
-</a>
-<a href="marketplace.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">storefront</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Market</span>
-</a>
-<a href="applications.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Apps</span>
-</a>
-</nav>
+        async function fetchJobs() {
+            try {
+                const res = await fetch(`${API_BASE}/jobs`);
+                if (!res.ok) throw new Error('Failed to fetch jobs');
+                allJobs = await res.json();
+                renderJobs(allJobs);
+            } catch (err) {
+                console.error('Error fetching jobs:', err);
+                document.getElementById('jobs-container').innerHTML = `
+                    <div class="col-span-full text-center py-20 border-2 border-red-500 bg-red-50 text-red-700 font-bold uppercase tracking-wider">
+                        ⚠️ Error connecting to live jobs database. Please check your connection.
+                    </div>
+                `;
+            }
+        }
 
+        // Assign styling presets based on job title
+        function getJobPreset(job) {
+            const t = job.title.toLowerCase();
+            if (t.includes('cloud') || t.includes('infra')) {
+                return { percent: 97, tags: ['AWS', 'Kubernetes', 'Go'], icon: 'dns', color: 'bg-primary' };
+            }
+            if (t.includes('react') || t.includes('next.js') || t.includes('dev') || t.includes('frontend')) {
+                return { percent: 95, tags: ['Next.js', 'React', 'TypeScript'], icon: 'account_balance_wallet', color: 'bg-secondary' };
+            }
+            if (t.includes('security') || t.includes('sec')) {
+                return { percent: 92, tags: ['SecOps', 'ISO 27001', 'Docker'], icon: 'security', color: 'bg-tertiary' };
+            }
+            if (t.includes('ai') || t.includes('intelligence')) {
+                return { percent: 94, tags: ['LLMs', 'Strategy', 'Scaling'], icon: 'psychology', color: 'bg-primary' };
+            }
+            if (t.includes('quant') || t.includes('research')) {
+                return { percent: 91, tags: ['Python', 'Math', 'Risk'], icon: 'analytics', color: 'bg-secondary' };
+            }
+            if (t.includes('systems') || t.includes('architect')) {
+                return { percent: 98, tags: ['Rust', 'C++', 'Ledgers'], icon: 'developer_mode', color: 'bg-tertiary' };
+            }
+            if (t.includes('logistics')) {
+                return { percent: 93, tags: ['APIs', 'Go', 'Logistics'], icon: 'anchor', color: 'bg-primary' };
+            }
+            if (t.includes('full-stack') || t.includes('fullstack') || t.includes('engineer')) {
+                return { percent: 96, tags: ['Node.js', 'SQL', 'Docker'], icon: 'location_city', color: 'bg-secondary' };
+            }
+            
+            // Default preset for user-added admin jobs
+            const matchRate = 90 + (job.id % 9);
+            const standardTags = [job.type || 'Tech', 'SaaS', 'Placements'];
+            return { percent: matchRate, tags: standardTags, icon: 'work', color: 'bg-primary' };
+        }
 
-<!-- Floating Action Button -->
-<div class="fixed bottom-24 right-6 lg:right-[340px] z-50">
-<button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow-sm hover:translate-y-[-4px] transition-all btn-pop group">
-<span class="material-symbols-outlined text-xl md:text-xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
-</button>
-</div>
+        function renderJobs(jobs) {
+            const container = document.getElementById('jobs-container');
+            container.innerHTML = '';
 
-</body></html>
+            if (jobs.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-20 font-black uppercase tracking-widest text-on-surface-variant">
+                        No active jobs match your filters.
+                    </div>
+                `;
+                return;
+            }
 
+            jobs.forEach((job, idx) => {
+                const preset = getJobPreset(job);
+                const delay = (idx % 9) * 0.05;
 
+                const card = document.createElement('article');
+                card.className = 'bg-white border-4 border-on-surface rounded-none overflow-hidden group boxy-shadow-sm hover:translate-y-[-4px] transition-all duration-200 flex flex-col h-full cursor-pointer animate-slide-in';
+                card.style.animationDelay = `${delay}s`;
+                card.onclick = () => openJobModal(job);
 
+                card.innerHTML = `
+                    <div class="p-5 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start gap-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 ${preset.color} border-2 border-on-surface rounded-none flex items-center justify-center shrink-0">
+                                    <span class="material-symbols-outlined text-white text-2xl">${preset.icon}</span>
+                                </div>
+                                <div>
+                                    <h2 class="font-h2 text-md text-on-surface leading-tight font-black uppercase tracking-tight">${job.title}</h2>
+                                    <p class="text-[9px] text-on-surface-variant font-black uppercase tracking-widest mt-0.5">${job.company_name} • ${job.location}</p>
+                                </div>
+                            </div>
+                            <span class="bg-primary text-white border-2 border-on-surface px-2 py-0.5 text-[9px] font-black tracking-widest uppercase boxy-shadow-sm shrink-0">${preset.percent}% MATCH</span>
+                        </div>
 
+                        <div class="bg-surface-container-low p-3.5 border-l-4 ${preset.color} mb-4 flex-grow">
+                            <p class="text-xs leading-relaxed text-on-surface text-justify">
+                                <span class="font-black ${preset.color.replace('bg-', 'text-')} uppercase text-[9px] block mb-1">AI Logic Match</span> 
+                                ${job.description.length > 130 ? job.description.substring(0, 130) + '...' : job.description}
+                            </p>
+                        </div>
 
+                        <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                            ${preset.tags.map(t => `<span class="bg-surface-container-high px-2 py-0.5 border border-on-surface text-[9px] font-black uppercase tracking-wider">${t}</span>`).join('')}
+                        </div>
 
+                        <div class="flex items-center justify-between border-t-2 border-on-surface/10 pt-4 mt-auto">
+                            <span class="text-[10px] font-bold text-primary tracking-wider">${job.salary || 'Salary Disclosed'}</span>
+                            <button class="bg-primary text-white border-2 border-on-surface px-4 py-2 text-[10px] font-black uppercase tracking-widest boxy-shadow-sm btn-pop" onclick="event.stopPropagation(); openJobModal(${JSON.stringify(job).replace(/"/g, '&quot;')})">Apply Now</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
 
+        // Job details modal
+        function openJobModal(job) {
+            const preset = getJobPreset(job);
+            document.getElementById('apply-job-id').value = job.id;
+            document.getElementById('modal-title').textContent = job.title;
+            document.getElementById('modal-company-location').textContent = `${job.company_name} • ${job.location}`;
+            document.getElementById('modal-type').textContent = job.type || 'Engineering & Infra';
+            document.getElementById('modal-salary').textContent = job.salary || 'Salary Disclosed';
+            document.getElementById('modal-description').textContent = job.description;
 
+            // Update Icon preset
+            const iconContainer = document.getElementById('modal-icon-container');
+            const iconEl = document.getElementById('modal-icon');
+            iconContainer.className = `w-16 h-16 ${preset.color} border-2 border-on-surface flex items-center justify-center shrink-0`;
+            iconEl.textContent = preset.icon;
 
+            // Reset form
+            document.getElementById('apply-form').reset();
+            document.getElementById('apply-form').classList.remove('hidden');
+            document.getElementById('apply-success-msg').classList.add('hidden');
 
+            // Prefill with logged in user if available
+            const loggedInUser = JSON.parse(localStorage.getItem('user') || '{}');
+            if (loggedInUser.name) document.getElementById('apply-name').value = loggedInUser.name;
+            if (loggedInUser.email) document.getElementById('apply-email').value = loggedInUser.email;
 
+            document.getElementById('job-modal').classList.remove('hidden');
+        }
 
+        function closeJobModal() {
+            document.getElementById('job-modal').classList.add('hidden');
+        }
 
+        // Submit job application to real database
+        async function submitApplication(e) {
+            e.preventDefault();
+            const jobId = document.getElementById('apply-job-id').value;
+            const cvUrl = document.getElementById('apply-cv').value;
+            const token = localStorage.getItem('token');
 
+            if (!token) {
+                alert('Please sign in as a candidate to apply.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/jobs/${jobId}/apply`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ cv_url: cvUrl })
+                });
+
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Failed to submit application');
+
+                document.getElementById('apply-form').classList.add('hidden');
+                document.getElementById('apply-success-msg').classList.remove('hidden');
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        // Filtering
+        function filterJobs() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const region = document.getElementById('region-selector').value;
+            const sector = document.getElementById('sector-selector').value;
+
+            const filtered = allJobs.filter(job => {
+                // Search term match
+                const matchSearch = job.title.toLowerCase().includes(query) || 
+                                    job.company_name.toLowerCase().includes(query) || 
+                                    job.description.toLowerCase().includes(query);
+
+                // Region match
+                let matchRegion = true;
+                if (region === 'somali') {
+                    matchRegion = job.location.toLowerCase().includes('mogadishu') || 
+                                  job.location.toLowerCase().includes('hargeisa') || 
+                                  job.location.toLowerCase().includes('garowe') || 
+                                  job.location.toLowerCase().includes('somali') ||
+                                  job.location.toLowerCase().includes('djibouti');
+                } else if (region === 'intl') {
+                    matchRegion = !job.location.toLowerCase().includes('mogadishu') && 
+                                  !job.location.toLowerCase().includes('hargeisa') && 
+                                  !job.location.toLowerCase().includes('garowe') &&
+                                  !job.location.toLowerCase().includes('djibouti');
+                }
+
+                // Sector/Type match
+                let matchSector = true;
+                if (sector !== 'all') {
+                    matchSector = job.type === sector;
+                }
+
+                return matchSearch && matchRegion && matchSector;
+            });
+
+            renderJobs(filtered);
+        }
+
+        function setQuickFilter(term) {
+            document.getElementById('search-input').value = term;
+            filterJobs();
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchJobs);
+    </script>
+
+</body>
+</html>

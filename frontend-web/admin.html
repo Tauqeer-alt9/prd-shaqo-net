@@ -169,6 +169,70 @@
             </div>
         </div>
     </div>
+    
+    <!-- New Section: Job Posting Form & Category Breakdown Dashboard -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-10">
+        <!-- LEFT: Post New Career Listing Form -->
+        <div class="lg:col-span-7 bg-white border-2 border-on-surface boxy-shadow p-6">
+            <h2 class="text-lg font-black uppercase tracking-tight mb-2">Post New Career Listing</h2>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b-2 border-on-surface/10">Submit a live, approved vacancy directly to the careers explorer board</p>
+
+            <form id="add-job-form" onsubmit="createNewJob(event)" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Job Title</label>
+                        <input type="text" id="admin-job-title" placeholder="e.g. Senior Backend Engineer" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"/>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Company Name</label>
+                        <input type="text" id="admin-job-company" placeholder="e.g. Premier Bank" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"/>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Location</label>
+                        <input type="text" id="admin-job-location" placeholder="e.g. Mogadishu, Somalia" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"/>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Salary Range</label>
+                        <input type="text" id="admin-job-salary" placeholder="e.g. $80k - $110k" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"/>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Category Type</label>
+                        <select id="admin-job-sector" required class="w-full px-3 py-2 border-2 border-on-surface font-black uppercase tracking-widest text-xs rounded-none bg-surface focus:bg-white transition-all">
+                            <option value="Engineering & Infra">Engineering & Infra</option>
+                            <option value="Product & Design">Product & Design</option>
+                            <option value="Fintech & Banking">Fintech & Banking</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Detailed Job Description & Candidate Requirements</label>
+                    <textarea id="admin-job-desc" rows="4" placeholder="Include responsibilities, required skills (e.g. English communication, Computer literacy), and work experience..." required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-primary text-white border-2 border-on-surface py-3 font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] active:translate-y-0.5 transition-all btn-pop">
+                    ✓ Post and Auto-Approve Job Listing
+                </button>
+            </form>
+            <div id="add-job-success" class="hidden mt-4 p-3 bg-green-100 border-2 border-green-600 text-green-700 text-xs font-bold text-center">
+                ✓ New job successfully saved to MySQL database and published live!
+            </div>
+        </div>
+
+        <!-- RIGHT: Real-time Live Jobs Explorer Category breakdown dashboard -->
+        <div class="lg:col-span-5 bg-white border-2 border-on-surface boxy-shadow p-6">
+            <h2 class="text-lg font-black uppercase tracking-tight mb-2">Category Board Dashboard</h2>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b-2 border-on-surface/10">Real-time breakdown of active placements live on the Jobs Explorer page</p>
+
+            <div class="space-y-4" id="category-dashboard-container">
+                <!-- Loaded dynamically -->
+                <div class="text-center py-10 text-xs font-bold text-on-surface-variant">Loading live categories...</div>
+            </div>
+        </div>
+    </div>
 
 </main>
 
@@ -191,7 +255,114 @@ document.addEventListener('DOMContentLoaded', () => {
     loadTableData('users');
     initTableBrowser();
     initLogConsole();
+    loadCategoryDashboard();
 });
+
+// Load category dashboard breakdown in real-time
+async function loadCategoryDashboard() {
+    const container = document.getElementById('category-dashboard-container');
+    container.innerHTML = '<div class="text-xs font-bold text-on-surface-variant">Updating active categories...</div>';
+
+    try {
+        const res = await fetch(`${API_BASE}/jobs`, { headers: authHeaders() });
+        if (!res.ok) throw new Error('Failed to load careers for dashboard');
+        const jobs = await res.json();
+
+        // Group by type (Category)
+        const categories = {
+            'Engineering & Infra': [],
+            'Product & Design': [],
+            'Fintech & Banking': [],
+            'Others': []
+        };
+
+        jobs.forEach(job => {
+            const cat = job.type;
+            if (categories[cat]) {
+                categories[cat].push(job);
+            } else {
+                categories['Others'].push(job);
+            }
+        });
+
+        container.innerHTML = '';
+        Object.entries(categories).forEach(([name, list]) => {
+            const count = list.length;
+            const item = document.createElement('div');
+            item.className = 'border-2 border-on-surface p-4 bg-surface-container-low boxy-shadow-sm';
+
+            item.innerHTML = `
+                <div class="flex justify-between items-center pb-2 border-b border-on-surface/10 mb-3">
+                    <span class="font-black text-xs uppercase tracking-widest text-on-surface">${name}</span>
+                    <span class="bg-primary text-white text-[9px] font-black uppercase px-2 py-0.5 border border-on-surface boxy-shadow-sm">${count} ${count === 1 ? 'JOB' : 'JOBS'} LIVE</span>
+                </div>
+                ${count === 0 ? `
+                    <p class="text-[10px] text-on-surface-variant italic">No live postings in this category.</p>
+                ` : `
+                    <ul class="space-y-2 max-h-40 overflow-y-auto pr-1 terminal-scroll">
+                        ${list.map(j => `
+                            <li class="flex justify-between items-center text-[10px] font-bold bg-white p-2 border border-on-surface/15 hover:border-primary transition-all">
+                                <span class="text-on-surface leading-tight">${j.title} <span class="text-on-surface-variant">@ ${j.company_name}</span></span>
+                                <span class="text-primary uppercase tracking-wider shrink-0 text-[8px] font-black ml-2">${j.location}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `}
+            `;
+            container.appendChild(item);
+        });
+
+    } catch (err) {
+        container.innerHTML = `<div class="text-xs text-red-500 font-bold">${err.message}</div>`;
+    }
+}
+
+// Create new career listing from admin form
+async function createNewJob(e) {
+    e.preventDefault();
+    const title = document.getElementById('admin-job-title').value;
+    const company = document.getElementById('admin-job-company').value;
+    const location = document.getElementById('admin-job-location').value;
+    const salary = document.getElementById('admin-job-salary').value;
+    const type = document.getElementById('admin-job-sector').value;
+    const description = document.getElementById('admin-job-desc').value;
+
+    try {
+        const res = await fetch(`${API_BASE}/jobs`, {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify({
+                title,
+                company_name: company,
+                location,
+                salary,
+                type,
+                description
+            })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to publish job posting');
+
+        // Show success alert
+        const successAlert = document.getElementById('add-job-success');
+        successAlert.classList.remove('hidden');
+        setTimeout(() => successAlert.classList.add('hidden'), 5000);
+
+        // Reset form
+        document.getElementById('add-job-form').reset();
+
+        // Refresh stats, table browser, and category dashboard instantly!
+        loadStats();
+        loadCategoryDashboard();
+        if (document.getElementById('table-selector').value === 'jobs') {
+            loadTableData('jobs');
+        }
+
+    } catch (err) {
+        alert(err.message);
+    }
+}
 
 // Load platform stats
 async function loadStats() {

@@ -52,6 +52,8 @@ const initializeDatabase = async () => {
     const connection = await activePool.getConnection();
 
     try {
+        // Disable foreign key checks for seeding resilience
+        await connection.query('SET FOREIGN_KEY_CHECKS = 0;');
         console.log('Verifying relational database tables schema...');
 
         // 1. Roles Table
@@ -206,13 +208,20 @@ const initializeDatabase = async () => {
 
         // Seed initial Jobs, Companies, Blogs, Tenders if empty
         const [jobsCount] = await connection.query('SELECT COUNT(*) as count FROM jobs');
-        if (jobsCount[0].count === 0) {
+        if (jobsCount[0].count < 9) {
             console.log('Seeding initial careers database entities...');
+            await connection.query('DELETE FROM jobs');
             await connection.execute(`
-                INSERT IGNORE INTO jobs (title, description, company_name, location, salary, type, status, created_by) VALUES
-                ('Senior Full Stack Developer', 'Looking for an experienced Node.js and React engineer to architect enterprise recruitment tools.', 'Acme Tech Corp', 'San Francisco', '$4000 - $6000 / Month', 'Full-time', 'approved', 3),
-                ('Lead React Developer', 'Scale up our Next.js visual layer and integrate SaaS components.', 'Acme Tech Corp', 'Remote', '$1200 - $1500 / Month', 'Full-time', 'approved', 3),
-                ('Backend Engineer', 'Develop and maintain MySQL pipelines.', 'Nexus Finance Group', 'New York', '$3000 - $4500 / Month', 'Contract', 'pending', 3)
+                INSERT INTO jobs (id, title, description, company_name, location, salary, type, status, created_by) VALUES
+                (1, 'Cloud Infra Lead', 'Your Kubernetes expertise aligns with their new cloud billing and Mogadishu regional core gateway upgrades.', 'Somali Telecom', 'Mogadishu', '$95k - $130k', 'Engineering & Infra', 'approved', 1),
+                (2, 'React/Next.js Dev', 'Your front-end portfolio fits their strategic goal of shipping zero-noise transaction tools across the Somali region.', 'SomaliPay Fintech', 'Hargeisa', '$75k - $110k', 'Fintech & Banking', 'approved', 1),
+                (3, 'Security Director', 'Strong operational match for managing secure logistic systems and encrypted databases along cross-border hubs.', 'East Africa Trade', 'Nairobi', '$140k - $190k', 'Engineering & Infra', 'approved', 1),
+                (4, 'Director of AI', 'Your LLM architecture and previous NLP deployment experience place you as a top strategic executive candidate.', 'Aether Intelligence', 'London (Remote)', '$180k - $250k', 'Engineering & Infra', 'approved', 1),
+                (5, 'Quant Research Head', 'High compatibility with your mathematical risk model projects and emerging liquidity forecasting structures.', 'Bancroft Global', 'New York City', '$320k - $410k', 'Fintech & Banking', 'approved', 1),
+                (6, 'Systems Architect', 'High-performance system constraints match your distributed ledgers and multi-threaded systems architecture.', 'Neuralink Systems', 'San Francisco', '$220k - $310k', 'Engineering & Infra', 'approved', 1),
+                (7, 'Logistics Systems Lead', 'Direct experience with heavy payload transaction APIs and queue scheduling perfectly fits port automation.', 'Djibouti Port Auth', 'Djibouti City', '$110k - $145k', 'Product & Design', 'approved', 1),
+                (8, 'Full-Stack Engineer', 'Your municipal database and ledger integrations make you an elite asset for regional ledger rollouts.', 'Garowe Smart City Project', 'Garowe', '$80k - $115k', 'Engineering & Infra', 'approved', 1),
+                (9, 'Lead UX Architect', 'High alignment with mobile money wallet redesigns and robust, localized East African usability layouts.', 'Telesom Systems', 'Hargeisa', '$70k - $95k', 'Product & Design', 'approved', 1)
             `);
 
             await connection.execute(`
@@ -243,6 +252,7 @@ const initializeDatabase = async () => {
     } catch (err) {
         console.error('Failed to verify or seed database tables:', err);
     } finally {
+        await connection.query('SET FOREIGN_KEY_CHECKS = 1;').catch(() => {});
         connection.release();
     }
 };

@@ -1,0 +1,16 @@
+nohup: ignoring input
+
+> frontend@0.1.0 dev
+> next dev -p 3000
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.0.1.4:3000
+✓ Ready in 712ms
+
+ HEAD / 200 in 569ms (next.js: 301ms, application-code: 268ms)
+ HEAD / 200 in 60ms (next.js: 6ms, application-code: 54ms)
+ GET / 200 in 81ms (next.js: 4ms, application-code: 77ms)
+ GET /login 200 in 1127ms (next.js: 1067ms, application-code: 59ms)
+ GET /login 200 in 98ms (next.js: 5ms, application-code: 93ms)
+ GET /login 200 in 56ms (next.js: 4ms, application-code: 52ms)
