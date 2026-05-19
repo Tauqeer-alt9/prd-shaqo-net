@@ -1,1 +1,0 @@
-# prd-shaqo-net
