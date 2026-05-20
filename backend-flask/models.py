@@ -22,16 +22,25 @@ class UserRole(db.Model):
 class User(db.Model):
     __tablename__ = 'users'
     id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(255), nullable=True)
     email = db.Column(db.String(150), unique=True, nullable=False, index=True)
-    password_hash = db.Column(db.String(256), nullable=False)
+    password_hash = db.Column('password', db.String(256), nullable=False)
     role_id = db.Column(db.Integer, db.ForeignKey('user_roles.id'), nullable=False)
-    is_active = db.Column(db.Boolean, default=True)
+    status = db.Column(db.String(50), default='active')
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
     role = db.relationship('UserRole', backref=db.backref('users', lazy=True))
     profile = db.relationship('Profile', backref='user', uselist=False, cascade="all, delete-orphan")
     job_seeker = db.relationship('JobSeeker', backref='user', uselist=False, cascade="all, delete-orphan")
     recruiter = db.relationship('Recruiter', backref='user', uselist=False, cascade="all, delete-orphan")
+
+    @property
+    def is_active(self):
+        return self.status == 'active'
+
+    @is_active.setter
+    def is_active(self, value):
+        self.status = 'active' if value else 'inactive'
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
@@ -43,8 +52,10 @@ class User(db.Model):
         return {
             'id': self.id,
             'email': self.email,
+            'name': self.name,
             'role': self.role.role_name if self.role else None,
             'is_active': self.is_active,
+            'status': self.status,
             'created_at': self.created_at.isoformat()
         }
 
@@ -58,6 +69,7 @@ class Profile(db.Model):
     avatar_url = db.Column(db.String(255), nullable=True)
     domain_preference = db.Column(db.String(100), nullable=True)
     stream_preference = db.Column(db.String(100), nullable=True)
+    cover_url = db.Column(db.String(255), nullable=True)
 
     def to_dict(self):
         return {
@@ -68,7 +80,8 @@ class Profile(db.Model):
             'phone_number': self.phone_number,
             'avatar_url': self.avatar_url,
             'domain_preference': self.domain_preference,
-            'stream_preference': self.stream_preference
+            'stream_preference': self.stream_preference,
+            'cover_url': self.cover_url
         }
 
 # Backward compatible Employee table for CRUD demonstration
@@ -178,7 +191,7 @@ class IdentificationDoc(db.Model):
 # ==========================================
 
 class Company(db.Model):
-    __tablename__ = 'companies'
+    __tablename__ = 'sq_companies'
     id = db.Column(db.Integer, primary_key=True)
     company_name = db.Column(db.String(150), unique=True, nullable=False)
     website = db.Column(db.String(150), nullable=True)
@@ -204,13 +217,13 @@ class Recruiter(db.Model):
     __tablename__ = 'recruiters'
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), unique=True, nullable=False)
-    company_id = db.Column(db.Integer, db.ForeignKey('companies.id'), nullable=False)
+    company_id = db.Column(db.Integer, db.ForeignKey('sq_companies.id'), nullable=False)
     job_title = db.Column(db.String(100), nullable=True)
 
 class CompanyDocument(db.Model):
     __tablename__ = 'company_documents'
     id = db.Column(db.Integer, primary_key=True)
-    company_id = db.Column(db.Integer, db.ForeignKey('companies.id'), nullable=False)
+    company_id = db.Column(db.Integer, db.ForeignKey('sq_companies.id'), nullable=False)
     doc_type = db.Column(db.String(50), nullable=False)
     file_path = db.Column(db.String(255), nullable=False)
     uploaded_at = db.Column(db.DateTime, default=datetime.utcnow)
@@ -230,9 +243,9 @@ class JobLocation(db.Model):
     location_name = db.Column(db.String(100), unique=True, nullable=False)
 
 class Job(db.Model):
-    __tablename__ = 'jobs'
+    __tablename__ = 'sq_jobs'
     id = db.Column(db.Integer, primary_key=True)
-    company_id = db.Column(db.Integer, db.ForeignKey('companies.id'), nullable=False)
+    company_id = db.Column(db.Integer, db.ForeignKey('sq_companies.id'), nullable=False)
     category_id = db.Column(db.Integer, db.ForeignKey('job_categories.id'), nullable=False)
     location_id = db.Column(db.Integer, db.ForeignKey('job_locations.id'), nullable=False)
     title = db.Column(db.String(150), nullable=False)
@@ -261,13 +274,13 @@ class Job(db.Model):
 class JobRequirement(db.Model):
     __tablename__ = 'job_requirements'
     id = db.Column(db.Integer, primary_key=True)
-    job_id = db.Column(db.Integer, db.ForeignKey('jobs.id'), nullable=False)
+    job_id = db.Column(db.Integer, db.ForeignKey('sq_jobs.id'), nullable=False)
     requirement_desc = db.Column(db.Text, nullable=False)
 
 class JobBenefit(db.Model):
     __tablename__ = 'job_benefits'
     id = db.Column(db.Integer, primary_key=True)
-    job_id = db.Column(db.Integer, db.ForeignKey('jobs.id'), nullable=False)
+    job_id = db.Column(db.Integer, db.ForeignKey('sq_jobs.id'), nullable=False)
     benefit_desc = db.Column(db.Text, nullable=False)
 
 # ==========================================
@@ -280,28 +293,28 @@ class ApplicationStatus(db.Model):
     status_name = db.Column(db.String(50), unique=True, nullable=False)
 
 class Application(db.Model):
-    __tablename__ = 'applications'
+    __tablename__ = 'sq_applications'
     id = db.Column(db.Integer, primary_key=True)
-    job_id = db.Column(db.Integer, db.ForeignKey('jobs.id'), nullable=False)
+    job_id = db.Column(db.Integer, db.ForeignKey('sq_jobs.id'), nullable=False)
     job_seeker_id = db.Column(db.Integer, db.ForeignKey('job_seekers.id'), nullable=False)
     status_id = db.Column(db.Integer, db.ForeignKey('application_status.id'), nullable=False)
     cover_letter = db.Column(db.Text, nullable=True)
     submitted_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    status = db.relationship('ApplicationStatus', backref=db.backref('applications', lazy=True))
+    status = db.relationship('ApplicationStatus', backref=db.backref('sq_applications', lazy=True))
     shortlists = db.relationship('Shortlist', backref='application', cascade="all, delete-orphan")
     interviews = db.relationship('Interview', backref='application', cascade="all, delete-orphan")
 
 class Shortlist(db.Model):
     __tablename__ = 'shortlists'
     id = db.Column(db.Integer, primary_key=True)
-    application_id = db.Column(db.Integer, db.ForeignKey('applications.id'), nullable=False)
+    application_id = db.Column(db.Integer, db.ForeignKey('sq_applications.id'), nullable=False)
     added_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class Interview(db.Model):
     __tablename__ = 'interviews'
     id = db.Column(db.Integer, primary_key=True)
-    application_id = db.Column(db.Integer, db.ForeignKey('applications.id'), nullable=False)
+    application_id = db.Column(db.Integer, db.ForeignKey('sq_applications.id'), nullable=False)
     interview_date = db.Column(db.DateTime, nullable=False)
     interview_type = db.Column(db.String(50), nullable=True)
     meeting_link = db.Column(db.String(255), nullable=True)
@@ -319,7 +332,7 @@ class Message(db.Model):
 # ==========================================
 
 class Tender(db.Model):
-    __tablename__ = 'tenders'
+    __tablename__ = 'sq_tenders'
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(150), nullable=False)
     organization = db.Column(db.String(150), nullable=False)
@@ -371,7 +384,7 @@ class AuditLog(db.Model):
 class Subscription(db.Model):
     __tablename__ = 'subscriptions'
     id = db.Column(db.Integer, primary_key=True)
-    company_id = db.Column(db.Integer, db.ForeignKey('companies.id'), nullable=False)
+    company_id = db.Column(db.Integer, db.ForeignKey('sq_companies.id'), nullable=False)
     plan_name = db.Column(db.String(50), nullable=False)
     status = db.Column(db.String(50), default='Active')
     start_date = db.Column(db.DateTime, default=datetime.utcnow)

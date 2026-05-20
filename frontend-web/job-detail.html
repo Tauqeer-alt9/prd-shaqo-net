@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Shaqonet | Job Details</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="guard.js"></script>
+</head>
+<body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
+
+    <!-- TopAppBar -->
+    <header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-8 md:px-20 glass-header">
+        <a href="landing.html" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 bg-primary border-2 border-on-surface flex items-center justify-center group-hover:bg-on-surface transition-colors">
+                <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">work</span>
+            </div>
+            <h2 class="text-xl font-black tracking-tighter text-on-surface uppercase group-hover:text-primary transition-colors">Shaqonet</h2>
+        </a>
+
+        <nav class="hidden xl:flex items-center gap-1 mx-auto text-xs font-black uppercase tracking-widest">
+            <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="index.html">
+                <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                <span class="whitespace-nowrap">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-2 px-3 py-2 rounded-none text-primary font-bold bg-surface-container-high transition-colors duration-200" href="jobs.html">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">work</span>
+                <span class="whitespace-nowrap">Explore Jobs</span>
+            </a>
+            <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="tenders.html">
+                <span class="material-symbols-outlined text-[20px]">request_quote</span>
+                <span class="whitespace-nowrap">Tenders</span>
+            </a>
+            <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="marketplace.html">
+                <span class="material-symbols-outlined text-[20px]">storefront</span>
+                <span class="whitespace-nowrap">Marketplace</span>
+            </a>
+            <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="applications.html">
+                <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+                <span class="whitespace-nowrap">Applications</span>
+            </a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2 md:gap-4">
+                <button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+                <button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
+                    <span class="material-symbols-outlined">logout</span>
+                </button>
+                <a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
+                    <img alt="User profile" class="w-full h-full object-cover" src="assets/img/profile_icon.jpg"/>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="pt-32 min-h-screen bg-background pb-32">
+        <div class="max-w-4xl mx-auto px-4 md:px-8 animate-slide-in">
+            <!-- Back button -->
+            <a href="jobs.html" class="inline-flex items-center gap-2 bg-white border-2 border-on-surface px-4 py-2 text-xs font-black uppercase tracking-widest boxy-shadow-sm hover:translate-y-[-2px] active:translate-y-0.5 transition-all mb-8">
+                <span class="material-symbols-outlined text-sm">arrow_back</span>
+                Back to Explorer
+            </a>
+
+            <!-- Loading Skeleton -->
+            <div id="loading-spinner" class="text-center py-20 border-4 border-on-surface bg-white boxy-shadow">
+                <div class="inline-block w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p class="text-xs font-black uppercase tracking-widest text-on-surface-variant">Loading career details from database...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-container" class="hidden text-center py-20 border-4 border-red-500 bg-red-50 text-red-700 font-bold uppercase tracking-wider boxy-shadow">
+                <span class="material-symbols-outlined text-4xl mb-2 text-red-600">error</span>
+                <p id="error-message">⚠️ Error fetching career listing. It may not exist or has been removed.</p>
+            </div>
+
+            <!-- Job Detailed Card -->
+            <article id="job-detail-card" class="hidden bg-white border-4 border-on-surface p-6 md:p-10 boxy-shadow">
+                <!-- Header Segment -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-6 border-b-2 border-on-surface/10 mb-8">
+                    <div class="flex items-center gap-4">
+                        <div id="job-icon-container" class="w-16 h-16 bg-primary border-2 border-on-surface flex items-center justify-center shrink-0">
+                            <span id="job-icon" class="material-symbols-outlined text-white text-3xl">work</span>
+                        </div>
+                        <div>
+                            <h1 id="job-title" class="font-h1 text-2xl md:text-4xl font-black text-on-surface uppercase tracking-tight leading-tight">Job Title</h1>
+                            <p id="job-meta" class="text-xs text-on-surface-variant font-black uppercase tracking-widest mt-1">Company Name • Location</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span id="job-type" class="bg-surface-container-high px-2 py-1 border border-on-surface text-[10px] font-black uppercase tracking-wider">Engineering & Infra</span>
+                        <span id="job-salary" class="bg-primary/10 text-primary px-2 py-1 border border-primary text-[10px] font-black uppercase tracking-wider">Salary Disclosed</span>
+                    </div>
+                </div>
+
+                <!-- Main Grid layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Left: Description and Requirements -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="border-2 border-on-surface p-6 bg-surface-container-low boxy-shadow-sm">
+                            <h3 class="font-black text-xs uppercase tracking-widest text-primary mb-3">Job Description</h3>
+                            <p id="job-description" class="text-sm leading-relaxed text-on-surface font-medium whitespace-pre-line"></p>
+                        </div>
+
+                        <div class="border-2 border-on-surface p-6 bg-white boxy-shadow-sm">
+                            <h3 class="font-black text-xs uppercase tracking-widest text-on-surface mb-3">General Candidate Requirements</h3>
+                            <ul class="space-y-2.5 text-xs font-bold text-on-surface-variant">
+                                <li class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                                    Strong communications skills (both verbal and written)
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                                    Professional experience with related tech stack & tools
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                                    Relevant university degree or matching professional certifications
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                                    Valid identification documents and work authorization
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right: Apply Panel -->
+                    <div class="lg:col-span-1">
+                        <div class="border-4 border-on-surface p-6 bg-surface-container-low boxy-shadow-sm sticky top-24">
+                            <h3 class="font-black text-md uppercase tracking-tight text-on-surface mb-4">Submit Easy Application</h3>
+                            
+                            <form id="apply-form" onsubmit="submitApplication(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-[10px] font-black uppercase tracking-widest mb-1">Your Full Name</label>
+                                    <input type="text" id="apply-name" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-white focus:bg-white transition-all"/>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-black uppercase tracking-widest mb-1">Email Address</label>
+                                    <input type="email" id="apply-email" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-white focus:bg-white transition-all"/>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-black uppercase tracking-widest mb-1">Resume / CV Web URL</label>
+                                    <input type="url" id="apply-cv" required placeholder="https://example.com/resume.pdf" class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-white focus:bg-white transition-all"/>
+                                </div>
+                                <button type="submit" class="w-full bg-primary text-white border-2 border-on-surface py-3 font-black uppercase tracking-widest text-[10px] boxy-shadow-sm hover:translate-y-[-2px] active:translate-y-0.5 transition-all btn-pop">
+                                    Submit Application
+                                </button>
+                            </form>
+
+                            <div id="apply-success-msg" class="hidden p-4 bg-green-100 border-2 border-green-600 text-green-700 text-xs font-bold text-center boxy-shadow-sm">
+                                <span class="material-symbols-outlined text-2xl mb-1 text-green-600 block">check_circle</span>
+                                Applied successfully in real time!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Mobile Top Navigation -->
+    <nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-on-surface flex justify-around items-center h-16 boxy-shadow">
+        <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
+        </a>
+        <a href="jobs.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">work</span>
+            <span class="text-[10px] font-black uppercase tracking-tighter">Jobs</span>
+        </a>
+        <a href="tenders.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">request_quote</span>
+            <span class="text-[10px] font-black uppercase tracking-tighter">Tenders</span>
+        </a>
+        <a href="marketplace.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">storefront</span>
+            <span class="text-[10px] font-black uppercase tracking-tighter">Market</span>
+        </a>
+        <a href="applications.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+            <span class="text-[10px] font-black uppercase tracking-tighter">Apps</span>
+        </a>
+    </nav>
+
+    <script>
+        const API_BASE = '/api';
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobId = urlParams.get('id');
+
+        // Dynamic styling helper
+        function getJobPreset(title) {
+            const t = title.toLowerCase();
+            if (t.includes('cloud') || t.includes('infra')) {
+                return { icon: 'dns', color: 'bg-primary' };
+            }
+            if (t.includes('react') || t.includes('next.js') || t.includes('dev') || t.includes('frontend')) {
+                return { icon: 'account_balance_wallet', color: 'bg-secondary' };
+            }
+            if (t.includes('security') || t.includes('sec')) {
+                return { icon: 'security', color: 'bg-tertiary' };
+            }
+            if (t.includes('ai') || t.includes('intelligence')) {
+                return { icon: 'psychology', color: 'bg-primary' };
+            }
+            if (t.includes('quant') || t.includes('research')) {
+                return { icon: 'analytics', color: 'bg-secondary' };
+            }
+            if (t.includes('systems') || t.includes('architect')) {
+                return { icon: 'developer_mode', color: 'bg-tertiary' };
+            }
+            return { icon: 'work', color: 'bg-primary' };
+        }
+
+        async function fetchJobDetails() {
+            if (!jobId) {
+                showError('No job listing specified.');
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/jobs/${jobId}`);
+                if (!res.ok) throw new Error('Job listing not found');
+                const job = await res.json();
+                
+                // Populate elements
+                document.getElementById('job-title').textContent = job.title;
+                document.getElementById('job-meta').textContent = `${job.company_name} • ${job.location}`;
+                document.getElementById('job-type').textContent = job.type || 'Tech Placements';
+                document.getElementById('job-salary').textContent = job.salary || 'Salary Disclosed';
+                document.getElementById('job-description').textContent = job.description;
+
+                // Preset icon styling
+                const preset = getJobPreset(job.title);
+                document.getElementById('job-icon-container').className = `w-16 h-16 ${preset.color} border-2 border-on-surface flex items-center justify-center shrink-0`;
+                document.getElementById('job-icon').textContent = preset.icon;
+
+                // Show main layout, hide loading
+                document.getElementById('loading-spinner').classList.add('hidden');
+                document.getElementById('job-detail-card').classList.remove('hidden');
+
+                // Prefill user data if logged in
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                if (user.name) document.getElementById('apply-name').value = user.name;
+                if (user.email) document.getElementById('apply-email').value = user.email;
+
+            } catch (err) {
+                console.error(err);
+                showError(err.message);
+            }
+        }
+
+        function showError(msg) {
+            document.getElementById('loading-spinner').classList.add('hidden');
+            document.getElementById('error-message').textContent = `⚠️ ${msg}`;
+            document.getElementById('error-container').classList.remove('hidden');
+        }
+
+        async function submitApplication(e) {
+            e.preventDefault();
+            const cvUrl = document.getElementById('apply-cv').value;
+            const token = localStorage.getItem('token');
+
+            if (!token) {
+                alert('Please login as a candidate to apply for jobs.');
+                window.location.href = `login.html?redirect=job-detail.html?id=${jobId}`;
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/jobs/${jobId}/apply`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ cv_url: cvUrl })
+                });
+
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Failed to submit application.');
+
+                document.getElementById('apply-form').classList.add('hidden');
+                document.getElementById('apply-success-msg').classList.remove('hidden');
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchJobDetails);
+    </script>
+</body>
+</html>

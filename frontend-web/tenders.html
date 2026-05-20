@@ -19,7 +19,7 @@
 <div class="ml-0 min-h-screen flex flex-col pt-20">
 <!-- TopAppBar -->
 <header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-4 md:px-lg glass-header">
-<a href="landing.html" class="flex items-center gap-4 group"><div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors"><span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span></div><div><h2 class="font-h2 text-xl font-black text-on-surface uppercase tracking-tighter leading-none group-hover:text-primary transition-colors">WorkMate Pro</h2></div></a>
+<a href="landing.html" class="flex items-center gap-4 group"><div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors"><span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span></div><div><h2 class="font-h2 text-xl font-black text-on-surface uppercase tracking-tighter leading-none group-hover:text-primary transition-colors">Shaqonet</h2></div></a>
 
 <nav class="hidden xl:flex items-center gap-1 mx-auto">
 <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="index.html">
@@ -146,91 +146,15 @@ Sort
 <th class="p-md font-black uppercase text-[10px] tracking-widest text-on-surface-variant text-center">Actions</th>
 </tr>
 </thead>
-<tbody class="divide-y-2 divide-on-surface/10">
-<!-- Row 1 -->
-<tr class="hover:bg-surface-container-low transition-colors group">
-<td class="p-md font-stats-tabular text-xs font-bold text-on-surface-variant">#TND-9042</td>
-<td class="p-md font-body-md font-black text-primary uppercase tracking-tight">Smart City Grid Expansion Phase II</td>
-<td class="p-md font-body-sm font-medium">Metropolitan Dev. Auth.</td>
-<td class="p-md font-stats-tabular text-on-surface font-black text-right">1,240,000.00</td>
-<td class="p-md">
-<div class="flex items-center gap-xs">
-<div class="w-16 h-2 bg-surface-container rounded-none border border-on-surface overflow-hidden">
-<div class="w-4/5 h-full bg-primary"></div>
-</div>
-<span class="font-black text-[10px] uppercase text-primary">Low</span>
-</div>
-</td>
-<td class="p-md font-stats-tabular text-on-surface font-bold">12 Oct 2023</td>
-<td class="p-md text-center">
-<button class="p-2 hover:bg-primary/10 rounded-none border-2 border-transparent hover:border-on-surface transition-all">
-<span class="material-symbols-outlined text-primary">visibility</span>
-</button>
-</td>
-</tr>
-<!-- Row 2 -->
-<tr class="hover:bg-surface-container-low transition-colors group bg-surface-container-low/20">
-<td class="p-md font-stats-tabular text-xs font-bold text-on-surface-variant">#TND-1108</td>
-<td class="p-md font-body-md font-black text-primary uppercase tracking-tight">Cloud Infrastructure Modernization</td>
-<td class="p-md font-body-sm font-medium">Federal Digital Bureau</td>
-<td class="p-md font-stats-tabular text-on-surface font-black text-right">8,900,000.00</td>
-<td class="p-md">
-<div class="flex items-center gap-xs">
-<div class="w-16 h-2 bg-surface-container rounded-none border border-on-surface overflow-hidden">
-<div class="w-1/3 h-full bg-on-tertiary-container"></div>
-</div>
-<span class="font-black text-[10px] uppercase text-on-tertiary-container">High</span>
-</div>
-</td>
-<td class="p-md font-stats-tabular text-on-error font-black">24h Left</td>
-<td class="p-md text-center">
-<button class="p-2 hover:bg-primary/10 rounded-none border-2 border-transparent hover:border-on-surface transition-all">
-<span class="material-symbols-outlined text-primary">visibility</span>
-</button>
-</td>
-</tr>
+<tbody id="tenders-table-body" class="divide-y-2 divide-on-surface/10">
+<!-- Dynamic rows -->
 </tbody>
 </table>
 </div>
 
 <!-- Mobile Card View -->
-<div class="md:hidden flex flex-col divide-y-2 divide-on-surface/10">
-<!-- Card 1 -->
-<div class="p-4 bg-surface active:bg-surface-container transition-colors">
-<div class="flex justify-between items-start mb-2">
-<span class="text-[10px] font-black text-on-surface-variant bg-surface-container px-2 py-0.5 border border-on-surface">#TND-9042</span>
-<span class="text-xs font-black text-primary uppercase tracking-widest">12 Oct 2023</span>
-</div>
-<h3 class="font-black text-lg text-on-surface uppercase tracking-tighter leading-tight mb-2">Smart City Grid Expansion Phase II</h3>
-<p class="text-body-sm text-on-surface-variant mb-4">Issuer: Metropolitan Dev. Auth.</p>
-<div class="flex items-end justify-between">
-<div class="flex flex-col gap-1">
-<span class="text-[10px] font-black uppercase text-on-surface-variant">Value (USD)</span>
-<span class="text-xl font-black text-primary">1,240,000.00</span>
-</div>
-<button class="bg-primary text-on-primary border-2 border-on-surface p-2 boxy-shadow-sm active:translate-y-1 transition-transform">
-<span class="material-symbols-outlined">analytics</span>
-</button>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="p-4 bg-surface active:bg-surface-container transition-colors">
-<div class="flex justify-between items-start mb-2">
-<span class="text-[10px] font-black text-on-surface-variant bg-surface-container px-2 py-0.5 border border-on-surface">#TND-1108</span>
-<span class="text-xs font-black text-on-error uppercase tracking-widest">24h Left</span>
-</div>
-<h3 class="font-black text-lg text-on-surface uppercase tracking-tighter leading-tight mb-2">Cloud Infrastructure Modernization</h3>
-<p class="text-body-sm text-on-surface-variant mb-4">Issuer: Federal Digital Bureau</p>
-<div class="flex items-end justify-between">
-<div class="flex flex-col gap-1">
-<span class="text-[10px] font-black uppercase text-on-surface-variant">Value (USD)</span>
-<span class="text-xl font-black text-primary">8,900,000.00</span>
-</div>
-<button class="bg-primary text-on-primary border-2 border-on-surface p-2 boxy-shadow-sm active:translate-y-1 transition-transform">
-<span class="material-symbols-outlined">analytics</span>
-</button>
-</div>
-</div>
+<div id="tenders-mobile-cards" class="md:hidden flex flex-col divide-y-2 divide-on-surface/10">
+<!-- Dynamic cards -->
 </div>
 <!-- Comparison Drawer (Minimized) -->
 <div class="mt-auto border-t-2 border-on-surface bg-surface-container p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -392,6 +316,95 @@ Sort
 <span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
 </button>
 </div>
+
+
+<script>
+const API_BASE = '/api';
+
+async function fetchTenders() {
+    const tableBody = document.getElementById('tenders-table-body');
+    const mobileCards = document.getElementById('tenders-mobile-cards');
+    
+    tableBody.innerHTML = '<tr><td colspan="7" class="p-8 text-center text-on-surface-variant font-bold">Loading active tenders...</td></tr>';
+    mobileCards.innerHTML = '<div class="p-8 text-center text-on-surface-variant font-bold">Loading active tenders...</div>';
+
+    try {
+        const res = await fetch(`${API_BASE}/tenders`);
+        if (!res.ok) throw new Error('Failed to load tenders');
+        const tenders = await res.json();
+
+        if (tenders.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="7" class="p-8 text-center text-on-surface-variant italic">No active procurement tenders available.</td></tr>';
+            mobileCards.innerHTML = '<div class="p-8 text-center text-on-surface-variant italic">No active procurement tenders available.</div>';
+            return;
+        }
+
+        tableBody.innerHTML = '';
+        mobileCards.innerHTML = '';
+
+        tenders.forEach((t, index) => {
+            const dateStr = new Date(t.deadline).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            
+            // Desktop table row
+            const tr = document.createElement('tr');
+            tr.className = `hover:bg-surface-container-low transition-colors group ${index % 2 === 1 ? 'bg-surface-container-low/20' : ''}`;
+            tr.innerHTML = `
+                <td class="p-md font-stats-tabular text-xs font-bold text-on-surface-variant">#TND-${t.id}</td>
+                <td class="p-md font-body-md font-black text-primary uppercase tracking-tight">${t.title}</td>
+                <td class="p-md font-body-sm font-medium">Government Procurement</td>
+                <td class="p-md font-stats-tabular text-on-surface font-black text-right">Disclosed on Request</td>
+                <td class="p-md">
+                    <div class="flex items-center gap-xs">
+                        <div class="w-16 h-2 bg-surface-container rounded-none border border-on-surface overflow-hidden">
+                            <div class="w-4/5 h-full bg-primary"></div>
+                        </div>
+                        <span class="font-black text-[10px] uppercase text-primary">Medium</span>
+                    </div>
+                </td>
+                <td class="p-md font-stats-tabular text-on-surface font-bold">${dateStr}</td>
+                <td class="p-md text-center">
+                    <button onclick="showTenderDetails(${JSON.stringify(t.description).replace(/"/g, '&quot;')})" class="p-2 hover:bg-primary/10 rounded-none border-2 border-transparent hover:border-on-surface transition-all">
+                        <span class="material-symbols-outlined text-primary">visibility</span>
+                    </button>
+                </td>
+            `;
+            tableBody.appendChild(tr);
+
+            // Mobile card
+            const card = document.createElement('div');
+            card.className = 'p-4 bg-surface active:bg-surface-container transition-colors';
+            card.innerHTML = `
+                <div class="flex justify-between items-start mb-2">
+                    <span class="text-[10px] font-black text-on-surface-variant bg-surface-container px-2 py-0.5 border border-on-surface">#TND-${t.id}</span>
+                    <span class="text-xs font-black text-primary uppercase tracking-widest">${dateStr}</span>
+                </div>
+                <h3 class="font-black text-lg text-on-surface uppercase tracking-tighter leading-tight mb-2">${t.title}</h3>
+                <p class="text-body-sm text-on-surface-variant mb-4">Issuer: Government Procurement</p>
+                <div class="flex items-end justify-between">
+                    <div class="flex flex-col gap-1">
+                        <span class="text-[10px] font-black uppercase text-on-surface-variant">Scope Preview</span>
+                        <span class="text-xs font-medium text-on-surface truncate max-w-[200px]">${t.description}</span>
+                    </div>
+                    <button onclick="showTenderDetails(${JSON.stringify(t.description).replace(/"/g, '&quot;')})" class="bg-primary text-on-primary border-2 border-on-surface p-2 boxy-shadow-sm active:translate-y-1 transition-transform">
+                        <span class="material-symbols-outlined">visibility</span>
+                    </button>
+                </div>
+            `;
+            mobileCards.appendChild(card);
+        });
+
+    } catch (err) {
+        tableBody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-red-500 font-bold">Error: ${err.message}</td></tr>`;
+        mobileCards.innerHTML = `<div class="p-8 text-center text-red-500 font-bold">Error: ${err.message}</div>`;
+    }
+}
+
+function showTenderDetails(desc) {
+    alert('TENDER SCOPE & DETAILS:\n\n' + desc);
+}
+
+document.addEventListener('DOMContentLoaded', fetchTenders);
+</script>
 
 </body></html>
 

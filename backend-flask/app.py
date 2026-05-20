@@ -193,10 +193,10 @@ def google_login():
     email = "alexander.sterling@shaqo.net"
     name = "Alexander Sterling"
     
-    role = UserRole.query.filter_by(role_name='job_seeker').first()
+    role = UserRole.query.filter_by(role_name='candidate').first()
     user = User.query.filter_by(email=email).first()
     if not user:
-        user = User(email=email, role_id=role.id)
+        user = User(email=email, role_id=role.id if role else 4, name=name)
         user.set_password("google-sso-bypass-security")
         db.session.add(user)
         db.session.commit()
@@ -215,8 +215,8 @@ def google_login():
     user_data = {
         'id': user.id,
         'email': user.email,
-        'name': name,
-        'role': 'job_seeker',
+        'name': user.name or name,
+        'role': user.role.role_name if user.role else 'candidate',
         'profile': profile_dict
     }
     
@@ -329,9 +329,9 @@ def get_admin_stats():
         stats = {
             'users': db.session.query(db.func.count(User.id)).scalar() or 0,
             'profiles': db.session.query(db.func.count(Profile.id)).scalar() or 0,
-            'companies': db.session.query(db.func.count(Company.id)).scalar() or 0,
-            'jobs': db.session.query(db.func.count(Job.id)).scalar() or 0,
-            'applications': db.session.query(db.func.count(Application.id)).scalar() or 0,
+            'sq_companies': db.session.query(db.func.count(Company.id)).scalar() or 0,
+            'sq_jobs': db.session.query(db.func.count(Job.id)).scalar() or 0,
+            'sq_applications': db.session.query(db.func.count(Application.id)).scalar() or 0,
             'employees': db.session.query(db.func.count(Employee.id)).scalar() or 0
         }
         return jsonify(stats), 200
@@ -404,9 +404,9 @@ def update_profile():
     if not user:
         # Create user automatically to resolve stale session/reset DB sync!
         from models import UserRole
-        role = UserRole.query.filter_by(role_name='job_seeker').first()
+        role = UserRole.query.filter_by(role_name='candidate').first()
         target_email = email or "alexander.sterling@shaqo.net"
-        user = User(email=target_email, role_id=role.id if role else 1)
+        user = User(email=target_email, role_id=role.id if role else 4)
         user.set_password("google-sso-bypass-security")
         db.session.add(user)
         db.session.commit()
@@ -427,6 +427,11 @@ def update_profile():
         profile.domain_preference = data['domain_preference']
     if 'stream_preference' in data:
         profile.stream_preference = data['stream_preference']
+
+    # Sync name in users table
+    first = profile.first_name or ''
+    last = profile.last_name or ''
+    user.name = f"{first} {last}".strip() or "User"
         
     db.session.commit()
     
@@ -439,6 +444,80 @@ def update_profile():
         'profile': profile.to_dict()
     }
     return jsonify({'message': 'Profile updated successfully', 'user': user_data}), 200
+
+import time
+from werkzeug.utils import secure_filename
+from flask import send_from_directory
+
+UPLOAD_FOLDER = '/app/uploads/profile'
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+@app.route('/api/users/profile/upload', methods=['POST'])
+def upload_profile_image():
+    if 'file' not in request.files:
+        return jsonify({'message': 'No file part'}), 400
+    file = request.files['file']
+    if file.filename == '':
+        return jsonify({'message': 'No selected file'}), 400
+        
+    user_id = request.form.get('user_id')
+    email = request.form.get('email')
+    img_type = request.form.get('type') # 'avatar' or 'cover'
+    
+    if not img_type or img_type not in ['avatar', 'cover']:
+        return jsonify({'message': 'Invalid image type'}), 400
+        
+    user = None
+    if user_id:
+        try:
+            user = User.query.get(int(user_id))
+        except (ValueError, TypeError):
+            pass
+    if not user and email:
+        user = User.query.filter_by(email=email).first()
+        
+    if not user:
+        return jsonify({'message': 'User not found'}), 404
+        
+    profile = user.profile
+    if not profile:
+        profile = Profile(user_id=user.id)
+        db.session.add(profile)
+        
+    filename = secure_filename(file.filename)
+    ext = os.path.splitext(filename)[1].lower() or '.jpg'
+    new_filename = f"user_{user.id}_{img_type}_{int(time.time())}{ext}"
+    file_path = os.path.join(UPLOAD_FOLDER, new_filename)
+    
+    file.save(file_path)
+    
+    image_url = f"/api/users/profile/image/{new_filename}"
+    
+    if img_type == 'avatar':
+        profile.avatar_url = image_url
+    else:
+        profile.cover_url = image_url
+        
+    db.session.commit()
+    
+    name = f"{profile.first_name or ''} {profile.last_name or ''}".strip() or "User"
+    user_data = {
+        'id': user.id,
+        'email': user.email,
+        'name': name,
+        'role': user.role.role_name if user.role else 'candidate',
+        'profile': profile.to_dict()
+    }
+    
+    return jsonify({
+        'message': f'{img_type.capitalize()} uploaded successfully',
+        'url': image_url,
+        'user': user_data
+    }), 200
+
+@app.route('/api/users/profile/image/<filename>', methods=['GET'])
+def serve_profile_image(filename):
+    return send_from_directory(UPLOAD_FOLDER, filename)
 
 @app.route('/api/jobs/list', methods=['GET'])
 def list_jobs():

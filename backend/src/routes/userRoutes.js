@@ -11,6 +11,7 @@ router.post('/register', userController.register);
 // Protected Users CRUD & Stats (Secured with JWT and Roles)
 router.get('/stats', auth, userController.getStats);
 router.get('/table/:tableName', auth, userController.getTableData);
+router.delete('/table/:tableName/:id', auth, isSuperAdmin, userController.deleteTableRecord);
 router.get('/profile/:id', auth, userController.getProfile);
 
 // Admin-Only Routes

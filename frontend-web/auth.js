@@ -1,5 +1,5 @@
 /**
- * Authentication Logic for WorkMate Pro
+ * Authentication Logic for Shaqonet
  * Handles real Google Login and simulated LinkedIn login
  */
 
@@ -215,6 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 const roleId = data.user.role_id;
                                 if (roleId === 1) window.location.href = 'admin.html';
                                 else if (roleId === 2) window.location.href = 'staff.html';
+                                else if (roleId === 5) window.location.href = 'marketplace-admin.html';
                                 else window.location.href = 'index.html'; // employer & candidate → normal dashboard
                             }, 1000);
                         } else {

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Shaqonet — Marketplace Admin Console</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="guard.js"></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface hide-scrollbar overflow-x-hidden">
+
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-4 md:px-lg glass-header">
+    <a href="landing.html" class="flex items-center gap-4 group">
+        <div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span>
+        </div>
+        <div>
+            <h2 class="font-h2 text-xl font-black text-on-surface uppercase tracking-tighter leading-none group-hover:text-primary transition-colors">Shaqonet</h2>
+        </div>
+    </a>
+
+    <div class="flex items-center gap-4">
+        <span class="hidden md:inline-block bg-secondary text-on-secondary px-3 py-1 font-black text-xs uppercase tracking-widest border-2 border-on-surface boxy-shadow-sm">
+            MARKETPLACE CONSOLE
+        </span>
+        <button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
+            <span class="material-symbols-outlined">logout</span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Navigation Header -->
+<div class="xl:hidden fixed top-20 left-0 right-0 z-40 bg-surface border-b-4 border-on-surface flex justify-around items-center h-12 boxy-shadow">
+    <span class="font-black text-xs uppercase tracking-widest text-primary">MARKETPLACE ADMIN PORTAL</span>
+</div>
+
+<!-- Main Admin Panel Canvas -->
+<main class="ml-0 pt-36 lg:pt-24 min-h-screen bg-surface pb-32">
+    <div class="max-w-7xl mx-auto p-4 md:p-lg flex flex-col gap-8">
+        
+        <!-- Welcome Banner -->
+        <div class="bg-white border-4 border-on-surface p-6 md:p-8 boxy-shadow flex flex-col md:flex-row justify-between items-start md:items-center gap-6 animate-slide-in">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-black uppercase tracking-tighter text-on-surface">Marketplace Console</h1>
+                <p class="text-on-surface-variant text-sm font-bold mt-1 uppercase tracking-widest">Real-time Catalog & Asset Operations</p>
+            </div>
+            <!-- Tab Controls -->
+            <div class="flex border-2 border-on-surface bg-surface w-full md:w-auto shrink-0">
+                <button onclick="switchTab('dashboard')" id="btn-tab-dashboard" class="flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase bg-primary text-on-primary transition-all">
+                    DASHBOARD
+                </button>
+                <button onclick="switchTab('products')" id="btn-tab-products" class="flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all border-l-2 border-on-surface">
+                    MANAGE PRODUCTS
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB: DASHBOARD -->
+        <div id="tab-dashboard" class="space-y-8 animate-slide-in">
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Stat 1: Total Listed Assets -->
+                <div class="bg-white border-4 border-on-surface p-6 boxy-shadow-sm flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-black uppercase tracking-widest text-on-surface-variant">TOTAL ACTIVE LISTINGS</span>
+                        <h2 id="stat-active-listings" class="text-4xl font-black text-primary tracking-tighter mt-1">0</h2>
+                    </div>
+                    <div class="w-12 h-12 bg-primary/10 border-2 border-on-surface flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary">storefront</span>
+                    </div>
+                </div>
+                <!-- Stat 2: Total Valuation -->
+                <div class="bg-white border-4 border-on-surface p-6 boxy-shadow-sm flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-black uppercase tracking-widest text-on-surface-variant">TOTAL CATALOG VALUATION</span>
+                        <h2 id="stat-valuation" class="text-4xl font-black text-primary tracking-tighter mt-1">$0.00</h2>
+                    </div>
+                    <div class="w-12 h-12 bg-primary/10 border-2 border-on-surface flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary">payments</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Logs Section -->
+            <div class="bg-white border-4 border-on-surface p-6 boxy-shadow">
+                <div class="flex justify-between items-center border-b-2 border-on-surface pb-4 mb-4">
+                    <h3 class="font-black text-lg uppercase tracking-tight">Marketplace Operations Log</h3>
+                    <span class="w-2.5 h-2.5 bg-green-500 rounded-none border border-on-surface animate-pulse"></span>
+                </div>
+                <div id="simulated-logs" class="font-mono text-xs text-on-surface-variant space-y-2 max-h-60 overflow-y-auto">
+                    <div>[INFO] System initialized. Waiting for user actions...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: MANAGE PRODUCTS -->
+        <div id="tab-products" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-slide-in">
+            
+            <!-- Left Panel: Create Listing Form -->
+            <div class="lg:col-span-5 bg-white border-4 border-on-surface p-6 md:p-8 boxy-shadow space-y-6">
+                <div class="border-b-2 border-on-surface pb-4">
+                    <h3 class="font-black text-xl uppercase tracking-tight">List New Asset</h3>
+                    <p class="text-xs text-on-surface-variant mt-1">Publish a premium asset to the public marketplace</p>
+                </div>
+                
+                <form id="create-product-form" class="space-y-5" enctype="multipart/form-data">
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-2">Asset Title</label>
+                        <input type="text" id="p-title" required class="w-full border-2 border-on-surface p-3 text-sm font-medium bg-surface focus:ring-0" placeholder="e.g. MacBook Pro M3 Max">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-2">Price (USD)</label>
+                        <input type="number" step="0.01" id="p-price" required class="w-full border-2 border-on-surface p-3 text-sm font-medium bg-surface focus:ring-0" placeholder="e.g. 2499.00">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-2">Address / Region</label>
+                        <input type="text" id="p-address" required class="w-full border-2 border-on-surface p-3 text-sm font-medium bg-surface focus:ring-0" placeholder="e.g. Mogadishu, Somalia">
+                    </div>
+
+                    <!-- Image Upload Zone -->
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-2">Product Images</label>
+                        <div id="drop-zone" class="relative border-4 border-dashed border-on-surface/30 bg-surface p-6 text-center cursor-pointer hover:border-primary hover:bg-primary/5 transition-all group">
+                            <input type="file" id="p-images" name="images" multiple accept="image/jpeg,image/png,image/webp,image/gif" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                            <div class="flex flex-col items-center gap-3 pointer-events-none">
+                                <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">cloud_upload</span>
+                                <div>
+                                    <p class="text-xs font-black uppercase tracking-widest text-on-surface-variant group-hover:text-primary">Drag & Drop Images or Click to Browse</p>
+                                    <p class="text-[10px] text-on-surface-variant/60 mt-1">JPEG, PNG, WebP, GIF • Max 10MB each • Up to 10 images</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Image Previews -->
+                        <div id="image-previews" class="grid grid-cols-3 sm:grid-cols-4 gap-3 mt-4"></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-2">Full Specifications / Description</label>
+                        <textarea id="p-description" required rows="4" class="w-full border-2 border-on-surface p-3 text-xs font-medium bg-surface focus:ring-0" placeholder="Describe the physical condition, specifications, and accessories..."></textarea>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="w-full bg-primary text-on-primary border-4 border-on-surface py-4 font-black uppercase tracking-widest text-sm boxy-shadow-sm hover:translate-y-[-2px] hover:bg-on-surface hover:text-white transition-all">
+                        DEPLOY LISTING TO MARKETPLACE
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Panel: Active Catalog Database -->
+            <div class="lg:col-span-7 bg-white border-4 border-on-surface p-6 md:p-8 boxy-shadow space-y-6">
+                <div class="border-b-2 border-on-surface pb-4">
+                    <h3 class="font-black text-xl uppercase tracking-tight">Active Listings Catalog</h3>
+                    <p class="text-xs text-on-surface-variant mt-1">Real-time product database with uploaded images</p>
+                </div>
+
+                <!-- Desktop Table View -->
+                <div class="hidden md:block overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-surface-container-low border-b-2 border-on-surface">
+                            <tr>
+                                <th class="p-3 font-black uppercase text-[10px] tracking-widest text-on-surface-variant">Image</th>
+                                <th class="p-3 font-black uppercase text-[10px] tracking-widest text-on-surface-variant">Asset Title</th>
+                                <th class="p-3 font-black uppercase text-[10px] tracking-widest text-on-surface-variant text-right">Price (USD)</th>
+                                <th class="p-3 font-black uppercase text-[10px] tracking-widest text-on-surface-variant">Location</th>
+                                <th class="p-3 font-black uppercase text-[10px] tracking-widest text-on-surface-variant text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-table" class="divide-y-2 divide-on-surface/10">
+                            <!-- Dynamic Rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Card list view -->
+                <div id="admin-products-cards" class="md:hidden flex flex-col divide-y-2 divide-on-surface/10">
+                    <!-- Dynamic Cards -->
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<script>
+    const API_BASE = '/api';
+    let currentTab = 'dashboard';
+    let productsList = [];
+    let selectedFiles = [];
+
+    // Log tracking
+    function addLog(message) {
+        const logsDiv = document.getElementById('simulated-logs');
+        if (!logsDiv) return;
+        const time = new Date().toLocaleTimeString();
+        const div = document.createElement('div');
+        div.innerHTML = `<span class="text-primary">[${time}]</span> ${message}`;
+        logsDiv.appendChild(div);
+        logsDiv.scrollTop = logsDiv.scrollHeight;
+    }
+
+    // ─── Image Upload Handling ──────────────────────────────────────────
+    const fileInput = document.getElementById('p-images');
+    const dropZone = document.getElementById('drop-zone');
+    const previewContainer = document.getElementById('image-previews');
+
+    // Drag and drop visual feedback
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-primary', 'bg-primary/10');
+    });
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-primary', 'bg-primary/10');
+    });
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-primary', 'bg-primary/10');
+        handleFiles(e.dataTransfer.files);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+    });
+
+    function handleFiles(newFiles) {
+        const fileArray = Array.from(newFiles).filter(f => f.type.startsWith('image/'));
+        
+        // Add to selectedFiles (max 10 total)
+        for (const f of fileArray) {
+            if (selectedFiles.length >= 10) break;
+            selectedFiles.push(f);
+        }
+        
+        renderPreviews();
+    }
+
+    function renderPreviews() {
+        previewContainer.innerHTML = '';
+
+        selectedFiles.forEach((file, index) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'relative group border-2 border-on-surface overflow-hidden bg-surface-container-low aspect-square';
+
+            const img = document.createElement('img');
+            img.className = 'w-full h-full object-cover';
+            img.src = URL.createObjectURL(file);
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'absolute top-1 right-1 w-6 h-6 bg-red-500 text-white flex items-center justify-center text-xs font-black opacity-0 group-hover:opacity-100 transition-opacity border border-on-surface';
+            removeBtn.innerHTML = '✕';
+            removeBtn.onclick = () => {
+                selectedFiles.splice(index, 1);
+                renderPreviews();
+            };
+
+            const label = document.createElement('div');
+            label.className = 'absolute bottom-0 left-0 right-0 bg-on-surface/70 text-white text-[8px] font-bold text-center py-0.5 truncate px-1';
+            label.textContent = file.name;
+
+            wrapper.appendChild(img);
+            wrapper.appendChild(removeBtn);
+            wrapper.appendChild(label);
+            previewContainer.appendChild(wrapper);
+        });
+
+        // Update drop zone text
+        const countText = selectedFiles.length > 0 ? `${selectedFiles.length} image${selectedFiles.length > 1 ? 's' : ''} selected` : '';
+        if (selectedFiles.length > 0) {
+            dropZone.querySelector('p').textContent = countText + ' — click or drop to add more';
+        } else {
+            dropZone.querySelector('p').textContent = 'Drag & Drop Images or Click to Browse';
+        }
+    }
+
+    // ─── Switch Tab Panels ──────────────────────────────────────────────
+    function switchTab(tab) {
+        currentTab = tab;
+        document.getElementById('tab-dashboard').classList.toggle('hidden', tab !== 'dashboard');
+        document.getElementById('tab-products').classList.toggle('hidden', tab !== 'products');
+        
+        const btnDash = document.getElementById('btn-tab-dashboard');
+        const btnProd = document.getElementById('btn-tab-products');
+
+        if (tab === 'dashboard') {
+            btnDash.className = "flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase bg-primary text-on-primary transition-all";
+            btnProd.className = "flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all border-l-2 border-on-surface";
+        } else {
+            btnDash.className = "flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all";
+            btnProd.className = "flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase bg-primary text-on-primary transition-all border-l-2 border-on-surface";
+            loadAdminProducts();
+        }
+    }
+
+    // ─── Helper: Get best image URL for a product ───────────────────────
+    function getProductThumb(p) {
+        // Prefer uploaded images from product_images table
+        if (p.image_files && p.image_files.length > 0) {
+            return p.image_files[0].url;
+        }
+        // Fallback to legacy images column
+        if (p.legacy_images && p.legacy_images.length > 0) {
+            return p.legacy_images[0];
+        }
+        return 'assets/img/cover.png';
+    }
+
+    // ─── Load and Compute Stats ─────────────────────────────────────────
+    async function loadStats() {
+        try {
+            const res = await fetch(`${API_BASE}/products`);
+            if (!res.ok) throw new Error('Stats fetch error');
+            productsList = await res.json();
+            
+            document.getElementById('stat-active-listings').textContent = productsList.length;
+
+            const totalVal = productsList.reduce((sum, p) => sum + parseFloat(p.price || 0), 0);
+            document.getElementById('stat-valuation').textContent = totalVal.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+        } catch (e) {
+            console.error('Error loading stats:', e);
+        }
+    }
+
+    // ─── Fetch and Render Products in Admin Lists ───────────────────────
+    async function loadAdminProducts() {
+        const tableBody = document.getElementById('admin-products-table');
+        const cardsContainer = document.getElementById('admin-products-cards');
+        
+        tableBody.innerHTML = '<tr><td colspan="5" class="p-4 text-center font-bold text-on-surface-variant">Syncing Active Listings...</td></tr>';
+        cardsContainer.innerHTML = '<div class="p-4 text-center font-bold text-on-surface-variant">Syncing Active Listings...</div>';
+
+        try {
+            const res = await fetch(`${API_BASE}/products`);
+            if (!res.ok) throw new Error('Database connection failed');
+            productsList = await res.json();
+
+            if (productsList.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-on-surface-variant italic">No products listed.</td></tr>';
+                cardsContainer.innerHTML = '<div class="p-4 text-center text-on-surface-variant italic">No products listed.</div>';
+                return;
+            }
+
+            tableBody.innerHTML = '';
+            cardsContainer.innerHTML = '';
+
+            productsList.forEach(p => {
+                const priceFormatted = parseFloat(p.price).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+                const thumbUrl = getProductThumb(p);
+                const imgCount = (p.image_files ? p.image_files.length : 0);
+
+                // Desktop row
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-surface-container-low/50';
+                tr.innerHTML = `
+                    <td class="p-3">
+                        <div class="w-14 h-14 border-2 border-on-surface overflow-hidden bg-surface-container-low">
+                            <img class="w-full h-full object-cover" src="${thumbUrl}" onerror="this.src='assets/img/cover.png'" />
+                        </div>
+                    </td>
+                    <td class="p-3">
+                        <div class="font-bold uppercase text-xs truncate max-w-[200px]">${p.title}</div>
+                        <div class="text-[9px] text-on-surface-variant mt-0.5">${imgCount} image${imgCount !== 1 ? 's' : ''} uploaded</div>
+                    </td>
+                    <td class="p-3 font-mono text-xs text-right text-primary font-bold">${priceFormatted}</td>
+                    <td class="p-3 text-xs">${p.address}</td>
+                    <td class="p-3 text-center">
+                        <button onclick="deleteProduct(${p.id}, '${p.title.replace(/'/g, "\\'")}')" class="px-3 py-1 bg-red-100 hover:bg-red-500 hover:text-white text-red-600 border border-red-500 font-black text-[9px] uppercase tracking-wider transition-all">
+                            DELETE
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+
+                // Mobile Card
+                const card = document.createElement('div');
+                card.className = 'p-4 flex gap-4 bg-surface';
+                card.innerHTML = `
+                    <div class="w-20 h-20 shrink-0 border-2 border-on-surface overflow-hidden bg-surface-container-low">
+                        <img class="w-full h-full object-cover" src="${thumbUrl}" onerror="this.src='assets/img/cover.png'" />
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-[9px] font-mono text-on-surface-variant">#${p.id}</span>
+                                <span class="text-xs font-bold text-primary">${priceFormatted}</span>
+                            </div>
+                            <h4 class="font-black text-sm uppercase text-on-surface mt-1">${p.title}</h4>
+                            <p class="text-xs text-on-surface-variant">Region: ${p.address} • ${imgCount} images</p>
+                        </div>
+                        <button onclick="deleteProduct(${p.id}, '${p.title.replace(/'/g, "\\'")}')" class="mt-2 w-full py-2 bg-red-100 text-red-600 border-2 border-red-500 font-black text-[10px] uppercase tracking-widest text-center transition-all">
+                            DELETE LISTING
+                        </button>
+                    </div>
+                `;
+                cardsContainer.appendChild(card);
+            });
+
+        } catch (e) {
+            tableBody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-red-500 font-bold">Error: ${e.message}</td></tr>`;
+            cardsContainer.innerHTML = `<div class="p-4 text-center text-red-500 font-bold">Error: ${e.message}</div>`;
+        }
+    }
+
+    // ─── Submit Listing Form (multipart/form-data with real images) ─────
+    document.getElementById('create-product-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const token = localStorage.getItem('token');
+        if (!token) {
+            alert('Unauthorized: You must be logged in as Marketplace Admin.');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        if (selectedFiles.length === 0) {
+            alert('Please select at least one product image.');
+            return;
+        }
+
+        const title = document.getElementById('p-title').value;
+        const price = parseFloat(document.getElementById('p-price').value);
+        const address = document.getElementById('p-address').value;
+        const description = document.getElementById('p-description').value;
+
+        // Build FormData with real image files
+        const formData = new FormData();
+        formData.append('title', title);
+        formData.append('price', price);
+        formData.append('address', address);
+        formData.append('description', description);
+
+        selectedFiles.forEach(file => {
+            formData.append('images', file);
+        });
+
+        const submitBtn = document.getElementById('submit-btn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'UPLOADING IMAGES...';
+
+        try {
+            const res = await fetch(`${API_BASE}/products`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                    // Note: Do NOT set Content-Type — browser sets multipart boundary automatically
+                },
+                body: formData
+            });
+
+            const data = await res.json();
+            if (res.ok) {
+                alert('Success: Product listed on the live marketplace.');
+                addLog(`Asset listed: "${title}" (Price: $${price}) — ${selectedFiles.length} images uploaded`);
+                
+                // Reset form
+                document.getElementById('create-product-form').reset();
+                selectedFiles = [];
+                renderPreviews();
+                
+                // Refresh lists
+                loadAdminProducts();
+                loadStats();
+            } else {
+                alert(`Error listing product: ${data.message}`);
+                addLog(`ERROR: Listing failed - ${data.message}`);
+            }
+        } catch (error) {
+            console.error(error);
+            alert('Error connecting to Node API. Please check server log.');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'DEPLOY LISTING TO MARKETPLACE';
+        }
+    });
+
+    // ─── Delete Listing ─────────────────────────────────────────────────
+    async function deleteProduct(id, title) {
+        if (!confirm(`Are you sure you want to remove listing "${title}"?`)) return;
+
+        const token = localStorage.getItem('token');
+        if (!token) {
+            alert('Unauthorized: Login required.');
+            return;
+        }
+
+        try {
+            const res = await fetch(`${API_BASE}/products/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            const data = await res.json();
+            if (res.ok) {
+                alert('Success: Listing removed.');
+                addLog(`Asset removed: "${title}" (ID: #${id})`);
+                
+                loadAdminProducts();
+                loadStats();
+            } else {
+                alert(`Error deleting: ${data.message}`);
+                addLog(`ERROR: Deletion of ID #${id} failed - ${data.message}`);
+            }
+        } catch (error) {
+            console.error(error);
+            alert('Failed to connect to API.');
+        }
+    }
+
+    // Real-time updates via Server-Sent Events (SSE)
+    function setupRealtimeListener() {
+        const liveSource = new EventSource(`${API_BASE}/products/live/events`);
+        
+        liveSource.onmessage = (event) => {
+            try {
+                const data = JSON.parse(event.data);
+                if (data.type === 'create' || data.type === 'delete') {
+                    loadAdminProducts();
+                    loadStats();
+                    addLog(`Real-time update: Asset table synced (${data.type === 'create' ? 'item added' : 'item removed'})`);
+                }
+            } catch (err) {
+                console.error('Error handling SSE event:', err);
+            }
+        };
+
+        liveSource.onerror = (err) => {
+            console.warn('Real-time connection lost. Reconnecting...');
+        };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadStats();
+        setupRealtimeListener();
+        addLog('Administrator profile connected to MySQL pool.');
+    });
+</script>
+
+</body>
+</html>

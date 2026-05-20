@@ -26,3 +26,4 @@ exports.isSuperAdmin = exports.checkRole([1]);
 exports.isStaffOrAbove = exports.checkRole([1, 2]);
 exports.isEmployerOrAbove = exports.checkRole([1, 2, 3]);
 exports.isCandidate = exports.checkRole([4]);
+exports.isMarketplaceAdminOrAbove = exports.checkRole([1, 5]);

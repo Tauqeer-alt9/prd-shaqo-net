@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<script src="https://cdn.tailwindcss.com\?plugins=forms,container-queries"></script>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Shaqonet - Professional Marketplace</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script src="tailwind-config.js"></script>
     
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-                <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
 
     <script src="guard.js"></script>
 </head>
@@ -17,304 +17,294 @@
 
 <!-- TopAppBar -->
 <header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-4 md:px-lg glass-header">
-<a href="landing.html" class="flex items-center gap-4 group"><div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors"><span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span></div><div><h2 class="font-h2 text-xl font-black text-on-surface uppercase tracking-tighter leading-none group-hover:text-primary transition-colors">WorkMate Pro</h2></div></a>
+    <a href="landing.html" class="flex items-center gap-4 group">
+        <div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span>
+        </div>
+        <div>
+            <h2 class="font-h2 text-xl font-black text-on-surface uppercase tracking-tighter leading-none group-hover:text-primary transition-colors">Shaqonet</h2>
+        </div>
+    </a>
 
-<nav class="hidden xl:flex items-center gap-1 mx-auto">
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="index.html">
-<span class="material-symbols-outlined text-[20px]">dashboard</span>
-<span class="text-body-sm whitespace-nowrap">Dashboard</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="jobs.html">
-<span class="material-symbols-outlined text-[20px]">work</span>
-<span class="text-body-sm whitespace-nowrap">Explore Jobs</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="tenders.html">
-<span class="material-symbols-outlined text-[20px]">request_quote</span>
-<span class="text-body-sm whitespace-nowrap">Tenders</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:bg-primary-container transition-colors duration-200" href="marketplace.html">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">storefront</span>
-<span class="text-body-sm whitespace-nowrap">Marketplace</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="applications.html">
-<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
-<span class="text-body-sm whitespace-nowrap">Applications</span>
-</a>
-</nav>
+    <nav class="hidden xl:flex items-center gap-1 mx-auto">
+        <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="index.html">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="text-body-sm whitespace-nowrap">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="jobs.html">
+            <span class="material-symbols-outlined text-[20px]">work</span>
+            <span class="text-body-sm whitespace-nowrap">Explore Jobs</span>
+        </a>
+        <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="tenders.html">
+            <span class="material-symbols-outlined text-[20px]">request_quote</span>
+            <span class="text-body-sm whitespace-nowrap">Tenders</span>
+        </a>
+        <a class="flex items-center gap-2 px-3 py-2 rounded-none text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:bg-primary-container transition-colors duration-200" href="marketplace.html">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">storefront</span>
+            <span class="text-body-sm whitespace-nowrap">Marketplace</span>
+        </a>
+        <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="applications.html">
+            <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+            <span class="text-body-sm whitespace-nowrap">Applications</span>
+        </a>
+    </nav>
 
-<div class="flex items-center gap-4">
-<div class="hidden md:flex items-center bg-surface-container-low px-sm py-1.5 rounded-none border-2 border-on-surface w-full max-w-[200px] boxy-shadow-sm">
-<span class="material-symbols-outlined text-outline text-body-sm">search</span>
-<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-outline" placeholder="Search..." type="text"/>
-</div>
-<div class="flex items-center gap-2 md:gap-sm">
-<button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
-<span class="material-symbols-outlined">notifications</span>
-</button>
-<button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
-<span class="material-symbols-outlined">settings</span>
-</button>
-<button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
-<span class="material-symbols-outlined">logout</span>
-</button>
-<a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
-<img alt="User profile" class="w-8 h-8 rounded-none border border-outline-variant object-cover" data-alt="Professional profile illustration" src="assets/img/profile_icon.jpg"/>
-</a>
-</div>
-</div>
+    <div class="flex items-center gap-4">
+        <div class="hidden md:flex items-center bg-surface-container-low px-sm py-1.5 rounded-none border-2 border-on-surface w-full max-w-[200px] boxy-shadow-sm">
+            <span class="material-symbols-outlined text-outline text-body-sm">search</span>
+            <input id="search-input" class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-outline" placeholder="Search products..." type="text"/>
+        </div>
+        <div class="flex items-center gap-2 md:gap-sm">
+            <button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
+                <span class="material-symbols-outlined">settings</span>
+            </button>
+            <button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
+                <span class="material-symbols-outlined">logout</span>
+            </button>
+            <a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
+                <img alt="User profile" class="w-8 h-8 rounded-none border border-outline-variant object-cover" data-alt="Professional profile illustration" src="assets/img/profile_icon.jpg"/>
+            </a>
+        </div>
+    </div>
 </header>
-<!-- Intelligence Panel (Right) -->
-<aside class="hidden lg:flex fixed right-0 top-0 h-full w-80 z-30 bg-surface-container-low flex flex-col p-md border-l-2 border-on-surface mt-16 pt-20">
-<div class="mb-lg">
-<h4 class="text-xs font-black uppercase tracking-widest text-secondary mb-md">INTELLIGENCE PANEL</h4>
-<div class="space-y-md">
-<div class="p-md bg-surface-container-lowest border-2 border-on-surface rounded-none group cursor-pointer boxy-shadow-sm">
-<div class="flex items-center gap-sm mb-xs">
-<span class="material-symbols-outlined text-primary" data-icon="lightbulb">lightbulb</span>
-<span class="font-body-sm font-semibold">Recommendations</span>
-</div>
-<p class="font-body-sm text-on-surface-variant">Top-tier technical certifications currently in high demand for Fintech.</p>
-</div>
-<div class="p-md bg-surface-container-lowest border-2 border-on-surface rounded-none group cursor-pointer boxy-shadow-sm">
-<div class="flex items-center gap-sm mb-xs text-on-tertiary-container">
-<span class="material-symbols-outlined" data-icon="warning">warning</span>
-<span class="font-body-sm font-semibold">Alerts</span>
-</div>
-<p class="font-body-sm text-on-surface-variant">3 Marketplace bids closing in under 2 hours.</p>
-</div>
-<div class="p-md bg-surface-container-lowest border-2 border-on-surface rounded-none group cursor-pointer boxy-shadow-sm">
-<div class="flex items-center gap-sm mb-xs">
-<span class="material-symbols-outlined text-primary" data-icon="analytics">analytics</span>
-<span class="font-body-sm font-semibold">Insights</span>
-</div>
-<p class="font-body-sm text-on-surface-variant">Market rate for Senior Architects rose 12% this quarter.</p>
-</div>
-</div>
-</div>
-<div class="mt-auto">
-<h4 class="text-xs font-black uppercase tracking-widest text-secondary mb-md">RECENT ACTIVITY</h4>
-<div class="flex flex-col gap-sm">
-<div class="flex items-center gap-sm">
-<span class="material-symbols-outlined text-on-surface-variant" data-icon="history">history</span>
-<span class="font-body-sm">Viewed 'Quantum AI Guide'</span>
-</div>
-<div class="flex items-center gap-sm">
-<span class="material-symbols-outlined text-on-surface-variant" data-icon="history">history</span>
-<span class="font-body-sm">Purchased 'Leadership Ops'</span>
-</div>
-</div>
-</div>
-</aside>
+
 <!-- Mobile Top Navigation -->
 <nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-on-surface flex justify-around items-center h-16 boxy-shadow">
-
-<a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">dashboard</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
-</a>
-<a href="jobs.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">work</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Jobs</span>
-</a>
-<a href="tenders.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">request_quote</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Tenders</span>
-</a>
-<a href="marketplace.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">storefront</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Market</span>
-</a>
-<a href="applications.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Apps</span>
-</a>
+    <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        <span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
+    </a>
+    <a href="jobs.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">work</span>
+        <span class="text-[10px] font-black uppercase tracking-tighter">Jobs</span>
+    </a>
+    <a href="tenders.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">request_quote</span>
+        <span class="text-[10px] font-black uppercase tracking-tighter">Tenders</span>
+    </a>
+    <a href="marketplace.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">storefront</span>
+        <span class="text-[10px] font-black uppercase tracking-tighter">Market</span>
+    </a>
+    <a href="applications.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+        <span class="text-[10px] font-black uppercase tracking-tighter">Apps</span>
+    </a>
 </nav>
 
 <!-- Main Content Canvas -->
-<main class="ml-0 lg:mr-80 pt-40 lg:pt-24 min-h-screen bg-surface pb-32">
-<div class="max-w-7xl mx-auto p-4 md:p-lg">
-<!-- Hero Editorial Section -->
-<header class="mb-10 md:mb-xl flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
-<div class="animate-slide-in">
-<div class="inline-block bg-primary/10 px-3 py-1 rounded-none border border-primary text-primary text-[10px] font-black uppercase tracking-widest mb-4">Professional Marketplace</div>
-<h1 class="font-h1 text-4xl md:text-h1 text-on-surface font-black uppercase tracking-tighter leading-none">Intelligence & Assets</h1>
-<p class="font-body-md md:font-body-lg text-on-surface-variant max-w-2xl mt-4">Premium tools, certifications, and exclusive data insights curated for the elite professional workforce.</p>
-</div>
-<div class="flex flex-wrap gap-3 w-full md:w-auto">
-<button class="flex-1 md:flex-none bg-surface border-2 border-on-surface px-6 py-3 font-black uppercase tracking-widest text-[10px] rounded-none boxy-shadow-sm hover:translate-y-[-2px] transition-all">FILTERS</button>
-<button class="flex-1 md:flex-none bg-surface border-2 border-on-surface px-6 py-3 font-black uppercase tracking-widest text-[10px] rounded-none boxy-shadow-sm hover:translate-y-[-2px] transition-all">CATEGORIES</button>
-</div>
-</header>
-<!-- Editorial Bento Grid -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter md:auto-rows-[220px]">
-<!-- Card 1: Featured Large (Asymmetrical) -->
-<div class="lg:col-span-8 row-span-2 group relative overflow-hidden bg-surface border-2 border-on-surface rounded-none flex flex-col md:flex-row transition-all duration-220 boxy-shadow animate-slide-in">
-<div class="w-full md:w-1/2 h-64 md:h-full overflow-hidden border-b-2 md:border-b-0 md:border-r-2 border-on-surface">
-<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/img/cover.png"/>
-</div>
-<div class="w-full md:w-1/2 p-6 md:p-lg flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-4">
-<span class="bg-primary text-on-primary px-3 py-1 rounded-none border-2 border-on-surface text-[10px] font-black tracking-widest uppercase boxy-shadow-sm">CERTIFICATION</span>
-<span class="font-stats-tabular text-xl font-black text-primary">$1,250</span>
-</div>
-<h3 class="font-h3 text-2xl md:text-h3 mb-4 leading-tight font-black uppercase tracking-tighter">Advanced Distributed Systems Architecture</h3>
-<p class="font-body-sm text-on-surface-variant line-clamp-3">Master the complexities of modern cloud-native systems with this executive-level certification developed in partnership with top silicon valley engineers.</p>
-</div>
-<div class="flex gap-4 items-center justify-between mt-6">
-<button class="flex-1 bg-primary text-on-primary border-2 border-on-surface py-3 font-black uppercase tracking-widest text-[11px] boxy-shadow-sm hover:translate-y-[-2px] transition-all btn-pop">ENROLL NOW</button>
-<button class="p-3 border-2 border-on-surface bg-surface flex items-center justify-center boxy-shadow-sm hover:translate-y-[-2px] transition-all">
-<span class="material-symbols-outlined text-[20px]">compare_arrows</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Card 2: Medium Vertical -->
-<div class="lg:col-span-4 row-span-2 group relative overflow-hidden bg-surface border-2 border-on-surface rounded-none transition-all duration-220 boxy-shadow animate-slide-in" style="animation-delay: 0.1s;">
-<div class="h-48 md:h-1/2 overflow-hidden border-b-2 border-on-surface">
-<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="assets/img/office.png"/>
-</div>
-<div class="h-auto md:h-1/2 p-6 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-4">
-<span class="bg-surface-container-high text-on-surface font-black px-2 py-1 rounded-none border border-on-surface text-[10px] tracking-widest uppercase">DATA REPORT</span>
-<span class="font-stats-tabular text-lg font-black text-primary">$499</span>
-</div>
-<h3 class="font-body-lg font-black uppercase tracking-tighter leading-tight mb-2">Q4 Salary Benchmarks: Software Engineering</h3>
-<p class="font-body-sm text-on-surface-variant">Real-time compensation data across 500+ tech firms.</p>
-</div>
-<div class="mt-6 flex gap-3">
-<button class="flex-1 bg-primary text-on-primary border-2 border-on-surface py-3 font-black uppercase tracking-widest text-[11px] boxy-shadow-sm hover:translate-y-[-2px] transition-all btn-pop">ADD TO CART</button>
-<button class="p-3 border-2 border-on-surface bg-surface flex items-center justify-center boxy-shadow-sm hover:translate-y-[-2px] transition-all">
-<span class="material-symbols-outlined text-[20px]">visibility</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Card 3: Wide Horizontal -->
-<div class="animate-slide-in" style="animation-delay: 0.15s;">
-    <div class="lg:col-span-4 row-span-1 group relative overflow-hidden bg-white border-2 border-on-surface rounded-none p-md boxy-shadow-sm flex flex-col justify-between transition-all duration-220 min-h-[180px]">
-        <div class="flex justify-between items-start">
-            <div class="w-12 h-12 bg-surface-container rounded-none flex items-center justify-center">
-                <span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+<main class="ml-0 pt-40 lg:pt-24 min-h-screen bg-surface pb-32">
+    <div class="max-w-7xl mx-auto p-4 md:p-lg">
+        
+        <!-- Hero Section -->
+        <header class="mb-10 md:mb-xl flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b-4 border-on-surface pb-8">
+            <div class="animate-slide-in">
+                <div class="inline-block bg-primary/10 px-3 py-1 rounded-none border border-primary text-primary text-[10px] font-black uppercase tracking-widest mb-4">Professional Marketplace</div>
+                <h1 class="font-h1 text-4xl md:text-h1 text-on-surface font-black uppercase tracking-tighter leading-none">Shaqonet Assets</h1>
+                <p class="font-body-md md:font-body-lg text-on-surface-variant max-w-2xl mt-4">Premium enterprise assets, electronics, specialized gear, and resources sold directly by verified administrators.</p>
             </div>
-            <span class="font-stats-tabular text-primary font-bold">$29</span>
-        </div>
-        <div>
-            <h4 class="font-body-md font-semibold">Leadership Psychology Kit</h4>
-            <p class="font-body-sm text-on-surface-variant">12 Frameworks for new managers.</p>
-        </div>
-        <!-- Actions -->
-        <div class="mt-4">
-            <button class="w-full bg-primary text-on-primary border-2 border-on-surface py-2 font-black uppercase tracking-widest text-[10px] boxy-shadow-sm transition-all btn-pop">ADD TO CART</button>
-        </div>
-    </div>
-</div>
-
-<!-- Card 4: Small -->
-<div class="animate-slide-in" style="animation-delay: 0.2s;">
-    <div class="lg:col-span-4 row-span-1 group relative overflow-hidden bg-white border-2 border-on-surface rounded-none p-md boxy-shadow-sm flex flex-col justify-between transition-all duration-220 min-h-[180px]">
-        <div class="flex justify-between items-start">
-            <div class="w-12 h-12 bg-surface-container rounded-none flex items-center justify-center">
-                <span class="material-symbols-outlined text-primary" data-icon="monitoring">monitoring</span>
+            <div class="flex gap-4 w-full md:w-auto">
+                <div class="relative flex-1 md:flex-none">
+                    <select id="sort-select" class="w-full md:w-48 bg-white border-2 border-on-surface px-4 py-3 font-black uppercase tracking-widest text-[10px] rounded-none boxy-shadow-sm focus:ring-0">
+                        <option value="latest">LATEST LISTINGS</option>
+                        <option value="price-asc">PRICE: LOW TO HIGH</option>
+                        <option value="price-desc">PRICE: HIGH TO LOW</option>
+                    </select>
+                </div>
             </div>
-            <span class="font-stats-tabular text-primary font-bold">$150</span>
-        </div>
-        <div>
-            <h4 class="font-body-md font-semibold">Hiring Trend Matrix</h4>
-            <p class="font-body-sm text-on-surface-variant">Bi-weekly predictive analysis.</p>
-        </div>
-        <!-- Actions -->
-        <div class="mt-4">
-            <button class="w-full bg-primary text-on-primary border-2 border-on-surface py-2 font-black uppercase tracking-widest text-[10px] boxy-shadow-sm transition-all btn-pop">ADD TO CART</button>
-        </div>
-    </div>
-</div>
+        </header>
 
-<!-- Card 5: Accent Colored -->
-<div class="animate-slide-in" style="animation-delay: 0.25s;">
-    <div class="lg:col-span-4 row-span-1 group relative overflow-hidden bg-primary text-on-primary border-2 border-on-surface rounded-none p-md flex flex-col justify-between transition-all duration-220 boxy-shadow-sm min-h-[180px]">
-        <div class="flex justify-between items-start">
-            <div class="w-12 h-12 bg-white/20 rounded-none flex items-center justify-center">
-                <span class="material-symbols-outlined text-white" data-icon="workspace_premium">workspace_premium</span>
-            </div>
-            <span class="bg-white text-primary px-2 py-1 rounded-none text-[10px] font-bold tracking-widest uppercase">EXCLUSIVE</span>
-        </div>
-        <div>
-            <h4 class="font-body-md font-semibold text-white">Elite Membership</h4>
-            <p class="font-body-sm text-white/80">Access all reports for $99/mo.</p>
-        </div>
-        <!-- Actions -->
-        <div class="mt-4">
-            <button class="w-full bg-white text-primary border-2 border-on-surface py-2 font-black uppercase tracking-widest text-[10px] boxy-shadow-sm transition-all btn-pop">UPGRADE NOW</button>
-        </div>
-    </div>
-</div>
+        <!-- Products Grid -->
+        <section id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamic products will be rendered here -->
+        </section>
 
-</section>
-<!-- Bottom Editorial Section: Featured Bundles -->
-<section class="mt-xl">
-<h2 class="font-h2 text-h2 mb-lg border-b border-outline-variant pb-md">Curated Bundles</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-<!-- Bundle 1 -->
-<div class="group cursor-pointer">
-<div class="aspect-video bg-surface-container-high rounded-none mb-md overflow-hidden relative border border-outline-variant">
-<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A sophisticated top-down view of a modern professional desk workspace with a high-end laptop, a minimalist notebook, and an expensive pen. The scene is lit with soft morning sunlight creating long, elegant shadows. The color palette is composed of soft beiges, warm wood tones, and crisp whites, representing organized luxury and productivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6757sjMY3ctfhrRva3AFsCfl5apjK-6WpK682DsxoXc7886PxjuAPqQhIk2U_tqx6YPnN01sXyiPxg3yUA3yq5RSS2BYweacznU7zhXTbKlms8NvmyjRff3M014cUxYMZPyzHK3L48O9stYxiLnzJWZRfTnub-RWqoW8DoEqm671JCP8-t_If3Hr8vlzkT1T7UdRqvfhdBgRxe-Wi8_WSb-1JVWiYwo3Q0m2NfecymBUHT9t9FSvCLPsEt2zXjV-KUg-TPyoV7eI"/>
-<div class="absolute bottom-4 left-4 right-4 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
-<span class="bg-white/90  px-md py-xs rounded-none font-label-caps text-label-caps text-primary">3 COURSES INCLUDED</span>
-</div>
-</div>
-<h4 class="font-body-lg font-bold">The Strategic Leader Pack</h4>
-<p class="font-body-sm text-on-surface-variant mt-1">Management, Finance, and HR Ethics for growing teams.</p>
-<div class="mt-md font-stats-tabular font-bold text-primary">$2,400 <span class="line-through text-on-surface-variant text-body-sm ml-sm">$3,100</span></div>
-</div>
-<!-- Bundle 2 -->
-<div class="group cursor-pointer">
-<div class="aspect-video bg-surface-container-high rounded-none mb-md overflow-hidden relative border border-outline-variant">
-<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A high-contrast close-up of a digital dashboard displaying complex line graphs and data visualizations in shades of indigo and teal. The interface is clean, professional, and looks like a high-end financial tool. The lighting is low and cinematic, highlighting the clarity and precision of the information presented on the screen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRun0RvJM2L98kH8JayJ3ZnlNetmTLntttqXOAhC_Bo7gN02Q7tNQPUMinN8Iv95wyxkUkSMxmlFmIJYD9Ia6KkhRuybvURFoSuAYHuuVVE-fWM4cT3sRWmNb4wI7NT5qfPICsXTDxH3thHEU_sWUXnnvC0hQFZ7c1yOpILloJdQj5db8H1JGDXxy8mE-mTTvKa8apn2xYdu0XCGDtCDnqgwcB5KjGYZsHvannI02N4QDianrhZbX4MgoNJZob-6Li9WXYrOUiGH0"/>
-<div class="absolute bottom-4 left-4 right-4 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
-<span class="bg-white/90  px-md py-xs rounded-none font-label-caps text-label-caps text-primary">FULL DATASET ACCESS</span>
-</div>
-</div>
-<h4 class="font-body-lg font-bold">Market Intelligence Suite</h4>
-<p class="font-body-sm text-on-surface-variant mt-1">Global hiring trends and regional salary indices for 2024.</p>
-<div class="mt-md font-stats-tabular font-bold text-primary">$1,850 <span class="line-through text-on-surface-variant text-body-sm ml-sm">$2,200</span></div>
-</div>
-<!-- Bundle 3 -->
-<div class="group cursor-pointer">
-<div class="aspect-video bg-surface-container-high rounded-none mb-md overflow-hidden relative border border-outline-variant">
-<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A professional group meeting in a bright, modern conference room with glass walls. People are engaged in serious discussion, with soft natural light filling the space. The atmosphere is collaborative and high-stakes, but the aesthetic remains calm and refined with a palette of muted corporative colors like navy, silver, and white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrJOUikoU6kg1k9cCptvVBN7pYIoIzp6MTtSMRJJc0wc6Eaz29T0A2ojFEGR-yV2b_At1FpyLOYgT9mJJh-P-D8CTf-xshekSgm8YTwQZLKS8gTQLBPgkk-aZjwA1SJ7z13t9WuCWLF7EyO7X1WZA9ZW4VvDsoIhuv1n_GV7OZ7vPa97brjhNo3azbVHcq9gFmfiNb5GsCMnA6VpB9oU5JCoFvsZYJfzCyn3Xqo3vGjsCKIh-3_lOq3WJi5k2sxcFRdcy2nQ-5CjU"/>
-<div class="absolute bottom-4 left-4 right-4 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
-<span class="bg-white/90  px-md py-xs rounded-none font-label-caps text-label-caps text-primary">5-USER LICENSE</span>
-</div>
-</div>
-<h4 class="font-body-lg font-bold">Tech Recruitment Masterclass</h4>
-<p class="font-body-sm text-on-surface-variant mt-1">End-to-end training for modern recruitment teams.</p>
-<div class="mt-md font-stats-tabular font-bold text-primary">$3,200 <span class="line-through text-on-surface-variant text-body-sm ml-sm">$4,000</span></div>
-</div>
-</div>
-</section>
-</div>
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden flex flex-col items-center justify-center py-20 text-center">
+            <span class="material-symbols-outlined text-6xl text-outline-variant mb-4" style="font-variation-settings: 'FILL' 0;">storefront</span>
+            <h3 class="text-xl font-black uppercase text-on-surface tracking-tight">No Items Available</h3>
+            <p class="text-on-surface-variant text-sm mt-2">The marketplace catalog is currently empty. Check back later!</p>
+        </div>
+
+    </div>
 </main>
-<!-- Floating Action Button -->
-<div class="fixed bottom-24 right-6 lg:right-[340px] z-50">
-<button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow-sm hover:translate-y-[-4px] transition-all btn-pop group">
-<span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
-</button>
-</div>
 
-</body></html>
+<script>
+    const API_BASE = '/api';
+    let allProducts = [];
 
+    // Load products
+    async function fetchProducts() {
+        const grid = document.getElementById('products-grid');
+        const emptyState = document.getElementById('empty-state');
 
+        grid.innerHTML = '<div class="col-span-full py-20 text-center font-black uppercase text-on-surface-variant tracking-widest">Loading Marketplace Listings...</div>';
+        
+        try {
+            const res = await fetch(`${API_BASE}/products`);
+            if (!res.ok) throw new Error('Failed to fetch products');
+            allProducts = await res.json();
+            renderProducts(allProducts);
+        } catch (err) {
+            console.error(err);
+            grid.innerHTML = `<div class="col-span-full py-20 text-center text-red-500 font-bold">Error loading marketplace: ${err.message}</div>`;
+        }
+    }
 
+    function renderProducts(products) {
+        const grid = document.getElementById('products-grid');
+        const emptyState = document.getElementById('empty-state');
 
+        if (products.length === 0) {
+            grid.innerHTML = '';
+            emptyState.classList.remove('hidden');
+            return;
+        }
 
+        emptyState.classList.add('hidden');
+        grid.innerHTML = '';
 
+        products.forEach(p => {
+            // Use uploaded images from product_images table first, then legacy
+            let mainImage = 'assets/img/cover.png';
+            if (p.image_files && p.image_files.length > 0) {
+                mainImage = p.image_files[0].url;
+            } else if (p.legacy_images && p.legacy_images.length > 0) {
+                mainImage = p.legacy_images[0];
+            } else {
+                // Fallback: try parsing images column directly
+                try {
+                    const parsed = JSON.parse(p.images);
+                    if (Array.isArray(parsed) && parsed.length > 0) mainImage = parsed[0];
+                } catch(e) {
+                    if (p.images) {
+                        const split = p.images.split(',').map(s => s.trim()).filter(Boolean);
+                        if (split.length > 0) mainImage = split[0];
+                    }
+                }
+            }
 
+            const imgCount = (p.image_files ? p.image_files.length : 0);
+            const priceFormatted = parseFloat(p.price).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 
+            const card = document.createElement('div');
+            card.className = 'group relative overflow-hidden bg-white border-4 border-on-surface rounded-none transition-all duration-200 boxy-shadow flex flex-col hover:translate-y-[-4px]';
+            card.innerHTML = `
+                <div class="h-64 overflow-hidden border-b-4 border-on-surface relative bg-surface-container-low">
+                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="${mainImage}" onerror="this.src='assets/img/cover.png'" />
+                    <div class="absolute top-4 right-4 bg-primary text-on-primary border-2 border-on-surface px-3 py-1 font-black text-xs uppercase tracking-wider boxy-shadow-sm">
+                        ${priceFormatted}
+                    </div>
+                    ${imgCount > 1 ? `<div class="absolute bottom-4 left-4 bg-on-surface/70 text-white px-2 py-1 text-[9px] font-black uppercase tracking-wider flex items-center gap-1"><span class="material-symbols-outlined text-xs">photo_library</span>${imgCount} photos</div>` : ''}
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between gap-6">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-sm text-primary">location_on</span>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-on-surface-variant">${p.address}</span>
+                        </div>
+                        <h3 class="font-h3 text-xl font-black uppercase tracking-tight line-clamp-1 text-on-surface group-hover:text-primary transition-colors">${p.title}</h3>
+                        <p class="font-body-sm text-on-surface-variant line-clamp-3 mt-3">${p.description}</p>
+                    </div>
+                    <div>
+                        <button onclick="window.location.href='product-detail.html?id=${p.id}'" class="w-full bg-primary text-on-primary border-2 border-on-surface py-3 font-black uppercase tracking-widest text-[11px] boxy-shadow-sm hover:translate-y-[-2px] hover:bg-on-surface hover:text-white transition-all btn-pop">
+                            VIEW LISTING
+                        </button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
 
+    // Filter and Sort handling
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+        const val = e.target.value;
+        let sorted = [...allProducts];
+        if (val === 'price-asc') {
+            sorted.sort((a, b) => parseFloat(a.price) - parseFloat(b.price));
+        } else if (val === 'price-desc') {
+            sorted.sort((a, b) => parseFloat(b.price) - parseFloat(a.price));
+        } else {
+            sorted.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        }
+        renderProducts(sorted);
+    });
 
+    document.getElementById('search-input').addEventListener('input', (e) => {
+        const search = e.target.value.toLowerCase().trim();
+        const filtered = allProducts.filter(p => 
+            p.title.toLowerCase().includes(search) || 
+            p.description.toLowerCase().includes(search) ||
+            p.address.toLowerCase().includes(search)
+        );
+        renderProducts(filtered);
+    });
 
+    // Fetch products silently in the background (no loading spinner) for real-time updates
+    async function fetchProductsSilently() {
+        try {
+            const res = await fetch(`${API_BASE}/products`);
+            if (res.ok) {
+                allProducts = await res.json();
+                
+                // Keep the active search
+                const search = document.getElementById('search-input').value.toLowerCase().trim();
+                let filtered = allProducts;
+                if (search) {
+                    filtered = allProducts.filter(p => 
+                        p.title.toLowerCase().includes(search) || 
+                        p.description.toLowerCase().includes(search) ||
+                        p.address.toLowerCase().includes(search)
+                    );
+                }
+                
+                // Sort
+                const sortVal = document.getElementById('sort-select').value;
+                if (sortVal === 'price-asc') {
+                    filtered.sort((a, b) => parseFloat(a.price) - parseFloat(b.price));
+                } else if (sortVal === 'price-desc') {
+                    filtered.sort((a, b) => parseFloat(b.price) - parseFloat(a.price));
+                } else {
+                    filtered.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                }
+                
+                renderProducts(filtered);
+            }
+        } catch (err) {
+            console.error('Silent fetch failed:', err);
+        }
+    }
 
+    // Real-time updates via Server-Sent Events (SSE)
+    function setupRealtimeListener() {
+        const liveSource = new EventSource(`${API_BASE}/products/live/events`);
+        
+        liveSource.onmessage = (event) => {
+            try {
+                const data = JSON.parse(event.data);
+                console.log('Real-time event received:', data);
+                if (data.type === 'create' || data.type === 'delete') {
+                    fetchProductsSilently();
+                }
+            } catch (err) {
+                console.error('Error handling SSE event:', err);
+            }
+        };
 
+        liveSource.onerror = (err) => {
+            console.warn('Real-time connection lost. Reconnecting...');
+        };
+    }
 
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchProducts();
+        setupRealtimeListener();
+    });
+</script>
+
+</body>
+</html>

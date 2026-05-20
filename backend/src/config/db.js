@@ -110,17 +110,42 @@ const initializeDatabase = async () => {
             )
         `);
 
-        // 6. Applications Table
+        // 6. Applications Table (Enhanced for AI Application Platform)
         await connection.query(`
             CREATE TABLE IF NOT EXISTS applications (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 job_id INT NOT NULL,
                 user_id INT NOT NULL,
                 status VARCHAR(50) DEFAULT 'applied',
+                stage VARCHAR(50) DEFAULT 'submitted',
+                match_score INT DEFAULT 0,
                 cv_url VARCHAR(255) NULL,
-                applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                cover_letter TEXT NULL,
+                notes TEXT NULL,
+                recruiter_notes TEXT NULL,
+                interview_date DATETIME NULL,
+                interview_type VARCHAR(50) NULL,
+                salary_expectation VARCHAR(100) NULL,
+                applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
             )
         `);
+
+        // Add new columns if they don't exist (for existing databases)
+        const appUpgradeCols = [
+            { name: 'stage', sql: "ALTER TABLE applications ADD COLUMN stage VARCHAR(50) DEFAULT 'submitted'" },
+            { name: 'match_score', sql: "ALTER TABLE applications ADD COLUMN match_score INT DEFAULT 0" },
+            { name: 'cover_letter', sql: "ALTER TABLE applications ADD COLUMN cover_letter TEXT NULL" },
+            { name: 'notes', sql: "ALTER TABLE applications ADD COLUMN notes TEXT NULL" },
+            { name: 'recruiter_notes', sql: "ALTER TABLE applications ADD COLUMN recruiter_notes TEXT NULL" },
+            { name: 'interview_date', sql: "ALTER TABLE applications ADD COLUMN interview_date DATETIME NULL" },
+            { name: 'interview_type', sql: "ALTER TABLE applications ADD COLUMN interview_type VARCHAR(50) NULL" },
+            { name: 'salary_expectation', sql: "ALTER TABLE applications ADD COLUMN salary_expectation VARCHAR(100) NULL" },
+            { name: 'updated_at', sql: "ALTER TABLE applications ADD COLUMN updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP" },
+        ];
+        for (const col of appUpgradeCols) {
+            try { await connection.query(col.sql); } catch (e) { /* column already exists */ }
+        }
 
         // 7. Companies Table
         await connection.query(`
@@ -159,13 +184,45 @@ const initializeDatabase = async () => {
             )
         `);
 
+        // 10. Products Table (Marketplace)
+        await connection.query(`
+            CREATE TABLE IF NOT EXISTS products (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                title VARCHAR(255) NOT NULL,
+                description TEXT NOT NULL,
+                price DECIMAL(10, 2) NOT NULL,
+                address VARCHAR(255) NOT NULL,
+                images TEXT NOT NULL,
+                status VARCHAR(50) DEFAULT 'active',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                created_by INT NOT NULL
+            )
+        `);
+
+        // 11. Product Images Table (Marketplace uploads)
+        await connection.query(`
+            CREATE TABLE IF NOT EXISTS product_images (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                product_id INT NOT NULL,
+                filename VARCHAR(255) NOT NULL,
+                original_name VARCHAR(255) NOT NULL,
+                mime_type VARCHAR(100) NOT NULL,
+                file_size INT NOT NULL DEFAULT 0,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+            )
+        `);
+
         console.log('All relational tables verified successfully.');
 
         // Seed Roles if empty
         const [rolesCount] = await connection.query('SELECT COUNT(*) as count FROM roles');
         if (rolesCount[0].count === 0) {
             console.log('Seeding initial system roles...');
-            await connection.query("INSERT INTO roles (id, role_name) VALUES (1, 'Super Admin'), (2, 'Staff'), (3, 'Employer'), (4, 'Candidate')");
+            await connection.query("INSERT INTO roles (id, role_name) VALUES (1, 'Super Admin'), (2, 'Staff'), (3, 'Employer'), (4, 'Candidate'), (5, 'Marketplace Admin')");
+        } else {
+            // Ensure Marketplace Admin role is present
+            await connection.query("INSERT IGNORE INTO roles (id, role_name) VALUES (5, 'Marketplace Admin')");
         }
 
         // Seed Permissions if empty
@@ -202,53 +259,19 @@ const initializeDatabase = async () => {
                 ('Ayan Ahmed', 'admin@shaqo.com', ?, 1, 'active'),
                 ('Liban Farah', 'staff@shaqo.com', ?, 2, 'active'),
                 ('Acme Tech Corp', 'employer@shaqo.com', ?, 3, 'active'),
-                ('Mustafe Omar', 'candidate@shaqo.com', ?, 4, 'active')
-            `, [hashedPwd, hashedPwd, hashedPwd, hashedPwd]);
+                ('Mustafe Omar', 'candidate@shaqo.com', ?, 4, 'active'),
+                ('Marketplace Admin', 'mkadmin@shaqo.com', ?, 5, 'active')
+            `, [hashedPwd, hashedPwd, hashedPwd, hashedPwd, hashedPwd]);
+        } else {
+            const hashedPwd = bcrypt.hashSync('password123', 10);
+            await connection.query(`
+                INSERT IGNORE INTO users (name, email, password, role_id, status) VALUES 
+                ('Marketplace Admin', 'mkadmin@shaqo.com', ?, 5, 'active')
+            `, [hashedPwd]);
         }
 
-        // Seed initial Jobs, Companies, Blogs, Tenders if empty
-        const [jobsCount] = await connection.query('SELECT COUNT(*) as count FROM jobs');
-        if (jobsCount[0].count < 9) {
-            console.log('Seeding initial careers database entities...');
-            await connection.query('DELETE FROM jobs');
-            await connection.execute(`
-                INSERT INTO jobs (id, title, description, company_name, location, salary, type, status, created_by) VALUES
-                (1, 'Cloud Infra Lead', 'Your Kubernetes expertise aligns with their new cloud billing and Mogadishu regional core gateway upgrades.', 'Somali Telecom', 'Mogadishu', '$95k - $130k', 'Engineering & Infra', 'approved', 1),
-                (2, 'React/Next.js Dev', 'Your front-end portfolio fits their strategic goal of shipping zero-noise transaction tools across the Somali region.', 'SomaliPay Fintech', 'Hargeisa', '$75k - $110k', 'Fintech & Banking', 'approved', 1),
-                (3, 'Security Director', 'Strong operational match for managing secure logistic systems and encrypted databases along cross-border hubs.', 'East Africa Trade', 'Nairobi', '$140k - $190k', 'Engineering & Infra', 'approved', 1),
-                (4, 'Director of AI', 'Your LLM architecture and previous NLP deployment experience place you as a top strategic executive candidate.', 'Aether Intelligence', 'London (Remote)', '$180k - $250k', 'Engineering & Infra', 'approved', 1),
-                (5, 'Quant Research Head', 'High compatibility with your mathematical risk model projects and emerging liquidity forecasting structures.', 'Bancroft Global', 'New York City', '$320k - $410k', 'Fintech & Banking', 'approved', 1),
-                (6, 'Systems Architect', 'High-performance system constraints match your distributed ledgers and multi-threaded systems architecture.', 'Neuralink Systems', 'San Francisco', '$220k - $310k', 'Engineering & Infra', 'approved', 1),
-                (7, 'Logistics Systems Lead', 'Direct experience with heavy payload transaction APIs and queue scheduling perfectly fits port automation.', 'Djibouti Port Auth', 'Djibouti City', '$110k - $145k', 'Product & Design', 'approved', 1),
-                (8, 'Full-Stack Engineer', 'Your municipal database and ledger integrations make you an elite asset for regional ledger rollouts.', 'Garowe Smart City Project', 'Garowe', '$80k - $115k', 'Engineering & Infra', 'approved', 1),
-                (9, 'Lead UX Architect', 'High alignment with mobile money wallet redesigns and robust, localized East African usability layouts.', 'Telesom Systems', 'Hargeisa', '$70k - $95k', 'Product & Design', 'approved', 1)
-            `);
-
-            await connection.execute(`
-                INSERT IGNORE INTO companies (name, description, website, created_by) VALUES
-                ('Acme Tech Corp', 'Leading fintech and software services company.', 'https://acmetech.com', 3)
-            `);
-
-            await connection.execute(`
-                INSERT IGNORE INTO blogs (title, content, author_id, status) VALUES
-                ('The Future of Tech Careers', 'The global digital revolution is creating unprecedented pipelines for React and MySQL skilled specialists...', 1, 'published'),
-                ('Interview Tips for 2024', 'How to stand out in the competitive landscape of software engineering...', 2, 'published')
-            `);
-
-            await connection.query(`
-                INSERT INTO tenders (title, description, deadline, created_by) VALUES 
-                ('Mogadishu Smart Port Digitization Project', 'Supply and deploy comprehensive automated warehouse logging systems.', '2026-12-31', 1),
-                ('Garowe E-Governance Infrastructure Supply', 'Procure modular server units and relational clusters.', '2026-08-15', 2)
-            `);
-
-            // Seed 1 mock application
-            await connection.query(`
-                INSERT INTO applications (job_id, user_id, status, cv_url) VALUES 
-                (1, 4, 'applied', 'https://shaqo.net/cv/mustafe_cv.pdf')
-            `);
-        }
-
-        console.log('Database verification and seeding completed.');
+        // Seeding of initial Jobs, Companies, Blogs, Tenders has been disabled to support clean real-time user management.
+        console.log('Database verification completed.');
     } catch (err) {
         console.error('Failed to verify or seed database tables:', err);
     } finally {

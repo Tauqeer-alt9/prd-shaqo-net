@@ -7,6 +7,8 @@ const userRoutes = require('./routes/userRoutes');
 const jobRoutes = require('./routes/jobRoutes');
 const tenderRoutes = require('./routes/tenderRoutes');
 const blogRoutes = require('./routes/blogRoutes');
+const productRoutes = require('./routes/productRoutes');
+const applicationRoutes = require('./routes/applicationRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -27,6 +29,8 @@ app.use('/api/users', userRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/tenders', tenderRoutes);
 app.use('/api/blogs', blogRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/applications', applicationRoutes);
 
 // Root Endpoint
 app.get('/', (req, res) => {

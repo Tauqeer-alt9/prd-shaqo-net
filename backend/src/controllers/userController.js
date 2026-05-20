@@ -112,7 +112,7 @@ exports.getTableData = async (req, res) => {
         const { tableName } = req.params;
         
         // Allowed tables security check
-        const allowedTables = ['users', 'roles', 'permissions', 'role_permissions', 'jobs', 'companies', 'applications', 'tenders', 'blogs'];
+        const allowedTables = ['users', 'roles', 'permissions', 'role_permissions', 'jobs', 'companies', 'applications', 'tenders', 'blogs', 'products', 'product_images'];
         if (!allowedTables.includes(tableName)) {
             return res.status(403).json({ message: 'Access denied or table does not exist.' });
         }
@@ -124,6 +124,29 @@ exports.getTableData = async (req, res) => {
     } catch (err) {
         console.error(`Fetch Table Error (${req.params.tableName}):`, err);
         res.status(500).json({ message: 'Server error fetching table data.', error: err.message });
+    }
+};
+
+// Delete Table Record (Super Admin Only)
+exports.deleteTableRecord = async (req, res) => {
+    try {
+        const { tableName, id } = req.params;
+        
+        const allowedTables = ['users', 'roles', 'permissions', 'role_permissions', 'jobs', 'companies', 'applications', 'tenders', 'blogs', 'products', 'product_images'];
+        if (!allowedTables.includes(tableName)) {
+            return res.status(403).json({ message: 'Access denied or table does not exist.' });
+        }
+        
+        const [result] = await db.query(`DELETE FROM ${tableName} WHERE id = ?`, [id]);
+        
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: `Record with ID ${id} not found in "${tableName}".` });
+        }
+        
+        res.status(200).json({ message: `Record ${id} successfully removed from table "${tableName}".` });
+    } catch (err) {
+        console.error(`Delete Table Record Error (${req.params.tableName}):`, err);
+        res.status(500).json({ message: 'Server error deleting table record.', error: err.message });
     }
 };
 

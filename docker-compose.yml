@@ -16,24 +16,44 @@ services:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "shaqo_admin", "-pshaqonetpwd123!"]
       interval: 10s
       timeout: 5s
-      retries: 10
+      retries: 15
 
-  backend:
+  flask-backend:
     build: ./backend-flask
-    container_name: shaqonet-backend
+    container_name: shaqonet-flask-backend
     restart: always
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
     environment:
       MYSQL_HOST: db
       MYSQL_USER: shaqo_admin
       MYSQL_PASSWORD: shaqonetpwd123!
       MYSQL_DATABASE: shaqonet
+      SECRET_KEY: shaqonet-jwt-secret-key-2024
     depends_on:
       db:
         condition: service_healthy
     volumes:
       - ./backend-flask:/app
+
+  node-backend:
+    build: ./backend
+    container_name: shaqonet-node-backend
+    restart: always
+    ports:
+      - "127.0.0.1:5001:5001"
+    environment:
+      DB_HOST: db
+      DB_USER: shaqo_admin
+      DB_PASSWORD: shaqonetpwd123!
+      DB_NAME: shaqonet
+      JWT_SECRET: shaqonet-jwt-secret-key-2024
+      PORT: 5001
+    volumes:
+      - marketplace_uploads:/app/uploads/marketplace
+    depends_on:
+      db:
+        condition: service_healthy
 
   nginx:
     image: nginx:alpine
@@ -44,8 +64,11 @@ services:
     volumes:
       - ./frontend-web:/usr/share/nginx/html
       - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - marketplace_uploads:/usr/share/nginx/uploads/marketplace
     depends_on:
-      - backend
+      - flask-backend
+      - node-backend
 
 volumes:
   mysql_data:
+  marketplace_uploads:

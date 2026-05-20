@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Shaqonet - Product Details</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="guard.js"></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface hide-scrollbar overflow-x-hidden">
+
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-4 md:px-lg glass-header">
+    <a href="landing.html" class="flex items-center gap-4 group">
+        <div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors">
+            <span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span>
+        </div>
+        <div>
+            <h2 class="font-h2 text-xl font-black text-on-surface uppercase tracking-tighter leading-none group-hover:text-primary transition-colors">Shaqonet</h2>
+        </div>
+    </a>
+
+    <nav class="hidden xl:flex items-center gap-1 mx-auto">
+        <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="index.html">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span class="text-body-sm whitespace-nowrap">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="jobs.html">
+            <span class="material-symbols-outlined text-[20px]">work</span>
+            <span class="text-body-sm whitespace-nowrap">Explore Jobs</span>
+        </a>
+        <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="tenders.html">
+            <span class="material-symbols-outlined text-[20px]">request_quote</span>
+            <span class="text-body-sm whitespace-nowrap">Tenders</span>
+        </a>
+        <a class="flex items-center gap-2 px-3 py-2 rounded-none text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:bg-primary-container transition-colors duration-200" href="marketplace.html">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">storefront</span>
+            <span class="text-body-sm whitespace-nowrap">Marketplace</span>
+        </a>
+        <a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="applications.html">
+            <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+            <span class="text-body-sm whitespace-nowrap">Applications</span>
+        </a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+        <a href="marketplace.html" class="hidden md:flex items-center gap-2 px-4 py-2 border-2 border-on-surface bg-surface font-black uppercase text-[10px] tracking-widest boxy-shadow-sm hover:translate-y-[-2px] transition-all">
+            <span class="material-symbols-outlined text-sm">arrow_back</span>
+            Back to Marketplace
+        </a>
+        <button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
+            <span class="material-symbols-outlined">logout</span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Top Navigation -->
+<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-on-surface flex justify-around items-center h-16 boxy-shadow">
+    <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        <span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
+    </a>
+    <a href="jobs.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">work</span>
+        <span class="text-[10px] font-black uppercase tracking-tighter">Jobs</span>
+    </a>
+    <a href="tenders.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">request_quote</span>
+        <span class="text-[10px] font-black uppercase tracking-tighter">Tenders</span>
+    </a>
+    <a href="marketplace.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">storefront</span>
+        <span class="text-[10px] font-black uppercase tracking-tighter">Market</span>
+    </a>
+    <a href="applications.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+        <span class="text-[10px] font-black uppercase tracking-tighter">Apps</span>
+    </a>
+</nav>
+
+<!-- Main Details Canvas -->
+<main class="ml-0 pt-40 lg:pt-24 min-h-screen bg-surface pb-32">
+    <div class="max-w-6xl mx-auto p-4 md:p-lg">
+        
+        <!-- Back link for mobile -->
+        <a href="marketplace.html" class="inline-flex md:hidden items-center gap-2 mb-6 font-black uppercase text-[10px] tracking-widest text-primary">
+            <span class="material-symbols-outlined text-sm">arrow_back</span>
+            Back to Marketplace
+        </a>
+
+        <!-- Loading view -->
+        <div id="details-loading" class="py-20 text-center font-black uppercase tracking-widest text-on-surface-variant animate-pulse">
+            Loading Asset details...
+        </div>
+
+        <!-- Main Content (Hidden until loaded) -->
+        <div id="details-content" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
+            
+            <!-- Left Side: Image Gallery -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Main Image Container -->
+                <div class="border-4 border-on-surface bg-surface-container-low overflow-hidden boxy-shadow relative h-[300px] md:h-[450px]">
+                    <img id="main-product-img" class="w-full h-full object-cover transition-all duration-300" src="assets/img/cover.png" alt="Product Image">
+                </div>
+                
+                <!-- Thumbnails Gallery -->
+                <div id="product-thumbnails" class="grid grid-cols-4 gap-4">
+                    <!-- Dynamic Thumbnails -->
+                </div>
+            </div>
+
+            <!-- Right Side: Details Info -->
+            <div class="lg:col-span-5 bg-white border-4 border-on-surface p-6 md:p-8 boxy-shadow space-y-6">
+                
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-primary text-on-primary border-2 border-on-surface px-3 py-1 font-black text-xs uppercase tracking-wider boxy-shadow-sm" id="product-price">
+                            $0.00
+                        </span>
+                        <div class="flex items-center gap-1 text-on-surface-variant text-[11px] font-black uppercase tracking-wider ml-2">
+                            <span class="material-symbols-outlined text-sm text-primary">location_on</span>
+                            <span id="product-location">Mogadishu</span>
+                        </div>
+                    </div>
+                    <h1 id="product-title" class="font-h1 text-2xl md:text-3xl font-black uppercase tracking-tighter leading-tight text-on-surface">
+                        PRODUCT TITLE
+                    </h1>
+                </div>
+
+                <div class="border-t-2 border-on-surface pt-6">
+                    <h3 class="text-xs font-black uppercase tracking-widest text-on-surface-variant mb-3">ASSET SPECIFICATION</h3>
+                    <p id="product-description" class="font-body-md text-on-surface-variant leading-relaxed">
+                        Product Description goes here...
+                    </p>
+                </div>
+
+                <div class="border-t-2 border-on-surface pt-6 space-y-4">
+                    <h3 class="text-xs font-black uppercase tracking-widest text-on-surface-variant">INQUIRE ABOUT THIS ASSET</h3>
+                    
+                    <form id="inquiry-form" class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] font-black uppercase tracking-widest mb-1">Your Full Name</label>
+                            <input type="text" id="inquirer-name" required class="w-full border-2 border-on-surface p-3 text-xs font-medium focus:ring-0 focus:border-primary transition-all bg-surface" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-black uppercase tracking-widest mb-1">Message or Offer</label>
+                            <textarea id="inquirer-message" required rows="3" class="w-full border-2 border-on-surface p-3 text-xs font-medium focus:ring-0 focus:border-primary transition-all bg-surface" placeholder="I am interested in purchasing this asset. Please provide contact details..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-on-primary border-2 border-on-surface py-3 font-black uppercase tracking-widest text-[11px] boxy-shadow-sm hover:translate-y-[-2px] hover:bg-on-surface hover:text-white transition-all btn-pop">
+                            SEND SECURE INQUIRY
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<script>
+    const API_BASE = '/api';
+    
+    // Parse URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+
+    async function loadProductDetails() {
+        const loading = document.getElementById('details-loading');
+        const content = document.getElementById('details-content');
+        
+        if (!productId) {
+            loading.innerHTML = '<span class="text-red-500">Error: No product ID specified in URL.</span>';
+            return;
+        }
+
+        try {
+            const res = await fetch(`${API_BASE}/products/${productId}`);
+            if (!res.ok) throw new Error('Product not found or database offline');
+            const product = await res.json();
+
+            // Populate text fields
+            document.getElementById('product-title').textContent = product.title;
+            document.getElementById('product-description').textContent = product.description;
+            document.getElementById('product-location').textContent = product.address;
+            
+            const priceVal = parseFloat(product.price).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+            document.getElementById('product-price').textContent = priceVal;
+
+            // Build image list — prefer uploaded images, fall back to legacy
+            let imgList = [];
+            if (product.image_files && product.image_files.length > 0) {
+                imgList = product.image_files.map(img => img.url);
+            } else if (product.legacy_images && product.legacy_images.length > 0) {
+                imgList = product.legacy_images;
+            } else {
+                try {
+                    imgList = JSON.parse(product.images);
+                } catch (e) {
+                    if (product.images) imgList = product.images.split(',').map(img => img.trim());
+                }
+            }
+
+            if (!Array.isArray(imgList) || imgList.length === 0) {
+                imgList = ['assets/img/cover.png'];
+            }
+
+            // Set main image
+            const mainImg = document.getElementById('main-product-img');
+            mainImg.src = imgList[0];
+
+            // Render thumbnails
+            const thumbnailsContainer = document.getElementById('product-thumbnails');
+            thumbnailsContainer.innerHTML = '';
+
+            imgList.forEach((imgUrl, index) => {
+                const thumb = document.createElement('div');
+                thumb.className = `cursor-pointer border-2 border-on-surface overflow-hidden h-16 bg-surface-container-low transition-all hover:opacity-85 ${index === 0 ? 'ring-2 ring-primary border-primary' : ''}`;
+                thumb.innerHTML = `<img class="w-full h-full object-cover" src="${imgUrl}" onerror="this.src='assets/img/cover.png'" />`;
+                
+                thumb.addEventListener('click', () => {
+                    // Update main image
+                    mainImg.src = imgUrl;
+                    // Reset ring styling
+                    document.querySelectorAll('#product-thumbnails > div').forEach(t => t.classList.remove('ring-2', 'ring-primary', 'border-primary'));
+                    thumb.classList.add('ring-2', 'ring-primary', 'border-primary');
+                });
+                
+                thumbnailsContainer.appendChild(thumb);
+            });
+
+            // Pre-fill inquirer name if logged in
+            const userRaw = localStorage.getItem('user');
+            if (userRaw) {
+                const user = JSON.parse(userRaw);
+                document.getElementById('inquirer-name').value = user.name || '';
+            }
+
+            loading.classList.add('hidden');
+            content.classList.remove('hidden');
+
+        } catch (err) {
+            console.error(err);
+            loading.innerHTML = `<span class="text-red-500 font-bold">Failed to load product: ${err.message}</span>`;
+        }
+    }
+
+    // Handle Inquiry Submit
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('inquirer-name').value;
+        const msg = document.getElementById('inquirer-message').value;
+
+        alert(`Inquiry Sent Successfully!\n\nName: ${name}\nListing: ${document.getElementById('product-title').textContent}\n\nOur Marketplace Representative will contact you shortly.`);
+        document.getElementById('inquirer-message').value = '';
+    });
+
+    document.addEventListener('DOMContentLoaded', loadProductDetails);
+</script>
+
+</body>
+</html>
