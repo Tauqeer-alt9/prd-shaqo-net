@@ -1,0 +1,22 @@
+{
+    "name": "shaqonet/php-backend",
+    "description": "MVP Phase 1 API for Shaqonet",
+    "require": {
+        "firebase/php-jwt": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": ""
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "policy": {
+        "advisories": {
+            "block": false
+        }
+    }
+}

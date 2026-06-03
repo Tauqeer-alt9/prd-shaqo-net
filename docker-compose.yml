@@ -68,6 +68,24 @@ services:
     depends_on:
       - flask-backend
       - node-backend
+      - php-backend
+
+  php-backend:
+    build: ./backend-php
+    container_name: shaqonet-php-backend
+    restart: always
+    ports:
+      - "127.0.0.1:8000:80"
+    environment:
+      DB_HOST: db
+      DB_USER: shaqo_admin
+      DB_PASSWORD: shaqonetpwd123!
+      DB_NAME: shaqonet
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend-php:/var/www/html
 
 volumes:
   mysql_data:

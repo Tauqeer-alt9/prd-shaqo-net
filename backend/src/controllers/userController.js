@@ -7,7 +7,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'shaqonet_jwt_secret_key_2026_xyz!'
 // User Registration
 exports.register = async (req, res) => {
     try {
-        const { name, email, password, role_id } = req.body;
+        const { name, email, password, role } = req.body;
 
         if (!email || !password) {
             return res.status(400).json({ message: 'Email and password are required.' });
@@ -22,8 +22,10 @@ exports.register = async (req, res) => {
         // Hash password
         const hashedPassword = bcrypt.hashSync(password, 10);
         
-        // Default role: 4 (Candidate) if not specified
-        const finalRoleId = role_id || 4;
+        // Fetch role_id by role_name
+        const roleName = role || 'candidate';
+        const [rolesQuery] = await db.query('SELECT id FROM user_roles WHERE role_name = ?', [roleName]);
+        const finalRoleId = rolesQuery[0] ? rolesQuery[0].id : 10; // Fallback
 
         // Insert user
         const [result] = await db.query(
@@ -31,9 +33,7 @@ exports.register = async (req, res) => {
             [name || null, email, hashedPassword, finalRoleId, 'active']
         );
 
-        // Fetch role name
-        const [roles] = await db.query('SELECT role_name FROM roles WHERE id = ?', [finalRoleId]);
-        const roleName = roles[0] ? roles[0].role_name : 'Candidate';
+        // roleName is already defined above
 
         const token = jwt.sign(
             { id: result.insertId, email, role_id: finalRoleId, role_name: roleName },
@@ -75,7 +75,7 @@ exports.login = async (req, res) => {
         }
 
         // Fetch role name
-        const [roles] = await db.query('SELECT role_name FROM roles WHERE id = ?', [user.role_id]);
+        const [roles] = await db.query('SELECT role_name FROM user_roles WHERE id = ?', [user.role_id]);
         const roleName = roles[0] ? roles[0].role_name : 'Candidate';
 
         const token = jwt.sign(
@@ -267,5 +267,22 @@ exports.getProfile = async (req, res) => {
     } catch (err) {
         console.error('GetProfile Error:', err);
         res.status(500).json({ message: 'Server error retrieving profile.', error: err.message });
+    }
+};
+
+// Get Candidates (For Employers)
+exports.getCandidates = async (req, res) => {
+    try {
+        const [candidates] = await db.query(`
+            SELECT u.id, u.name, u.email, p.first_name, p.last_name, p.avatar_url, p.domain_preference, js.bio, js.skills_summary
+            FROM users u
+            LEFT JOIN profiles p ON u.id = p.user_id
+            LEFT JOIN job_seekers js ON u.id = js.user_id
+            WHERE u.role_id = 10 AND u.status = 'active'
+        `);
+        res.status(200).json(candidates);
+    } catch (err) {
+        console.error('GetCandidates Error:', err);
+        res.status(500).json({ message: 'Server error fetching candidates.', error: err.message });
     }
 };

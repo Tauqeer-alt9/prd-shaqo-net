@@ -13,6 +13,7 @@ router.get('/stats', auth, userController.getStats);
 router.get('/table/:tableName', auth, userController.getTableData);
 router.delete('/table/:tableName/:id', auth, isSuperAdmin, userController.deleteTableRecord);
 router.get('/profile/:id', auth, userController.getProfile);
+router.get('/candidates', auth, userController.getCandidates);
 
 // Admin-Only Routes
 router.get('/', auth, isSuperAdmin, userController.getUsers);

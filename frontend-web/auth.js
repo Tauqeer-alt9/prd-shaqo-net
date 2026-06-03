@@ -7,7 +7,7 @@ const GOOGLE_CLIENT_ID = "751382659601-22403qumlrpq9vv88rmohb7cb3tnaobl.apps.goo
 const getApiBase = () => {
     return '/api';
 };
-const API_BASE_URL = `${getApiBase()}/users`;
+const API_BASE_URL = `${getApiBase()}/auth`;
 
 const authState = {
     isLoading: false,
@@ -216,7 +216,8 @@ document.addEventListener('DOMContentLoaded', () => {
                                 if (roleId === 1) window.location.href = 'admin.html';
                                 else if (roleId === 2) window.location.href = 'staff.html';
                                 else if (roleId === 5) window.location.href = 'marketplace-admin.html';
-                                else window.location.href = 'index.html'; // employer & candidate → normal dashboard
+                                else if (roleId === 9) window.location.href = 'employer-dashboard.html';
+                                else window.location.href = 'index.html'; // candidate → normal dashboard
                             }, 1000);
                         } else {
                             toggleLoading(false);
@@ -233,6 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const domainSelect = authForm.querySelector('select');
                 const emailInput = authForm.querySelector('input[type="email"]');
                 const passwordInput = authForm.querySelector('input[type="password"]');
+                const accountTypeRadio = authForm.querySelector('input[name="account_type"]:checked');
                 
                 let streamPref = "Jobs Focus";
                 const selectedPrefBtn = Array.from(prefButtons).find(b => b.classList.contains('bg-primary') && b.textContent.includes('Focus'));
@@ -251,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 name: nameInput.value,
                                 email: emailInput.value,
                                 password: passwordInput.value,
-                                role: 'job_seeker',
+                                role: accountTypeRadio ? accountTypeRadio.value : 'candidate',
                                 domain_preference: domainSelect ? domainSelect.value : '',
                                 stream_preference: streamPref
                             })
@@ -262,7 +264,13 @@ document.addEventListener('DOMContentLoaded', () => {
                             localStorage.setItem('user', JSON.stringify(data.user));
                             if (data.token) localStorage.setItem('token', data.token);
                             toggleLoading(true, "Profile Deployed. Redirecting...");
-                            setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+                            setTimeout(() => { 
+                                if (data.user && data.user.role_id === 9) {
+                                    window.location.href = 'employer-dashboard.html';
+                                } else {
+                                    window.location.href = 'index.html'; 
+                                }
+                            }, 1000);
                         } else {
                             toggleLoading(false);
                             alert('Registration failed: ' + data.message);

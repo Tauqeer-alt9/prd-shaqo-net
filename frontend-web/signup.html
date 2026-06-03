@@ -45,6 +45,20 @@
             </div>
 
             <form action="index.html" class="space-y-6">
+                <div class="mb-6">
+                    <label class="block text-xs font-black uppercase tracking-widest mb-2">Account Type</label>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                        <label class="flex items-center gap-3 p-4 border-2 border-on-surface cursor-pointer hover:bg-surface transition-all group">
+                            <input type="radio" name="account_type" value="candidate" checked class="text-primary focus:ring-primary w-5 h-5 rounded-none border-2 border-on-surface">
+                            <span class="text-sm font-black uppercase tracking-widest group-hover:text-primary transition-colors">Candidate</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 border-2 border-on-surface cursor-pointer hover:bg-surface transition-all group">
+                            <input type="radio" name="account_type" value="employer" class="text-primary focus:ring-primary w-5 h-5 rounded-none border-2 border-on-surface">
+                            <span class="text-sm font-black uppercase tracking-widest group-hover:text-primary transition-colors">Company / Recruiter</span>
+                        </label>
+                    </div>
+                </div>
+
                 <div>
                     <label class="block text-xs font-black uppercase tracking-widest mb-2">Full Identity</label>
                     <input type="text" required class="w-full border-2 border-on-surface p-4 text-sm font-medium bg-surface focus:bg-white transition-all" placeholder="Alexander Sterling">
