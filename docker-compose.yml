@@ -8,8 +8,7 @@ services:
       MYSQL_USER: shaqo_admin
       MYSQL_PASSWORD: shaqonetpwd123!
       MYSQL_ROOT_PASSWORD: shaqonet_root_pwd_999!
-    ports:
-      - "127.0.0.1:3306:3306"
+
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -22,8 +21,7 @@ services:
     build: ./backend-flask
     container_name: shaqonet-flask-backend
     restart: always
-    ports:
-      - "127.0.0.1:5000:5000"
+
     environment:
       MYSQL_HOST: db
       MYSQL_USER: shaqo_admin
@@ -40,8 +38,7 @@ services:
     build: ./backend
     container_name: shaqonet-node-backend
     restart: always
-    ports:
-      - "127.0.0.1:5001:5001"
+
     environment:
       DB_HOST: db
       DB_USER: shaqo_admin
@@ -74,8 +71,7 @@ services:
     build: ./backend-php
     container_name: shaqonet-php-backend
     restart: always
-    ports:
-      - "127.0.0.1:8000:80"
+
     environment:
       DB_HOST: db
       DB_USER: shaqo_admin
@@ -86,6 +82,20 @@ services:
         condition: service_healthy
     volumes:
       - ./backend-php:/var/www/html
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: shaqonet-phpmyadmin
+    restart: always
+
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: shaqonet_root_pwd_999!
+      PMA_ABSOLUTE_URI: http://20.246.34.41/phpmyadmin/
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   mysql_data:

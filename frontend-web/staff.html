@@ -11,9 +11,9 @@
     <script src="guard.js"></script>
 </head>
 <body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
-<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-white boxy-shadow-bright dark:bg-white boxy-shadow-dim border-b-2 border-on-surface flex justify-between items-center px-4 md:px-lg glass-header">
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-white shadow hover:shadow-lg transition-shadow duration-300-bright dark:bg-white shadow hover:shadow-lg transition-shadow duration-300-dim border-b border-outline-variant shadow-sm flex justify-between items-center px-4 md:px-lg glass-header">
     <a href="landing.html" class="flex items-center gap-4 group">
-        <div class="w-10 h-10 bg-primary border-2 border-on-surface rounded-none flex items-center justify-center group-hover:bg-on-surface transition-colors">
+        <div class="w-10 h-10 bg-primary border border-outline-variant rounded-xl flex items-center justify-center group-hover:bg-on-surface transition-colors">
             <span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">work</span>
         </div>
         <div>
@@ -21,7 +21,7 @@
         </div>
     </a>
     <nav class="hidden xl:flex items-center gap-1 mx-auto">
-        <a class="flex items-center gap-2 px-3 py-2 rounded-none text-primary dark:text-inverse-primary font-bold bg-white boxy-shadow-container-high dark:bg-primary-container transition-colors duration-200" href="#">
+        <a class="flex items-center gap-2 px-3 py-2 rounded-xl text-primary dark:text-inverse-primary font-bold bg-white shadow hover:shadow-lg transition-shadow duration-300-container-high dark:bg-primary-container transition-colors duration-200" href="#">
             <span class="material-symbols-outlined text-[20px]">dashboard</span>
             <span class="text-body-sm whitespace-nowrap">Dashboard Analytics</span>
         </a>
@@ -35,7 +35,7 @@
 <main class="ml-0 min-h-screen flex flex-col pt-32 px-4 md:px-lg pb-32 gap-lg max-w-7xl mx-auto">
 
         <!-- Top Title Panel -->
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10 pb-6 border-b border-on-surface">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10 pb-6 border-b border-outline-variant">
             <div>
                 <h1 class="text-4xl lg:text-5xl font-black uppercase tracking-tight">Staff <span class="text-primary text-2xl tracking-normal block md:inline font-normal">Dashboard</span></h1>
                 <p class="text-sm text-on-surface-variant mt-2">Real-time dynamic inspection terminal mapping all active platform databases and backend logs.</p>
@@ -49,32 +49,32 @@
         <!-- 1. Real-Time Stats Grid -->
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
             <!-- Users Stat -->
-            <div class="p-6 bg-white boxy-shadow border-2 border-on-surface rounded-xl boxy-shadow hover:border-primary transition-all">
+            <div class="p-6 bg-white shadow hover:shadow-lg transition-shadow duration-300 border border-outline-variant rounded-xl shadow hover:shadow-lg transition-shadow duration-300 hover:border-primary transition-all">
                 <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Total Users</p>
                 <p id="stat-users" class="text-3xl font-black text-primary mt-2">--</p>
             </div>
             <!-- Profiles Stat -->
-            <div class="p-6 bg-white boxy-shadow border-2 border-on-surface rounded-xl boxy-shadow hover:border-primary transition-all">
+            <div class="p-6 bg-white shadow hover:shadow-lg transition-shadow duration-300 border border-outline-variant rounded-xl shadow hover:shadow-lg transition-shadow duration-300 hover:border-primary transition-all">
                 <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Job Profiles</p>
                 <p id="stat-profiles" class="text-3xl font-black text-on-surface mt-2">--</p>
             </div>
             <!-- Companies Stat -->
-            <div class="p-6 bg-white boxy-shadow border-2 border-on-surface rounded-xl boxy-shadow hover:border-primary transition-all">
+            <div class="p-6 bg-white shadow hover:shadow-lg transition-shadow duration-300 border border-outline-variant rounded-xl shadow hover:shadow-lg transition-shadow duration-300 hover:border-primary transition-all">
                 <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Companies</p>
                 <p id="stat-companies" class="text-3xl font-black text-on-surface mt-2">--</p>
             </div>
             <!-- Jobs Stat -->
-            <div class="p-6 bg-white boxy-shadow border-2 border-on-surface rounded-xl boxy-shadow hover:border-primary transition-all">
+            <div class="p-6 bg-white shadow hover:shadow-lg transition-shadow duration-300 border border-outline-variant rounded-xl shadow hover:shadow-lg transition-shadow duration-300 hover:border-primary transition-all">
                 <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Vacancies</p>
                 <p id="stat-jobs" class="text-3xl font-black text-on-surface mt-2">--</p>
             </div>
             <!-- Applications Stat -->
-            <div class="p-6 bg-white boxy-shadow border-2 border-on-surface rounded-xl boxy-shadow hover:border-primary transition-all">
+            <div class="p-6 bg-white shadow hover:shadow-lg transition-shadow duration-300 border border-outline-variant rounded-xl shadow hover:shadow-lg transition-shadow duration-300 hover:border-primary transition-all">
                 <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Applications</p>
                 <p id="stat-applications" class="text-3xl font-black text-on-surface mt-2">--</p>
             </div>
             <!-- Employees Stat -->
-            <div class="p-6 bg-white boxy-shadow border-2 border-on-surface rounded-xl boxy-shadow hover:border-primary transition-all">
+            <div class="p-6 bg-white shadow hover:shadow-lg transition-shadow duration-300 border border-outline-variant rounded-xl shadow hover:shadow-lg transition-shadow duration-300 hover:border-primary transition-all">
                 <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Employees</p>
                 <p id="stat-employees" class="text-3xl font-black text-on-surface mt-2">--</p>
             </div>
@@ -82,7 +82,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <!-- LEFT PANEL: Dynamic Table Browser (Column Span 8) -->
-            <div class="lg:col-span-8 bg-white boxy-shadow border-2 border-on-surface p-6 lg:p-8 rounded-2xl relative">
+            <div class="lg:col-span-8 bg-white shadow hover:shadow-lg transition-shadow duration-300 border border-outline-variant p-6 lg:p-8 rounded-2xl relative">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-4 border-b border-[#0B0F19]">
                     <div>
                         <h2 class="text-lg font-black uppercase tracking-widest text-primary">MySQL Relational Table Browser</h2>
@@ -90,7 +90,7 @@
                     </div>
                     <!-- Table Selector Dropdown -->
                     <div class="w-full md:w-64">
-                        <select id="table-selector" class="w-full border-2 border-primary p-3 text-xs font-black uppercase tracking-widest bg-background focus:ring-0 text-on-surface rounded-none cursor-pointer">
+                        <select id="table-selector" class="w-full border-2 border-primary p-3 text-xs font-black uppercase tracking-widest bg-background focus:ring-0 text-on-surface rounded-xl cursor-pointer">
                             <optgroup label="User & Profiles Module">
                                 <option value="users" selected>users</option>
                                 <option value="user_roles">user_roles</option>
@@ -146,7 +146,7 @@
                 <div class="overflow-x-auto border-2 border-[#0B0F19] rounded-lg">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr id="table-headers" class="bg-white boxy-shadow-container-lowest border-b-2 border-on-surface font-black uppercase tracking-wider text-primary">
+                            <tr id="table-headers" class="bg-white shadow hover:shadow-lg transition-shadow duration-300-container-lowest border-b border-outline-variant shadow-sm font-black uppercase tracking-wider text-primary">
                                 <th class="p-4">Select table to view schema...</th>
                             </tr>
                         </thead>
@@ -160,8 +160,8 @@
             </div>
 
             <!-- RIGHT PANEL: Live Log Terminal Console (Column Span 4) -->
-            <div class="lg:col-span-4 flex flex-col bg-white boxy-shadow-container-lowest border-2 border-on-surface rounded-2xl overflow-hidden p-6 relative min-h-[500px]">
-                <div class="flex items-center justify-between pb-4 border-b border-on-surface mb-4">
+            <div class="lg:col-span-4 flex flex-col bg-white shadow hover:shadow-lg transition-shadow duration-300-container-lowest border border-outline-variant rounded-2xl overflow-hidden p-6 relative min-h-[500px]">
+                <div class="flex items-center justify-between pb-4 border-b border-outline-variant mb-4">
                     <div class="flex items-center gap-2">
                         <span class="w-3 h-3 bg-red-500 rounded-full"></span>
                         <span class="w-3 h-3 bg-yellow-500 rounded-full"></span>
@@ -170,7 +170,7 @@
                     </div>
                     <div class="flex items-center gap-3">
                         <label class="flex items-center gap-1.5 cursor-pointer">
-                            <input type="checkbox" id="log-auto-refresh" checked class="rounded bg-background border-on-surface text-primary focus:ring-0 w-3 h-3">
+                            <input type="checkbox" id="log-auto-refresh" class="rounded bg-background border-outline-variant text-primary focus:ring-0 w-3 h-3">
                             <span class="text-[9px] font-black uppercase tracking-widest text-on-surface-variant">Auto</span>
                         </label>
                         <button id="refresh-logs-btn" class="p-1 hover:text-primary transition-all" title="Manual Refresh">
@@ -180,7 +180,7 @@
                 </div>
 
                 <!-- Console Stream Display -->
-                <div id="log-console" class="flex-grow bg-surface border border-on-surface rounded-xl p-4 font-mono text-[10px] text-green-400 overflow-y-auto max-h-[400px] terminal-scroll select-text leading-relaxed">
+                <div id="log-console" class="flex-grow bg-surface border border-outline-variant rounded-xl p-4 font-mono text-[10px] text-green-400 overflow-y-auto max-h-[400px] terminal-scroll select-text leading-relaxed">
                     Loading live Flask console logs...
                 </div>
             </div>

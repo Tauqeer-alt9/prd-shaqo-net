@@ -7,7 +7,7 @@ const GOOGLE_CLIENT_ID = "751382659601-22403qumlrpq9vv88rmohb7cb3tnaobl.apps.goo
 const getApiBase = () => {
     return '/api';
 };
-const API_BASE_URL = `${getApiBase()}/auth`;
+const API_BASE_URL = `${getApiBase()}/users`;
 
 const authState = {
     isLoading: false,
@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 if (roleId === 1) window.location.href = 'admin.html';
                                 else if (roleId === 2) window.location.href = 'staff.html';
                                 else if (roleId === 5) window.location.href = 'marketplace-admin.html';
-                                else if (roleId === 9) window.location.href = 'employer-dashboard.html';
+                                else if (roleId === 3) window.location.href = 'employer-dashboard.html';
                                 else window.location.href = 'index.html'; // candidate → normal dashboard
                             }, 1000);
                         } else {
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             if (data.token) localStorage.setItem('token', data.token);
                             toggleLoading(true, "Profile Deployed. Redirecting...");
                             setTimeout(() => { 
-                                if (data.user && data.user.role_id === 9) {
+                                if (data.user && data.user.role_id === 3) {
                                     window.location.href = 'employer-dashboard.html';
                                 } else {
                                     window.location.href = 'index.html'; 

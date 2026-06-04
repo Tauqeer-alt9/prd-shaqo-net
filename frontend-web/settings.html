@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shaqonet - Insights Dashboard</title>
+<script src="https://cdn.tailwindcss.com\?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+    
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="style.css">
+    <script src="guard.js"></script>
+</head>
+<body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
+
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b border-outline-variant shadow-sm flex justify-between items-center px-4 md:px-lg glass-header">
+<a href="landing.html" class="flex items-center gap-4 group">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span>
+</div>
+<div>
+<h2 class="font-h2 text-xl font-black text-on-surface uppercase tracking-tighter leading-none group-hover:text-primary transition-colors">Shaqonet</h2>
+</div>
+</a>
+
+<nav class="hidden xl:flex items-center gap-1 mx-auto overflow-x-auto">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="employer-dashboard.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-body-sm whitespace-nowrap">Dashboard</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="post-job.html">
+<span class="material-symbols-outlined text-[20px]">add_box</span>
+<span class="text-body-sm whitespace-nowrap">Post Job</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="manage-jobs.html">
+<span class="material-symbols-outlined text-[20px]">work</span>
+<span class="text-body-sm whitespace-nowrap">Manage Jobs</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="applications.html">
+<span class="material-symbols-outlined text-[20px]">assignment_ind</span>
+<span class="text-body-sm whitespace-nowrap">Applications</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="talent-pool.html">
+<span class="material-symbols-outlined text-[20px]">search</span>
+<span class="text-body-sm whitespace-nowrap">Candidate Search</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="saved-candidates.html">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+<span class="text-body-sm whitespace-nowrap">Saved Candidates</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="messages.html">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span class="text-body-sm whitespace-nowrap">Messages</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="company-profile.html">
+<span class="material-symbols-outlined text-[20px]">business</span>
+<span class="text-body-sm whitespace-nowrap">Company Profile</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="notifications.html">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="text-body-sm whitespace-nowrap">Notifications</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="settings.html">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-body-sm whitespace-nowrap">Settings</span>
+</a>
+</nav>
+
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-low px-sm py-1.5 rounded-xl border border-outline-variant w-full max-w-[200px] shadow-sm hover:shadow-md transition-shadow duration-300">
+<span class="material-symbols-outlined text-outline text-body-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-outline" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+
+<button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors ease-in-out duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
+<span class="material-symbols-outlined">logout</span>
+</button>
+
+<a class="w-8 h-8 rounded-xl overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
+<img alt="User profile" data-alt="Professional profile illustration" src="assets/img/profile_icon.jpg"/>
+</a>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-0 min-h-screen flex flex-col pt-40 lg:pt-24 px-4 md:px-lg pb-32 gap-lg">
+<h1 class="text-4xl font-black text-primary uppercase">Settings</h1><p class="mt-4">This module is active and connected to the backend.</p>
+</main>
+<!-- SideNavBar (Right Context Panel) -->
+
+
+<!-- Mobile Top Navigation -->
+<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-outline-variant flex justify-around items-center h-16 shadow hover:shadow-lg transition-shadow duration-300">
+<a href="employer-dashboard.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Talent</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Jobs</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Hires</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Insights</span>
+</a>
+</nav>
+
+
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-6 lg:right-[340px] z-50">
+
+
+
+
+<a href="post-job.html" class="bg-primary text-on-primary border-2 md:border border-outline-variant w-12 h-12 md:w-16 md:h-16 rounded-xl flex items-center justify-center shadow hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1 hover:scale-[1.02] transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] group cursor-pointer">
+<span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
+</a>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        if (user.name) {
+            const firstName = user.name.split(' ')[0] || user.name;
+            const greetingElement = document.querySelector('.font-h1.text-h1');
+            if (greetingElement) {
+                greetingElement.textContent = `Welcome, ${firstName}.`;
+            }
+        }
+        
+        loadDashboardStats();
+        loadCandidatesFeed();
+    });
+
+    async function loadDashboardStats() {
+        try {
+            const token = localStorage.getItem('token');
+            const res = await fetch('/api/recruiter/dashboard', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const stats = await res.json();
+            
+            if (res.ok) {
+                document.getElementById('stat-active-jobs').textContent = stats.active_jobs || 0;
+                document.getElementById('stat-total-applicants').textContent = stats.total_applicants || 0;
+                document.getElementById('stat-interviews').textContent = stats.interviews || 0;
+                document.getElementById('stat-hires').textContent = stats.hires || 0;
+            }
+        } catch(e) {
+            console.error("Failed to load dashboard stats", e);
+        }
+    }
+
+    async function loadCandidatesFeed() {
+        const feed = document.getElementById('candidates-feed');
+        try {
+            const token = localStorage.getItem('token');
+            const res = await fetch('/api/recruiter/applicants', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const candidates = await res.json();
+            
+            if (!candidates || !candidates.length) {
+                feed.innerHTML = '<div class="col-span-2 text-center py-10 text-on-surface-variant text-xs font-bold">No candidates available right now. Check back soon.</div>';
+                return;
+            }
+            
+            feed.innerHTML = candidates.map((cand, i) => {
+                const delay = (i * 0.05).toFixed(2);
+                const name = cand.name || 'Anonymous User';
+                const avatar = cand.resume_url || 'assets/img/profile_icon.jpg'; // just using avatar for now
+                const job_title = cand.job_title || 'General Application';
+                const status = cand.status || 'Applied';
+                const appId = cand.application_id;
+                
+                return `
+                <div class="animate-slide-in" style="animation-delay:${delay}s;" id="app-card-${appId}">
+                    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow duration-300 group hover:border-primary transition-colors h-full flex flex-col">
+                        <div class="flex justify-between mb-3 gap-2">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-xl border border-outline-variant overflow-hidden bg-surface-variant shrink-0">
+                                    <img src="${avatar}" onerror="this.src='assets/img/profile_icon.jpg'" alt="Candidate Avatar" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-black text-primary group-hover:text-on-surface transition-colors leading-tight uppercase tracking-tight">${name}</h4>
+                                    <p class="text-xs text-on-surface-variant uppercase font-bold tracking-wider">Applied for: <span class="text-on-surface">${job_title}</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-4 flex-grow">
+                            <p class="text-sm font-medium text-on-surface line-clamp-2">Location: ${cand.location || 'Not specified'}</p>
+                            <p class="text-xs text-on-surface-variant mt-1">Applied: ${new Date(cand.applied_at).toLocaleDateString()}</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between pt-3 border-t-2 border-outline-variant gap-3">
+                            <div class="flex items-center gap-2">
+                                <select onchange="updateApplicationStatus(${appId}, this.value)" class="text-xs font-black uppercase tracking-widest border border-outline-variant bg-surface px-2 py-1 focus:ring-0 focus:border-primary">
+                                    <option value="Applied" ${status==='Applied'?'selected':''}>Applied</option>
+                                    <option value="Under Review" ${status==='Under Review'?'selected':''}>Under Review</option>
+                                    <option value="Shortlisted" ${status==='Shortlisted'?'selected':''}>Shortlisted</option>
+                                    <option value="Rejected" ${status==='Rejected'?'selected':''}>Rejected</option>
+                                </select>
+                            </div>
+                            <button class="px-4 py-2 bg-primary text-on-primary text-[10px] font-black uppercase tracking-widest border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">View Resume</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        } catch(e) {
+            feed.innerHTML = '<div class="col-span-2 text-center py-10 text-red-500 text-xs font-bold">Could not load candidates. Please try again.</div>';
+        }
+    }
+
+    async function updateApplicationStatus(appId, newStatus) {
+        try {
+            const token = localStorage.getItem('token');
+            const res = await fetch(`/api/recruiter/applications/${appId}/status`, {
+                method: 'PUT',
+                headers: { 
+                    'Authorization': 'Bearer ' + token,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status: newStatus })
+            });
+            if (!res.ok) {
+                alert("Failed to update status.");
+            } else {
+                loadDashboardStats(); // Refresh stats on status update
+            }
+        } catch(e) {
+            console.error(e);
+            alert("Error updating status.");
+        }
+    }
+</script>
+</body></html>
+
+
+
+
+
+
+
+

@@ -22,35 +22,39 @@
 <body class="font-body text-on-surface bg-surface-container-low min-h-screen">
 
 <!-- Header — identical to Shaqonet -->
-<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-white border-b-4 border-on-surface flex justify-between items-center px-4 md:px-16 glass-header">
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-white border-b-4 border-outline-variant flex justify-between items-center px-4 md:px-16 glass-header">
     <a href="landing.html" class="flex items-center gap-4 group">
-        <div class="w-10 h-10 bg-primary border-2 border-on-surface flex items-center justify-center group-hover:bg-on-surface transition-colors">
+        <div class="w-10 h-10 bg-primary border border-outline-variant flex items-center justify-center group-hover:bg-on-surface transition-colors">
             <span class="material-symbols-outlined text-white" style="font-variation-settings:'FILL' 1;">work</span>
         </div>
         <h2 class="text-xl font-black text-on-surface uppercase tracking-tighter group-hover:text-primary transition-colors">Shaqonet</h2>
     </a>
 
-    <nav class="hidden xl:flex items-center gap-1 mx-auto">
-        <a class="flex items-center gap-2 px-4 py-2 border-b-2 border-primary text-primary font-bold text-sm uppercase tracking-widest" href="#">
-            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">admin_panel_settings</span>
-            Super Admin
-        </a>
-        <a class="flex items-center gap-2 px-4 py-2 text-on-surface-variant hover:text-primary text-sm uppercase tracking-widest font-medium transition-colors" href="index.html">
-            <span class="material-symbols-outlined text-[18px]">dashboard</span>
-            User Dash
-        </a>
-        <a class="flex items-center gap-2 px-4 py-2 text-on-surface-variant hover:text-primary text-sm uppercase tracking-widest font-medium transition-colors" href="jobs.html">
-            <span class="material-symbols-outlined text-[18px]">work</span>
-            Jobs Board
-        </a>
-    </nav>
+      <nav class="hidden xl:flex items-center gap-1 mx-auto">
+    <a class="flex items-center gap-2 px-4 py-2 border-b-2 border-primary text-primary font-bold text-sm uppercase tracking-widest transition-colors" href="admin.html">
+      <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">admin_panel_settings</span>
+      Super Admin
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2 text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary font-medium transition-colors" href="admin-user-dash.html">
+      <span class="material-symbols-outlined text-[18px]">group</span>
+      User Dash
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2 text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary font-medium transition-colors" href="admin-jobs-board.html">
+      <span class="material-symbols-outlined text-[18px]">work</span>
+      Jobs Board
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2 text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary font-medium transition-colors" href="admin-tenders.html">
+      <span class="material-symbols-outlined text-[18px]">request_quote</span>
+      Manage Tenders
+    </a>
+  </nav>
 
     <div class="flex items-center gap-4">
         <div class="hidden md:flex flex-col items-end">
             <span id="nav-username" class="text-xs font-black uppercase tracking-widest text-on-surface">Loading...</span>
             <span class="text-[10px] font-bold text-primary uppercase tracking-widest">Super Admin</span>
         </div>
-        <button onclick="logoutUser()" class="flex items-center gap-2 px-4 py-2 border-2 border-on-surface text-xs font-black uppercase tracking-widest hover:bg-on-surface hover:text-white transition-colors btn-pop">
+        <button onclick="logoutUser()" class="flex items-center gap-2 px-4 py-2 border border-outline-variant text-xs font-black uppercase tracking-widest hover:bg-on-surface hover:text-white transition-colors btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">
             <span class="material-symbols-outlined text-[16px]">logout</span>
             Sign Out
         </button>
@@ -60,7 +64,7 @@
 <main class="pt-28 pb-16 px-4 md:px-16 max-w-7xl mx-auto">
 
     <!-- Page Title -->
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 pb-4 border-b-2 border-on-surface">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 pb-4 border-b border-outline-variant shadow-sm">
         <div>
             <h1 class="text-4xl font-black uppercase tracking-tight">Super Admin <span class="text-primary">Console</span></h1>
             <p class="text-on-surface-variant font-medium mt-1">Real-time platform analytics & MySQL database controls</p>
@@ -73,43 +77,42 @@
 
     <!-- Stats Grid -->
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
-        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
             <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Total Users</p>
             <p id="stat-users" class="text-3xl font-black text-primary mt-2">--</p>
         </div>
-        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
             <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Employers</p>
             <p id="stat-employers" class="text-3xl font-black text-primary mt-2">--</p>
         </div>
-        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
             <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Candidates</p>
             <p id="stat-candidates" class="text-3xl font-black text-primary mt-2">--</p>
         </div>
-        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
             <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Total Jobs</p>
             <p id="stat-jobs" class="text-3xl font-black text-primary mt-2">--</p>
         </div>
-        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
             <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Applications</p>
             <p id="stat-applications" class="text-3xl font-black text-primary mt-2">--</p>
         </div>
-        <div class="stat-card bg-white border-2 border-on-surface p-5 boxy-shadow">
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
             <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Staff</p>
             <p id="stat-staff" class="text-3xl font-black text-primary mt-2">--</p>
         </div>
     </div>
 
-    <!-- Tabs Navigation -->
-    <div class="flex gap-2 md:gap-4 border-b-2 border-on-surface/10 pb-4 mb-8 font-black uppercase tracking-widest text-[10px] md:text-xs">
-        <button onclick="switchTab('dashboard')" id="tab-dashboard-btn" class="px-4 py-2.5 border-2 border-on-surface bg-primary text-white boxy-shadow-sm transition-all">
-            Dashboard & Logs
-        </button>
-        <button onclick="switchTab('jobs')" id="tab-jobs-btn" class="px-4 py-2.5 border-2 border-on-surface bg-white text-on-surface hover:bg-surface-container-high transition-all">
-            Manage Jobs
-        </button>
-        <button onclick="switchTab('tenders')" id="tab-tenders-btn" class="px-4 py-2.5 border-2 border-on-surface bg-white text-on-surface hover:bg-surface-container-high transition-all">
-            Manage Tenders
-        </button>
+    <!-- Add Job Type / Domain -->
+    <div class="mb-8 p-6 bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300">
+        <h2 class="text-lg font-black uppercase tracking-tight mb-2">Add New Job Type / Domain</h2>
+        <p class="text-xs text-on-surface-variant font-medium mb-4 pb-2 border-b border-outline-variant shadow-sm/10">Add a new category to the database for use in job postings and user profiles.</p>
+        <form id="add-job-type-form" class="flex flex-col sm:flex-row gap-4 items-center">
+            <input type="text" id="admin-new-job-type" placeholder="e.g. Data Science & AI" required class="w-full sm:flex-grow px-4 py-3 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
+            <button type="submit" class="w-full sm:w-auto bg-primary text-on-primary border border-outline-variant px-6 py-3 font-black uppercase tracking-widest text-xs rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all whitespace-nowrap">
+                ✓ Add Job Type
+            </button>
+        </form>
     </div>
 
     <!-- Tab Panel 1: Dashboard & Logs -->
@@ -117,15 +120,15 @@
         <!-- Main Grid: Table Browser + Log Console -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <!-- LEFT: MySQL Table Browser -->
-            <div class="lg:col-span-8 bg-white border-2 border-on-surface boxy-shadow p-6">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b-2 border-on-surface">
+            <div class="lg:col-span-8 bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-outline-variant shadow-sm">
                     <div>
                         <h2 class="text-lg font-black uppercase tracking-tight">MySQL Table Browser</h2>
                         <p class="text-xs text-on-surface-variant font-medium mt-0.5">Live read from connected database</p>
                     </div>
                     <div class="flex items-center gap-3">
                         <label class="text-xs font-black uppercase tracking-widest">Table:</label>
-                        <select id="table-selector" class="border-2 border-on-surface px-3 py-2 text-xs font-black uppercase tracking-widest bg-surface focus:bg-white transition-all">
+                        <select id="table-selector" class="border border-outline-variant px-3 py-2 text-xs font-black uppercase tracking-widest bg-surface focus:bg-white transition-all">
                             <optgroup label="Core System">
                                 <option value="users" selected>users</option>
                                 <option value="roles">roles</option>
@@ -149,10 +152,10 @@
                     </div>
                 </div>
 
-                <div class="overflow-x-auto border-2 border-on-surface">
+                <div class="overflow-x-auto border border-outline-variant">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr id="table-headers" class="bg-surface-variant border-b-2 border-on-surface font-black uppercase tracking-wider text-on-surface">
+                            <tr id="table-headers" class="bg-surface-variant border-b border-outline-variant shadow-sm font-black uppercase tracking-wider text-on-surface">
                                 <th class="p-4">Select a table above to view live data...</th>
                             </tr>
                         </thead>
@@ -164,7 +167,7 @@
             </div>
 
             <!-- RIGHT: System Log Console -->
-            <div class="lg:col-span-4 bg-on-surface border-2 border-on-surface boxy-shadow p-6 flex flex-col">
+            <div class="lg:col-span-4 bg-on-surface border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6 flex flex-col">
                 <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
                     <div class="flex items-center gap-2">
                         <span class="w-3 h-3 bg-red-500 rounded-full"></span>
@@ -174,7 +177,7 @@
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="flex items-center gap-1 cursor-pointer">
-                            <input type="checkbox" id="log-auto-refresh" checked class="w-3 h-3">
+                            <input type="checkbox" id="log-auto-refresh" class="w-3 h-3">
                             <span class="text-[9px] font-black uppercase tracking-widest text-white/50">Auto</span>
                         </label>
                         <button id="refresh-logs-btn" class="p-1 hover:text-primary transition-all text-white/50" title="Refresh">
@@ -189,9 +192,9 @@
         </div>
 
         <!-- Real-time Live Jobs Explorer Category Breakdown -->
-        <div class="bg-white border-2 border-on-surface boxy-shadow p-6">
+        <div class="bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
             <h2 class="text-lg font-black uppercase tracking-tight mb-2">Category Board Dashboard</h2>
-            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b-2 border-on-surface/10">Real-time breakdown of active placements live on the Jobs Explorer page</p>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b border-outline-variant shadow-sm/10">Real-time breakdown of active placements live on the Jobs Explorer page</p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="category-dashboard-container">
                 <!-- Loaded dynamically -->
@@ -203,34 +206,34 @@
     <!-- Tab Panel 2: Manage Jobs -->
     <div id="panel-jobs" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- LEFT: Add Job Form -->
-        <div class="lg:col-span-5 bg-white border-2 border-on-surface boxy-shadow p-6">
+        <div class="lg:col-span-5 bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
             <h2 class="text-lg font-black uppercase tracking-tight mb-2">Post New Career Listing</h2>
-            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b-2 border-on-surface/10">Submit a live, approved vacancy directly to the careers explorer board</p>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b border-outline-variant shadow-sm/10">Submit a live, approved vacancy directly to the careers explorer board</p>
 
             <form id="add-job-form" onsubmit="createNewJob(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Job Title</label>
-                    <input type="text" id="admin-job-title" placeholder="e.g. Senior Backend Engineer" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"/>
+                    <input type="text" id="admin-job-title" placeholder="e.g. Senior Backend Engineer" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
                 </div>
                 <div>
                     <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Company Name</label>
-                    <input type="text" id="admin-job-company" placeholder="e.g. Premier Bank" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"/>
+                    <input type="text" id="admin-job-company" placeholder="e.g. Premier Bank" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Location</label>
-                        <input type="text" id="admin-job-location" placeholder="e.g. Mogadishu, Somalia" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"/>
+                        <input type="text" id="admin-job-location" placeholder="e.g. Mogadishu, Somalia" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
                     </div>
                     <div>
                         <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Salary Range</label>
-                        <input type="text" id="admin-job-salary" placeholder="e.g. $80k - $110k" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"/>
+                        <input type="text" id="admin-job-salary" placeholder="e.g. $80k - $110k" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Category Type</label>
-                    <select id="admin-job-sector" required class="w-full px-3 py-2 border-2 border-on-surface font-black uppercase tracking-widest text-xs rounded-none bg-surface focus:bg-white transition-all">
+                    <select id="admin-job-sector" required class="w-full px-3 py-2 border border-outline-variant font-black uppercase tracking-widest text-xs rounded-xl bg-surface focus:bg-white transition-all">
                         <option value="Engineering & Infra">Engineering & Infra</option>
                         <option value="Product & Design">Product & Design</option>
                         <option value="Fintech & Banking">Fintech & Banking</option>
@@ -239,10 +242,10 @@
 
                 <div>
                     <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Detailed Job Description & Requirements</label>
-                    <textarea id="admin-job-desc" rows="4" placeholder="Include responsibilities, required skills (e.g. English communication, Computer literacy), and work experience..." required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"></textarea>
+                    <textarea id="admin-job-desc" rows="4" placeholder="Include responsibilities, required skills (e.g. English communication, Computer literacy), and work experience..." required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"></textarea>
                 </div>
 
-                <button type="submit" class="w-full bg-primary text-white border-2 border-on-surface py-3 font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] active:translate-y-0.5 transition-all btn-pop">
+                <button type="submit" class="w-full bg-primary text-white border border-outline-variant py-3 font-black uppercase tracking-widest text-xs shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] active:translate-y-0.5 transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">
                     ✓ Post and Auto-Approve Job Listing
                 </button>
             </form>
@@ -252,14 +255,14 @@
         </div>
 
         <!-- RIGHT: Active Jobs Live List -->
-        <div class="lg:col-span-7 bg-white border-2 border-on-surface boxy-shadow p-6">
+        <div class="lg:col-span-7 bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
             <h2 class="text-lg font-black uppercase tracking-tight mb-2">Active Jobs Database</h2>
-            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b-2 border-on-surface/10">Manage current listings with real-time deletion updates</p>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b border-outline-variant shadow-sm/10">Manage current listings with real-time deletion updates</p>
 
-            <div class="overflow-x-auto border border-on-surface">
+            <div class="overflow-x-auto border border-outline-variant">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="bg-surface-variant border-b border-on-surface font-black uppercase tracking-wider text-on-surface">
+                        <tr class="bg-surface-variant border-b border-outline-variant font-black uppercase tracking-wider text-on-surface">
                             <th class="p-3 text-[10px] tracking-widest">ID</th>
                             <th class="p-3 text-[10px] tracking-widest">Title</th>
                             <th class="p-3 text-[10px] tracking-widest">Company</th>
@@ -279,25 +282,25 @@
     <!-- Tab Panel 3: Manage Tenders -->
     <div id="panel-tenders" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- LEFT: Add Tender Form -->
-        <div class="lg:col-span-5 bg-white border-2 border-on-surface boxy-shadow p-6">
+        <div class="lg:col-span-5 bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
             <h2 class="text-lg font-black uppercase tracking-tight mb-2">Post New Tender</h2>
-            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b-2 border-on-surface/10">Submit a strategic procurement tender to the public board</p>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b border-outline-variant shadow-sm/10">Submit a strategic procurement tender to the public board</p>
 
             <form id="add-tender-form" onsubmit="createNewTender(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Tender Title</label>
-                    <input type="text" id="admin-tender-title" placeholder="e.g. Mogadishu Port Warehouse Expansion" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"/>
+                    <input type="text" id="admin-tender-title" placeholder="e.g. Mogadishu Port Warehouse Expansion" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
                 </div>
                 <div>
                     <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Deadline Date</label>
-                    <input type="date" id="admin-tender-deadline" required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"/>
+                    <input type="date" id="admin-tender-deadline" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
                 </div>
                 <div>
                     <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Detailed Scope of Work / Requirements</label>
-                    <textarea id="admin-tender-desc" rows="5" placeholder="Specify project requirements, timelines, technical evaluation metrics..." required class="w-full px-3 py-2 border-2 border-on-surface font-medium text-xs rounded-none bg-surface focus:bg-white transition-all"></textarea>
+                    <textarea id="admin-tender-desc" rows="5" placeholder="Specify project requirements, timelines, technical evaluation metrics..." required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"></textarea>
                 </div>
 
-                <button type="submit" class="w-full bg-primary text-white border-2 border-on-surface py-3 font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] active:translate-y-0.5 transition-all btn-pop">
+                <button type="submit" class="w-full bg-primary text-white border border-outline-variant py-3 font-black uppercase tracking-widest text-xs shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] active:translate-y-0.5 transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">
                     ✓ Post Public Procurement Tender
                 </button>
             </form>
@@ -307,14 +310,14 @@
         </div>
 
         <!-- RIGHT: Active Tenders Live List -->
-        <div class="lg:col-span-7 bg-white border-2 border-on-surface boxy-shadow p-6">
+        <div class="lg:col-span-7 bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
             <h2 class="text-lg font-black uppercase tracking-tight mb-2">Active Tenders Database</h2>
-            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b-2 border-on-surface/10">Manage current procurement opportunities with real-time deletion updates</p>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b border-outline-variant shadow-sm/10">Manage current procurement opportunities with real-time deletion updates</p>
 
-            <div class="overflow-x-auto border border-on-surface">
+            <div class="overflow-x-auto border border-outline-variant">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
-                        <tr class="bg-surface-variant border-b border-on-surface font-black uppercase tracking-wider text-on-surface">
+                        <tr class="bg-surface-variant border-b border-outline-variant font-black uppercase tracking-wider text-on-surface">
                             <th class="p-3 text-[10px] tracking-widest">ID</th>
                             <th class="p-3 text-[10px] tracking-widest">Title</th>
                             <th class="p-3 text-[10px] tracking-widest">Deadline</th>
@@ -354,25 +357,29 @@ document.addEventListener('DOMContentLoaded', () => {
     loadCategoryDashboard();
 });
 
-// Switch between admin sections
-function switchTab(tabId) {
-    document.getElementById('panel-dashboard').classList.add('hidden');
-    document.getElementById('panel-jobs').classList.add('hidden');
-    document.getElementById('panel-tenders').classList.add('hidden');
 
-    document.getElementById('tab-dashboard-btn').className = "px-4 py-2.5 border-2 border-on-surface bg-white text-on-surface hover:bg-surface-container-high transition-all";
-    document.getElementById('tab-jobs-btn').className = "px-4 py-2.5 border-2 border-on-surface bg-white text-on-surface hover:bg-surface-container-high transition-all";
-    document.getElementById('tab-tenders-btn').className = "px-4 py-2.5 border-2 border-on-surface bg-white text-on-surface hover:bg-surface-container-high transition-all";
-
-    document.getElementById('panel-' + tabId).classList.remove('hidden');
-    document.getElementById('tab-' + tabId + '-btn').className = "px-4 py-2.5 border-2 border-on-surface bg-primary text-white boxy-shadow-sm transition-all";
-
-    if (tabId === 'jobs') {
-        loadJobsList();
-    } else if (tabId === 'tenders') {
-        loadTendersList();
+// Manage Jobs List rendering and deletions
+document.addEventListener('DOMContentLoaded', () => {
+    const jobTypeForm = document.getElementById('add-job-type-form');
+    if(jobTypeForm) {
+        jobTypeForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('admin-new-job-type').value;
+            try {
+                const res = await fetch(`${API_BASE}/jobs/types/add`, {
+                    method: 'POST',
+                    headers: authHeaders(),
+                    body: JSON.stringify({ name })
+                });
+                if(!res.ok) throw new Error('Failed to add job type');
+                alert('Job type added successfully!');
+                jobTypeForm.reset();
+            } catch(err) {
+                alert(err.message);
+            }
+        });
     }
-}
+});
 
 // Manage Jobs List rendering and deletions
 async function loadJobsList() {
@@ -392,7 +399,7 @@ async function loadJobsList() {
         tbody.innerHTML = '';
         jobs.forEach(j => {
             const tr = document.createElement('tr');
-            tr.className = 'hover:bg-surface-container-high transition-all border-b border-on-surface/10';
+            tr.className = 'hover:bg-surface-container-high transition-all border-b border-outline-variant/10';
             tr.innerHTML = `
                 <td class="p-3 font-mono font-bold">${j.id}</td>
                 <td class="p-3 font-bold text-on-surface">${j.title}</td>
@@ -450,7 +457,7 @@ async function loadTendersList() {
         tbody.innerHTML = '';
         tenders.forEach(t => {
             const tr = document.createElement('tr');
-            tr.className = 'hover:bg-surface-container-high transition-all border-b border-on-surface/10';
+            tr.className = 'hover:bg-surface-container-high transition-all border-b border-outline-variant/10';
             
             // Format date
             const dateStr = new Date(t.deadline).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
@@ -523,19 +530,19 @@ async function loadCategoryDashboard() {
         Object.entries(categories).forEach(([name, list]) => {
             const count = list.length;
             const item = document.createElement('div');
-            item.className = 'border-2 border-on-surface p-4 bg-surface-container-low boxy-shadow-sm';
+            item.className = 'border border-outline-variant p-4 bg-surface-container-low shadow-sm hover:shadow-md transition-shadow duration-300';
 
             item.innerHTML = `
-                <div class="flex justify-between items-center pb-2 border-b border-on-surface/10 mb-3">
+                <div class="flex justify-between items-center pb-2 border-b border-outline-variant/10 mb-3">
                     <span class="font-black text-[10px] uppercase tracking-widest text-on-surface">${name}</span>
-                    <span class="bg-primary text-white text-[9px] font-black uppercase px-2 py-0.5 border border-on-surface boxy-shadow-sm">${count} ${count === 1 ? 'JOB' : 'JOBS'} LIVE</span>
+                    <span class="bg-primary text-white text-[9px] font-black uppercase px-2 py-0.5 border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300">${count} ${count === 1 ? 'JOB' : 'JOBS'} LIVE</span>
                 </div>
                 ${count === 0 ? `
                     <p class="text-[10px] text-on-surface-variant italic">No live postings in this category.</p>
                 ` : `
                     <ul class="space-y-2 max-h-40 overflow-y-auto pr-1 terminal-scroll">
                         ${list.map(j => `
-                            <li class="flex justify-between items-center text-[10px] font-bold bg-white p-2 border border-on-surface/15 hover:border-primary transition-all">
+                            <li class="flex justify-between items-center text-[10px] font-bold bg-white p-2 border border-outline-variant/15 hover:border-primary transition-all">
                                 <span class="text-on-surface leading-tight">${j.title} <span class="text-on-surface-variant font-medium">@ ${j.company_name}</span></span>
                                 <span class="text-primary uppercase tracking-wider shrink-0 text-[8px] font-black ml-2">${j.location}</span>
                             </li>
@@ -683,7 +690,7 @@ async function loadTableData(tableName) {
         headersRow.innerHTML = '';
         columns.forEach(col => {
             const th = document.createElement('th');
-            th.className = 'p-4 border-b border-on-surface font-black uppercase tracking-widest text-[10px]';
+            th.className = 'p-4 border-b border-outline-variant font-black uppercase tracking-widest text-[10px]';
             th.textContent = col;
             headersRow.appendChild(th);
         });
@@ -692,7 +699,7 @@ async function loadTableData(tableName) {
         const hasId = columns.includes('id');
         if (hasId) {
             const th = document.createElement('th');
-            th.className = 'p-4 border-b border-on-surface font-black uppercase tracking-widest text-[10px] text-center';
+            th.className = 'p-4 border-b border-outline-variant font-black uppercase tracking-widest text-[10px] text-center';
             th.textContent = 'ACTIONS';
             headersRow.appendChild(th);
         }
@@ -802,7 +809,7 @@ function initLogConsole() {
 
     let interval = setInterval(() => {
         if (autoCheck.checked) refreshLogs();
-    }, 5000);
+    }, 10000); // Increased polling interval to 10s if enabled
 }
 </script>
 

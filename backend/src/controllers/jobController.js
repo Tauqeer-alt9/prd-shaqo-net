@@ -3,12 +3,23 @@ const db = require('../config/db');
 // Get all jobs (Public lists approved jobs, Staff/Admin lists all)
 exports.getJobs = async (req, res) => {
     try {
-        let queryStr = "SELECT * FROM jobs WHERE status = 'approved' ORDER BY created_at DESC";
+        let queryStr = `
+            SELECT j.*, c.id AS company_id 
+            FROM jobs j
+            LEFT JOIN companies c ON j.created_by = c.created_by
+            WHERE j.status = 'approved' 
+            ORDER BY j.created_at DESC
+        `;
         const params = [];
 
         // If authenticated and is Staff/Admin, allow viewing pending/rejected
         if (req.user && [1, 2].includes(parseInt(req.user.role_id, 10))) {
-            queryStr = "SELECT * FROM jobs ORDER BY created_at DESC";
+            queryStr = `
+                SELECT j.*, c.id AS company_id 
+                FROM jobs j
+                LEFT JOIN companies c ON j.created_by = c.created_by
+                ORDER BY j.created_at DESC
+            `;
         }
 
         const [jobs] = await db.query(queryStr, params);
@@ -39,16 +50,32 @@ exports.getJobById = async (req, res) => {
 // Create a Job (Employer, Staff, Super Admin)
 exports.createJob = async (req, res) => {
     try {
-        const { title, description, company_name, location, salary, type } = req.body;
+        let { title, description, company_name, location, salary, type, job_type, salary_min, salary_max } = req.body;
         const userId = req.user ? req.user.id : null;
         const userRoleId = req.user ? parseInt(req.user.role_id, 10) : 4;
 
+        if (!type && job_type) type = job_type;
+        if (!salary && (salary_min || salary_max)) {
+            salary = `$${salary_min || 0} - $${salary_max || '...'}`;
+        }
+
+        if (!company_name) {
+            // Fetch company name for this employer
+            const [comps] = await db.query('SELECT name FROM companies WHERE created_by = ?', [userId]);
+            if (comps.length > 0) company_name = comps[0].name;
+            else {
+                const [users] = await db.query('SELECT name FROM users WHERE id = ?', [userId]);
+                company_name = users[0]?.name || 'Unknown Company';
+            }
+        }
+
         if (!title || !description || !company_name || !location || !type) {
+            console.log('Missing fields:', { title, description, company_name, location, type, userRoleId });
             return res.status(400).json({ message: 'Missing required job fields.' });
         }
 
-        // Auto-approve if created by Staff or Admin, else set to pending
-        const status = [1, 2].includes(userRoleId) ? 'approved' : 'pending';
+        // Auto-approve all jobs directly for now
+        const status = 'approved';
 
         const [result] = await db.query(
             'INSERT INTO jobs (title, description, company_name, location, salary, type, status, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
@@ -79,6 +106,7 @@ exports.updateJob = async (req, res) => {
 
         const userRoleId = parseInt(req.user.role_id, 10);
         const userId = req.user.id;
+        if (parseInt(req.user.role_id, 10) !== 4) return res.status(403).json({ message: 'Only candidates can apply to jobs.' });
 
         // Restriction: Employers can only edit their own jobs
         if (userRoleId === 3 && existing[0].created_by !== userId) {
@@ -121,6 +149,7 @@ exports.deleteJob = async (req, res) => {
 
         const userRoleId = parseInt(req.user.role_id, 10);
         const userId = req.user.id;
+        if (parseInt(req.user.role_id, 10) !== 4) return res.status(403).json({ message: 'Only candidates can apply to jobs.' });
 
         if (userRoleId === 3 && existing[0].created_by !== userId) {
             return res.status(403).json({ message: 'Unauthorized. You do not own this job posting.' });
@@ -140,6 +169,7 @@ exports.applyJob = async (req, res) => {
         const { id } = req.params; // job_id
         const { cv_url } = req.body;
         const userId = req.user.id;
+        if (parseInt(req.user.role_id, 10) !== 4) return res.status(403).json({ message: 'Only candidates can apply to jobs.' });
 
         const [existing] = await db.query('SELECT * FROM jobs WHERE id = ? AND status = "approved"', [id]);
         if (existing.length === 0) {
@@ -172,6 +202,7 @@ exports.getApplicants = async (req, res) => {
     try {
         const userRoleId = parseInt(req.user.role_id, 10);
         const userId = req.user.id;
+        if (parseInt(req.user.role_id, 10) !== 4) return res.status(403).json({ message: 'Only candidates can apply to jobs.' });
 
         let queryStr = `
             SELECT a.id, a.job_id, j.title as job_title, j.company_name, a.user_id, u.name as candidate_name, u.email as candidate_email, a.status, a.cv_url, a.applied_at
@@ -201,6 +232,7 @@ exports.getApplicants = async (req, res) => {
 exports.getMyApplications = async (req, res) => {
     try {
         const userId = req.user.id;
+        if (parseInt(req.user.role_id, 10) !== 4) return res.status(403).json({ message: 'Only candidates can apply to jobs.' });
         const [applications] = await db.query(`
             SELECT a.id, a.job_id, j.title as job_title, j.company_name, j.location, j.type, a.status, a.cv_url, a.applied_at
             FROM applications a
@@ -213,5 +245,29 @@ exports.getMyApplications = async (req, res) => {
     } catch (err) {
         console.error('GetMyApplications Error:', err);
         res.status(500).json({ message: 'Server error retrieving your applications.', error: err.message });
+    }
+};
+
+exports.getJobTypes = async (req, res) => {
+    try {
+        const [types] = await db.query('SELECT name FROM job_types ORDER BY name ASC');
+        res.json(types.map(t => t.name));
+    } catch(err) {
+        res.status(500).json({ error: err.message });
+    }
+};
+
+exports.addJobType = async (req, res) => {
+    try {
+        if (req.user.role_id !== 1 && req.user.role_id !== 2) {
+            return res.status(403).json({ message: 'Admin access required.' });
+        }
+        const { name } = req.body;
+        if (!name) return res.status(400).json({ message: 'Name is required' });
+        
+        await db.query('INSERT IGNORE INTO job_types (name) VALUES (?)', [name]);
+        res.json({ message: 'Job type added successfully' });
+    } catch(err) {
+        res.status(500).json({ error: err.message });
     }
 };

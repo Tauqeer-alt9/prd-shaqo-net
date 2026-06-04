@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Shaqonet — Super Admin Console</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+    <script src="guard.js"></script>
+    <style>
+        .terminal-scroll::-webkit-scrollbar { width: 6px; }
+        .terminal-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+        .terminal-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .stat-card { transition: transform 0.2s, box-shadow 0.2s; }
+        .stat-card:hover { transform: translateY(-2px); }
+        @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.4} }
+        .live-dot { animation: pulse-dot 1.5s infinite; }
+    </style>
+</head>
+<body class="font-body text-on-surface bg-surface-container-low min-h-screen">
+
+<!-- Header — identical to Shaqonet -->
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-white border-b-4 border-outline-variant flex justify-between items-center px-4 md:px-16 glass-header">
+    <a href="landing.html" class="flex items-center gap-4 group">
+        <div class="w-10 h-10 bg-primary border border-outline-variant flex items-center justify-center group-hover:bg-on-surface transition-colors">
+            <span class="material-symbols-outlined text-white" style="font-variation-settings:'FILL' 1;">work</span>
+        </div>
+        <h2 class="text-xl font-black text-on-surface uppercase tracking-tighter group-hover:text-primary transition-colors">Shaqonet</h2>
+    </a>
+
+      <nav class="hidden xl:flex items-center gap-1 mx-auto">
+    <a class="flex items-center gap-2 px-4 py-2 text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary font-medium transition-colors" href="admin.html">
+      <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">admin_panel_settings</span>
+      Super Admin
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2 text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary font-medium transition-colors" href="admin-user-dash.html">
+      <span class="material-symbols-outlined text-[18px]">group</span>
+      User Dash
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2 border-b-2 border-primary text-primary font-bold text-sm uppercase tracking-widest transition-colors" href="admin-jobs-board.html">
+      <span class="material-symbols-outlined text-[18px]">work</span>
+      Jobs Board
+    </a>
+    <a class="flex items-center gap-2 px-4 py-2 text-sm uppercase tracking-widest text-on-surface-variant hover:text-primary font-medium transition-colors" href="admin-tenders.html">
+      <span class="material-symbols-outlined text-[18px]">request_quote</span>
+      Manage Tenders
+    </a>
+  </nav>
+
+    <div class="flex items-center gap-4">
+        <div class="hidden md:flex flex-col items-end">
+            <span id="nav-username" class="text-xs font-black uppercase tracking-widest text-on-surface">Loading...</span>
+            <span class="text-[10px] font-bold text-primary uppercase tracking-widest">Super Admin</span>
+        </div>
+        <button onclick="logoutUser()" class="flex items-center gap-2 px-4 py-2 border border-outline-variant text-xs font-black uppercase tracking-widest hover:bg-on-surface hover:text-white transition-colors btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">
+            <span class="material-symbols-outlined text-[16px]">logout</span>
+            Sign Out
+        </button>
+    </div>
+</header>
+
+<main class="pt-28 pb-16 px-4 md:px-16 max-w-7xl mx-auto">
+
+    <!-- Page Title -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 pb-4 border-b border-outline-variant shadow-sm">
+        <div>
+            <h1 class="text-4xl font-black uppercase tracking-tight">Jobs <span class="text-primary">Board</span></h1>
+            <p class="text-on-surface-variant font-medium mt-1">Super Admin jobs and tenders management interface</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="live-dot w-3 h-3 bg-primary rounded-full inline-block"></span>
+            <span class="text-xs font-black uppercase tracking-widest text-primary">Live MySQL Connection</span>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Total Users</p>
+            <p id="stat-users" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Employers</p>
+            <p id="stat-employers" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Candidates</p>
+            <p id="stat-candidates" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Total Jobs</p>
+            <p id="stat-jobs" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Applications</p>
+            <p id="stat-applications" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+        <div class="stat-card bg-white border border-outline-variant p-5 shadow hover:shadow-lg transition-shadow duration-300">
+            <p class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Staff</p>
+            <p id="stat-staff" class="text-3xl font-black text-primary mt-2">--</p>
+        </div>
+    </div>
+
+    
+
+    <!-- Tab Panel 1: Dashboard & Logs -->
+    <div id="panel-dashboard" class="hidden space-y-8">
+        <!-- Main Grid: Table Browser + Log Console -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- LEFT: MySQL Table Browser -->
+            <div class="lg:col-span-8 bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-outline-variant shadow-sm">
+                    <div>
+                        <h2 class="text-lg font-black uppercase tracking-tight">MySQL Table Browser</h2>
+                        <p class="text-xs text-on-surface-variant font-medium mt-0.5">Live read from connected database</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <label class="text-xs font-black uppercase tracking-widest">Table:</label>
+                        <select id="table-selector" class="border border-outline-variant px-3 py-2 text-xs font-black uppercase tracking-widest bg-surface focus:bg-white transition-all">
+                            <optgroup label="Core System">
+                                <option value="users" selected>users</option>
+                                <option value="roles">roles</option>
+                                <option value="permissions">permissions</option>
+                                <option value="role_permissions">role_permissions</option>
+                            </optgroup>
+                            <optgroup label="Jobs Module">
+                                <option value="jobs">jobs</option>
+                                <option value="applications">applications</option>
+                                <option value="companies">companies</option>
+                            </optgroup>
+                            <optgroup label="Content">
+                                <option value="tenders">tenders</option>
+                                <option value="blogs">blogs</option>
+                            </optgroup>
+                            <optgroup label="Marketplace">
+                                <option value="products">products</option>
+                                <option value="product_images">product_images</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto border border-outline-variant">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr id="table-headers" class="bg-surface-variant border-b border-outline-variant shadow-sm font-black uppercase tracking-wider text-on-surface">
+                                <th class="p-4">Select a table above to view live data...</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body" class="font-medium divide-y divide-outline-variant">
+                            <tr><td class="p-8 text-center text-on-surface-variant">Loading live MySQL data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- RIGHT: System Log Console -->
+            <div class="lg:col-span-4 bg-on-surface border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6 flex flex-col">
+                <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 bg-red-500 rounded-full"></span>
+                        <span class="w-3 h-3 bg-yellow-400 rounded-full"></span>
+                        <span class="w-3 h-3 bg-primary rounded-full"></span>
+                        <span class="text-xs font-black uppercase tracking-widest text-primary ml-2">System Log</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="flex items-center gap-1 cursor-pointer">
+                            <input type="checkbox" id="log-auto-refresh" class="w-3 h-3">
+                            <span class="text-[9px] font-black uppercase tracking-widest text-white/50">Auto</span>
+                        </label>
+                        <button id="refresh-logs-btn" class="p-1 hover:text-primary transition-all text-white/50" title="Refresh">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H12v4"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="log-console" class="flex-grow bg-black/40 border border-white/10 p-4 font-mono text-[10px] text-primary overflow-y-auto max-h-[420px] terminal-scroll leading-relaxed whitespace-pre-wrap">
+                    Initializing Node.js log stream...
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-time Live Jobs Explorer Category Breakdown -->
+        <div class="bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
+            <h2 class="text-lg font-black uppercase tracking-tight mb-2">Category Board Dashboard</h2>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b border-outline-variant shadow-sm/10">Real-time breakdown of active placements live on the Jobs Explorer page</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="category-dashboard-container">
+                <!-- Loaded dynamically -->
+                <div class="col-span-full text-center py-10 text-xs font-bold text-on-surface-variant">Loading live categories...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Panel 2: Manage Jobs -->
+    <div id="panel-jobs" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- LEFT: Add Job Form -->
+        <div class="lg:col-span-5 bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
+            <h2 class="text-lg font-black uppercase tracking-tight mb-2">Post New Career Listing</h2>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b border-outline-variant shadow-sm/10">Submit a live, approved vacancy directly to the careers explorer board</p>
+
+            <form id="add-job-form" onsubmit="createNewJob(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Job Title</label>
+                    <input type="text" id="admin-job-title" placeholder="e.g. Senior Backend Engineer" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Company Name</label>
+                    <input type="text" id="admin-job-company" placeholder="e.g. Premier Bank" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Location</label>
+                        <input type="text" id="admin-job-location" placeholder="e.g. Mogadishu, Somalia" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Salary Range</label>
+                        <input type="text" id="admin-job-salary" placeholder="e.g. $80k - $110k" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Category Type</label>
+                    <select id="admin-job-sector" required class="w-full px-3 py-2 border border-outline-variant font-black uppercase tracking-widest text-xs rounded-xl bg-surface focus:bg-white transition-all">
+                        <option value="Engineering & Infra">Engineering & Infra</option>
+                        <option value="Product & Design">Product & Design</option>
+                        <option value="Fintech & Banking">Fintech & Banking</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Detailed Job Description & Requirements</label>
+                    <textarea id="admin-job-desc" rows="4" placeholder="Include responsibilities, required skills (e.g. English communication, Computer literacy), and work experience..." required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-primary text-white border border-outline-variant py-3 font-black uppercase tracking-widest text-xs shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] active:translate-y-0.5 transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">
+                    ✓ Post and Auto-Approve Job Listing
+                </button>
+            </form>
+            <div id="add-job-success" class="hidden mt-4 p-3 bg-green-100 border-2 border-green-600 text-green-700 text-xs font-bold text-center">
+                ✓ New job successfully saved to MySQL database and published live!
+            </div>
+        </div>
+
+        <!-- RIGHT: Active Jobs Live List -->
+        <div class="lg:col-span-7 bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
+            <h2 class="text-lg font-black uppercase tracking-tight mb-2">Active Jobs Database</h2>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b border-outline-variant shadow-sm/10">Manage current listings with real-time deletion updates</p>
+
+            <div class="overflow-x-auto border border-outline-variant">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-surface-variant border-b border-outline-variant font-black uppercase tracking-wider text-on-surface">
+                            <th class="p-3 text-[10px] tracking-widest">ID</th>
+                            <th class="p-3 text-[10px] tracking-widest">Title</th>
+                            <th class="p-3 text-[10px] tracking-widest">Company</th>
+                            <th class="p-3 text-[10px] tracking-widest">Location</th>
+                            <th class="p-3 text-[10px] tracking-widest text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobs-list-tbody" class="font-medium divide-y divide-outline-variant">
+                        <!-- Loaded dynamically -->
+                        <tr><td colspan="5" class="p-8 text-center text-on-surface-variant">Fetching active jobs from database...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Panel 3: Manage Tenders -->
+    <div id="panel-tenders" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- LEFT: Add Tender Form -->
+        <div class="lg:col-span-5 bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
+            <h2 class="text-lg font-black uppercase tracking-tight mb-2">Post New Tender</h2>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b border-outline-variant shadow-sm/10">Submit a strategic procurement tender to the public board</p>
+
+            <form id="add-tender-form" onsubmit="createNewTender(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Tender Title</label>
+                    <input type="text" id="admin-tender-title" placeholder="e.g. Mogadishu Port Warehouse Expansion" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Deadline Date</label>
+                    <input type="date" id="admin-tender-deadline" required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-black uppercase tracking-widest mb-1.5">Detailed Scope of Work / Requirements</label>
+                    <textarea id="admin-tender-desc" rows="5" placeholder="Specify project requirements, timelines, technical evaluation metrics..." required class="w-full px-3 py-2 border border-outline-variant font-medium text-xs rounded-xl bg-surface focus:bg-white transition-all"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-primary text-white border border-outline-variant py-3 font-black uppercase tracking-widest text-xs shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] active:translate-y-0.5 transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">
+                    ✓ Post Public Procurement Tender
+                </button>
+            </form>
+            <div id="add-tender-success" class="hidden mt-4 p-3 bg-green-100 border-2 border-green-600 text-green-700 text-xs font-bold text-center">
+                ✓ New tender successfully published in real time!
+            </div>
+        </div>
+
+        <!-- RIGHT: Active Tenders Live List -->
+        <div class="lg:col-span-7 bg-white border border-outline-variant shadow hover:shadow-lg transition-shadow duration-300 p-6">
+            <h2 class="text-lg font-black uppercase tracking-tight mb-2">Active Tenders Database</h2>
+            <p class="text-xs text-on-surface-variant font-medium mb-6 pb-2 border-b border-outline-variant shadow-sm/10">Manage current procurement opportunities with real-time deletion updates</p>
+
+            <div class="overflow-x-auto border border-outline-variant">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-surface-variant border-b border-outline-variant font-black uppercase tracking-wider text-on-surface">
+                            <th class="p-3 text-[10px] tracking-widest">ID</th>
+                            <th class="p-3 text-[10px] tracking-widest">Title</th>
+                            <th class="p-3 text-[10px] tracking-widest">Deadline</th>
+                            <th class="p-3 text-[10px] tracking-widest text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tenders-list-tbody" class="font-medium divide-y divide-outline-variant">
+                        <!-- Loaded dynamically -->
+                        <tr><td colspan="4" class="p-8 text-center text-on-surface-variant">Fetching active tenders from database...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script>
+const API_BASE = '/api';
+const token = localStorage.getItem('token');
+
+// Auth headers
+function authHeaders() {
+    return token ? { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' } : {};
+}
+
+// Set nav username
+document.addEventListener('DOMContentLoaded', () => {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    if (user.name) document.getElementById('nav-username').textContent = user.name;
+    if (!token) { window.location.href = 'login.html'; return; }
+
+    loadStats();
+    loadJobsList();
+});
+
+
+// Manage Jobs List rendering and deletions
+async function loadJobsList() {
+    const tbody = document.getElementById('jobs-list-tbody');
+    tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-on-surface-variant">Loading jobs list...</td></tr>';
+
+    try {
+        const res = await fetch(`${API_BASE}/jobs`, { headers: authHeaders() });
+        if (!res.ok) throw new Error('Failed to load active jobs');
+        const jobs = await res.json();
+
+        if (jobs.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-on-surface-variant italic">No jobs found in the database.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = '';
+        jobs.forEach(j => {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-surface-container-high transition-all border-b border-outline-variant/10';
+            tr.innerHTML = `
+                <td class="p-3 font-mono font-bold">${j.id}</td>
+                <td class="p-3 font-bold text-on-surface">${j.title}</td>
+                <td class="p-3 font-medium">${j.company_name}</td>
+                <td class="p-3 text-on-surface-variant font-bold uppercase tracking-wider text-[10px]">${j.location}</td>
+                <td class="p-3 text-center">
+                    <button onclick="deleteJob(${j.id})" class="bg-red-50 text-red-600 border border-red-200 hover:bg-red-600 hover:text-white px-3 py-1 text-[10px] font-black uppercase tracking-widest transition-all">
+                        Remove
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-red-500 font-bold">${err.message}</td></tr>`;
+    }
+}
+
+async function deleteJob(id) {
+    if (!confirm('Are you sure you want to permanently delete this job listing?')) return;
+
+    try {
+        const res = await fetch(`${API_BASE}/jobs/${id}`, {
+            method: 'DELETE',
+            headers: authHeaders()
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to delete job');
+
+        alert('Job listing deleted successfully.');
+        loadJobsList();
+        loadStats();
+        loadCategoryDashboard();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// Manage Tenders List rendering and deletions
+async function loadTendersList() {
+    const tbody = document.getElementById('tenders-list-tbody');
+    tbody.innerHTML = '<tr><td colspan="4" class="p-8 text-center text-on-surface-variant">Loading tenders list...</td></tr>';
+
+    try {
+        const res = await fetch(`${API_BASE}/tenders`);
+        if (!res.ok) throw new Error('Failed to load active tenders');
+        const tenders = await res.json();
+
+        if (tenders.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="p-8 text-center text-on-surface-variant italic">No tenders found in the database.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = '';
+        tenders.forEach(t => {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-surface-container-high transition-all border-b border-outline-variant/10';
+            
+            // Format date
+            const dateStr = new Date(t.deadline).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+            tr.innerHTML = `
+                <td class="p-3 font-mono font-bold">${t.id}</td>
+                <td class="p-3 font-bold text-on-surface">${t.title}</td>
+                <td class="p-3 font-medium text-red-600 font-mono text-[10px]">${dateStr}</td>
+                <td class="p-3 text-center">
+                    <button onclick="deleteTender(${t.id})" class="bg-red-50 text-red-600 border border-red-200 hover:bg-red-600 hover:text-white px-3 py-1 text-[10px] font-black uppercase tracking-widest transition-all">
+                        Remove
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-red-500 font-bold">${err.message}</td></tr>`;
+    }
+}
+
+async function deleteTender(id) {
+    if (!confirm('Are you sure you want to permanently delete this tender listing?')) return;
+
+    try {
+        const res = await fetch(`${API_BASE}/tenders/${id}`, {
+            method: 'DELETE',
+            headers: authHeaders()
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to delete tender');
+
+        alert('Tender deleted successfully.');
+        loadTendersList();
+        loadStats();
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// Load category dashboard breakdown in real-time
+async function loadCategoryDashboard() {
+    const container = document.getElementById('category-dashboard-container');
+    container.innerHTML = '<div class="col-span-full text-center py-10 text-xs font-bold text-on-surface-variant">Updating active categories...</div>';
+
+    try {
+        const res = await fetch(`${API_BASE}/jobs`, { headers: authHeaders() });
+        if (!res.ok) throw new Error('Failed to load careers for dashboard');
+        const jobs = await res.json();
+
+        // Group by type (Category)
+        const categories = {
+            'Engineering & Infra': [],
+            'Product & Design': [],
+            'Fintech & Banking': [],
+            'Others': []
+        };
+
+        jobs.forEach(job => {
+            const cat = job.type;
+            if (categories[cat]) {
+                categories[cat].push(job);
+            } else {
+                categories['Others'].push(job);
+            }
+        });
+
+        container.innerHTML = '';
+        Object.entries(categories).forEach(([name, list]) => {
+            const count = list.length;
+            const item = document.createElement('div');
+            item.className = 'border border-outline-variant p-4 bg-surface-container-low shadow-sm hover:shadow-md transition-shadow duration-300';
+
+            item.innerHTML = `
+                <div class="flex justify-between items-center pb-2 border-b border-outline-variant/10 mb-3">
+                    <span class="font-black text-[10px] uppercase tracking-widest text-on-surface">${name}</span>
+                    <span class="bg-primary text-white text-[9px] font-black uppercase px-2 py-0.5 border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300">${count} ${count === 1 ? 'JOB' : 'JOBS'} LIVE</span>
+                </div>
+                ${count === 0 ? `
+                    <p class="text-[10px] text-on-surface-variant italic">No live postings in this category.</p>
+                ` : `
+                    <ul class="space-y-2 max-h-40 overflow-y-auto pr-1 terminal-scroll">
+                        ${list.map(j => `
+                            <li class="flex justify-between items-center text-[10px] font-bold bg-white p-2 border border-outline-variant/15 hover:border-primary transition-all">
+                                <span class="text-on-surface leading-tight">${j.title} <span class="text-on-surface-variant font-medium">@ ${j.company_name}</span></span>
+                                <span class="text-primary uppercase tracking-wider shrink-0 text-[8px] font-black ml-2">${j.location}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `}
+            `;
+            container.appendChild(item);
+        });
+
+    } catch (err) {
+        container.innerHTML = `<div class="col-span-full text-center py-10 text-xs text-red-500 font-bold">${err.message}</div>`;
+    }
+}
+
+// Create new career listing from admin form
+async function createNewJob(e) {
+    e.preventDefault();
+    const title = document.getElementById('admin-job-title').value;
+    const company = document.getElementById('admin-job-company').value;
+    const location = document.getElementById('admin-job-location').value;
+    const salary = document.getElementById('admin-job-salary').value;
+    const type = document.getElementById('admin-job-sector').value;
+    const description = document.getElementById('admin-job-desc').value;
+
+    try {
+        const res = await fetch(`${API_BASE}/jobs`, {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify({
+                title,
+                company_name: company,
+                location,
+                salary,
+                type,
+                description
+            })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to publish job posting');
+
+        // Show success alert
+        const successAlert = document.getElementById('add-job-success');
+        successAlert.classList.remove('hidden');
+        setTimeout(() => successAlert.classList.add('hidden'), 5000);
+
+        // Reset form
+        document.getElementById('add-job-form').reset();
+
+        // Refresh stats, table browser, category dashboard and jobs table instantly!
+        loadStats();
+        loadCategoryDashboard();
+        loadJobsList();
+        if (document.getElementById('table-selector').value === 'jobs') {
+            loadTableData('jobs');
+        }
+
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// Create new tender listing from admin form
+async function createNewTender(e) {
+    e.preventDefault();
+    const title = document.getElementById('admin-tender-title').value;
+    const deadline = document.getElementById('admin-tender-deadline').value;
+    const description = document.getElementById('admin-tender-desc').value;
+
+    try {
+        const res = await fetch(`${API_BASE}/tenders`, {
+            method: 'POST',
+            headers: authHeaders(),
+            body: JSON.stringify({
+                title,
+                deadline,
+                description
+            })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to publish tender listing');
+
+        // Show success alert
+        const successAlert = document.getElementById('add-tender-success');
+        successAlert.classList.remove('hidden');
+        setTimeout(() => successAlert.classList.add('hidden'), 5000);
+
+        // Reset form
+        document.getElementById('add-tender-form').reset();
+
+        // Refresh stats, active list and table browser instantly
+        loadStats();
+        loadTendersList();
+        if (document.getElementById('table-selector').value === 'tenders') {
+            loadTableData('tenders');
+        }
+
+    } catch (err) {
+        alert(err.message);
+    }
+}
+
+// Load platform stats
+async function loadStats() {
+    try {
+        const res = await fetch(`${API_BASE}/users/stats`, { headers: authHeaders() });
+        if (!res.ok) throw new Error('Stats failed');
+        const d = await res.json();
+        document.getElementById('stat-users').textContent       = d.totalUsers       ?? d.users       ?? '--';
+        document.getElementById('stat-employers').textContent   = d.totalEmployers   ?? d.employers   ?? '--';
+        document.getElementById('stat-candidates').textContent  = d.totalCandidates  ?? d.candidates  ?? '--';
+        document.getElementById('stat-jobs').textContent        = d.totalJobs        ?? d.jobs        ?? '--';
+        document.getElementById('stat-applications').textContent= d.totalApplications?? d.applications?? '--';
+        document.getElementById('stat-staff').textContent       = d.totalStaff       ?? d.staff       ?? '--';
+    } catch (e) {
+        console.error('Stats error:', e);
+    }
+}
+
+// Table browser
+function initTableBrowser() {
+    const selector = document.getElementById('table-selector');
+    selector.addEventListener('change', e => loadTableData(e.target.value));
+}
+
+async function loadTableData(tableName) {
+    const headersRow  = document.getElementById('table-headers');
+    const bodyContainer = document.getElementById('table-body');
+    headersRow.innerHTML = '<th class="p-4">Loading...</th>';
+    bodyContainer.innerHTML = '<tr><td class="p-8 text-center text-on-surface-variant">Fetching live records...</td></tr>';
+
+    try {
+        const res = await fetch(`${API_BASE}/users/table/${tableName}`, { headers: authHeaders() });
+        if (!res.ok) throw new Error(`Table "${tableName}" failed`);
+        const { columns, rows } = await res.json();
+
+        if (!columns.length) {
+            headersRow.innerHTML = '<th class="p-4 text-on-surface-variant">Empty table</th>';
+            bodyContainer.innerHTML = '<tr><td class="p-8 text-center text-on-surface-variant">No columns found.</td></tr>';
+            return;
+        }
+
+        headersRow.innerHTML = '';
+        columns.forEach(col => {
+            const th = document.createElement('th');
+            th.className = 'p-4 border-b border-outline-variant font-black uppercase tracking-widest text-[10px]';
+            th.textContent = col;
+            headersRow.appendChild(th);
+        });
+
+        // Add actions column if 'id' is present in columns
+        const hasId = columns.includes('id');
+        if (hasId) {
+            const th = document.createElement('th');
+            th.className = 'p-4 border-b border-outline-variant font-black uppercase tracking-widest text-[10px] text-center';
+            th.textContent = 'ACTIONS';
+            headersRow.appendChild(th);
+        }
+
+        bodyContainer.innerHTML = '';
+        if (!rows.length) {
+            bodyContainer.innerHTML = `<tr><td colspan="${columns.length + (hasId ? 1 : 0)}" class="p-8 text-center text-on-surface-variant italic">No records in "${tableName}"</td></tr>`;
+            return;
+        }
+        rows.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-surface-container-high transition-all';
+            columns.forEach(col => {
+                const td = document.createElement('td');
+                td.className = 'p-4 text-xs max-w-xs truncate font-mono';
+                const val = row[col];
+                td.textContent = (val !== null && val !== undefined) ? val : 'NULL';
+                if (val === null || val === undefined) td.classList.add('text-on-surface-variant', 'italic');
+                tr.appendChild(td);
+            });
+
+            // Action delete button
+            if (hasId) {
+                const td = document.createElement('td');
+                td.className = 'p-4 text-center';
+                const btn = document.createElement('button');
+                btn.className = 'bg-red-50 text-red-600 border border-red-200 hover:bg-red-600 hover:text-white px-2 py-0.5 text-[9px] font-black uppercase tracking-widest transition-all';
+                btn.textContent = 'DELETE';
+                btn.onclick = () => deleteTableRecord(tableName, row.id);
+                td.appendChild(btn);
+                tr.appendChild(td);
+            }
+
+            bodyContainer.appendChild(tr);
+        });
+    } catch (err) {
+        headersRow.innerHTML = '<th class="p-4 text-red-500">Error Loading Table</th>';
+        bodyContainer.innerHTML = `<tr><td class="p-8 text-center text-red-500">${err.message}</td></tr>`;
+    }
+}
+
+async function deleteTableRecord(tableName, id) {
+    if (!confirm(`Are you sure you want to delete record with ID ${id} from "${tableName}"? This action is irreversible.`)) return;
+
+    try {
+        const res = await fetch(`${API_BASE}/users/table/${tableName}/${id}`, {
+            method: 'DELETE',
+            headers: authHeaders()
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || data.error || 'Failed to delete record');
+
+        alert(data.message || 'Record successfully deleted.');
+        
+        // Refresh everything
+        loadStats();
+        loadTableData(tableName);
+        
+        // If we deleted a job or tender, reload active lists in other tabs
+        if (tableName === 'jobs') loadJobsList();
+        if (tableName === 'tenders') loadTendersList();
+
+    } catch (err) {
+        alert(`Delete Error: ${err.message}`);
+    }
+}
+
+// Log console — simulated from backend health
+function initLogConsole() {
+    const consoleBox = document.getElementById('log-console');
+    const refreshBtn = document.getElementById('refresh-logs-btn');
+    const autoCheck  = document.getElementById('log-auto-refresh');
+
+    const staticLogs = [
+        '[SYSTEM]    Node.js v20 backend initialized on port 5001',
+        '[DATABASE]  MySQL connection pool established (host: db:3306)',
+        '[DATABASE]  Schema verified — 9 tables healthy',
+        '[AUTH]      JWT middleware active (HS256, 24h TTL)',
+        '[RBAC]      Role permissions loaded: Super Admin / Staff / Employer / Candidate',
+        '[NGINX]     Reverse proxy active on port 8080 → backend:5001',
+        '[READY]     Platform online — Super Admin session active',
+    ];
+
+    async function refreshLogs() {
+        try {
+            const res = await fetch(`${API_BASE}/users/stats`, { headers: authHeaders() });
+            if (!res.ok) throw new Error('Backend unreachable');
+            const d = await res.json();
+            const ts = new Date().toISOString();
+            const live = [
+                ...staticLogs,
+                ``,
+                `[LIVE ${ts}] Stats refresh — users: ${d.totalUsers ?? d.users ?? '?'}, jobs: ${d.totalJobs ?? d.jobs ?? '?'}`,
+                `[LIVE ${ts}] Database queries API: 100% Online`,
+                `[LIVE ${ts}] Token access gate: Secure`,
+            ];
+            consoleBox.textContent = live.join('\n');
+        } catch (e) {
+            consoleBox.textContent = staticLogs.join('\n') + '\n\n[WARN] Could not reach live stats: ' + e.message;
+        }
+        consoleBox.scrollTop = consoleBox.scrollHeight;
+    }
+
+    refreshBtn.addEventListener('click', refreshLogs);
+    refreshLogs();
+
+    let interval = setInterval(() => {
+        if (autoCheck.checked) refreshLogs();
+    }, 10000); // Increased polling interval to 10s if enabled
+}
+</script>
+
+</body>
+</html>

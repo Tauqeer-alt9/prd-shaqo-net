@@ -16,9 +16,9 @@
 <body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
 
 <!-- TopAppBar -->
-<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-4 md:px-lg glass-header">
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b border-outline-variant shadow-sm flex justify-between items-center px-4 md:px-lg glass-header">
 <a href="landing.html" class="flex items-center gap-4 group">
-<div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center group-hover:bg-primary transition-colors">
 <span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span>
 </div>
 <div>
@@ -27,30 +27,30 @@
 </a>
 
 <nav class="hidden xl:flex items-center gap-1 mx-auto">
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:bg-primary-container transition-colors duration-200" href="employer-dashboard.html">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:bg-primary-container transition-colors duration-200" href="employer-dashboard.html">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
 <span class="text-body-sm whitespace-nowrap">Dashboard</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="#">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="talent-pool.html">
 <span class="material-symbols-outlined text-[20px]">group</span>
 <span class="text-body-sm whitespace-nowrap">Talent Pool</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="#">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="manage-jobs.html">
 <span class="material-symbols-outlined text-[20px]">assignment</span>
 <span class="text-body-sm whitespace-nowrap">Manage Jobs</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="#">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="applications.html">
 <span class="material-symbols-outlined text-[20px]">how_to_reg</span>
 <span class="text-body-sm whitespace-nowrap">Applicants</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="#">
-<span class="material-symbols-outlined text-[20px]">monitoring</span>
-<span class="text-body-sm whitespace-nowrap">Insights</span>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="company-profile.html">
+<span class="material-symbols-outlined text-[20px]">business</span>
+<span class="text-body-sm whitespace-nowrap">Company Profile</span>
 </a>
 </nav>
 
 <div class="flex items-center gap-4">
-<div class="hidden md:flex items-center bg-surface-container-low px-sm py-1.5 rounded-none border-2 border-on-surface w-full max-w-[200px] boxy-shadow-sm">
+<div class="hidden md:flex items-center bg-surface-container-low px-sm py-1.5 rounded-xl border border-outline-variant w-full max-w-[200px] shadow-sm hover:shadow-md transition-shadow duration-300">
 <span class="material-symbols-outlined text-outline text-body-sm">search</span>
 <input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-outline" placeholder="Search..." type="text"/>
 </div>
@@ -66,211 +66,75 @@
 <span class="material-symbols-outlined">logout</span>
 </button>
 
-<a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
+<a class="w-8 h-8 rounded-xl overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
 <img alt="User profile" data-alt="Professional profile illustration" src="assets/img/profile_icon.jpg"/>
 </a>
 </div>
 </div>
 </header>
 <!-- Main Content Area -->
-<main class="ml-0 lg:mr-80 min-h-screen flex flex-col pt-40 lg:pt-24 px-4 md:px-lg pb-32 gap-lg">
+<main class="ml-0 min-h-screen flex flex-col pt-40 lg:pt-24 px-4 md:px-lg pb-32 gap-lg">
+
 
 
 <!-- Dashboard Header -->
-<div class="flex flex-col lg:flex-row justify-between lg:items-end gap-4">
+<div class="flex flex-col lg:flex-row justify-between lg:items-end gap-4 mb-8">
 <div>
-
 <h1 class="font-h1 text-h1 text-primary">Good morning, Alexander.</h1>
 </div>
 <div class="flex gap-sm w-full md:w-auto">
-<button class="w-full md:w-auto px-md py-sm rounded-none border-2 border-on-surface bg-primary text-on-primary font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2 btn-pop">
-<span class="material-symbols-outlined text-body-md">add</span> Post a Job
-</button>
+<a href="post-job.html" class="w-full md:w-auto px-md py-sm rounded-xl border border-outline-variant shadow-sm bg-primary text-on-primary font-black uppercase tracking-widest text-xs hover:-translate-y-1 hover:shadow-md transition-all flex items-center justify-center gap-2 btn-pop group">
+<span class="material-symbols-outlined text-body-md group-hover:rotate-90 transition-transform">add</span> Post a Job
+</a>
 </div>
 </div>
 <!-- Recruiter Statistics -->
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-    <div class="bg-surface-container-lowest border-2 border-on-surface p-4 boxy-shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-all">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-4 flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all rounded-xl">
         <span class="text-xs font-black uppercase text-on-surface-variant tracking-widest">Active Jobs</span>
-        <span id="stat-active-jobs" class="text-3xl font-black text-primary mt-2">-</span>
+        <span id="stat-active-jobs" class="text-4xl font-black text-primary mt-2">-</span>
     </div>
-    <div class="bg-surface-container-lowest border-2 border-on-surface p-4 boxy-shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-all">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-4 flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all rounded-xl">
         <span class="text-xs font-black uppercase text-on-surface-variant tracking-widest">Total Applicants</span>
-        <span id="stat-total-applicants" class="text-3xl font-black text-secondary mt-2">-</span>
+        <span id="stat-total-applicants" class="text-4xl font-black text-secondary mt-2">-</span>
     </div>
-    <div class="bg-surface-container-lowest border-2 border-on-surface p-4 boxy-shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-all">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-4 flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all rounded-xl">
         <span class="text-xs font-black uppercase text-on-surface-variant tracking-widest">Interviews</span>
-        <span id="stat-interviews" class="text-3xl font-black text-tertiary mt-2">-</span>
+        <span id="stat-interviews" class="text-4xl font-black text-tertiary mt-2">-</span>
     </div>
-    <div class="bg-surface-container-lowest border-2 border-on-surface p-4 boxy-shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-all">
-        <span class="text-xs font-black uppercase text-on-surface-variant tracking-widest">Hires (Month)</span>
-        <span id="stat-hires" class="text-3xl font-black text-on-surface mt-2">-</span>
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-4 flex flex-col justify-between hover:shadow-md hover:-translate-y-1 transition-all rounded-xl">
+        <span class="text-xs font-black uppercase text-on-surface-variant tracking-widest">Hires</span>
+        <span id="stat-hires" class="text-4xl font-black text-on-surface mt-2">-</span>
     </div>
 </div>
 
-<!-- 2-Column Content (Total 3 with Intelligence Panel) -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
-<!-- Center: Your Opportunities Feed (Main Stream) -->
-<section class="lg:col-span-8 flex flex-col gap-8 order-1 lg:order-1">
-<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
-<h3 class="text-3xl font-black text-on-surface uppercase tracking-tighter">Candidate Talent Pool</h3>
-<div class="flex gap-xs">
-<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-none border-2 border-on-surface boxy-shadow-sm text-label-caps">Available for Hire</span>
-</div>
-</div>
 <div id="candidates-feed" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div class="col-span-2 text-center py-10 text-on-surface-variant text-xs font-bold">Scanning talent pool...</div>
-</div>
-
-</section>
-<!-- Left: Activity stream (Timeline style) -->
-<aside class="lg:col-span-4 flex flex-col gap-md order-2 lg:order-2">
-<h3 class="text-3xl font-black text-on-surface uppercase tracking-tighter">Hiring Activity</h3>
-<div class="relative pl-6 space-y-lg border-l border-outline-variant ml-2">
-<!-- Activity 1 -->
-<div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-primary ring-4 ring-surface"></div>
-<p class="font-label-caps text-outline mb-1 uppercase">Today, 10:30 AM</p>
-<p class="font-body-sm text-on-surface font-medium">New Applicant</p>
-<p class="font-body-sm text-on-surface-variant">Alexander Sterling applied for 'Senior UX Architect'</p>
-</div>
-<!-- Activity 2 -->
-<div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-secondary ring-4 ring-surface"></div>
-<p class="font-label-caps text-outline mb-1 uppercase">Today, 09:15 AM</p>
-<p class="font-body-sm text-on-surface font-medium">Interview Scheduled</p>
-<p class="font-body-sm text-on-surface-variant">Technical Round with Maria Garcia.</p>
-</div>
-<!-- Activity 3 -->
-<div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-outline ring-4 ring-surface"></div>
-<p class="font-label-caps text-outline mb-1 uppercase">Yesterday</p>
-<p class="font-body-sm text-on-surface font-medium">Job Posting Approved</p>
-<p class="font-body-sm text-on-surface-variant">'Lead Product Designer' is now live on the board.</p>
-</div>
-<!-- Activity 4 -->
-<div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-outline ring-4 ring-surface"></div>
-<p class="font-label-caps text-outline mb-1 uppercase">Oct 12</p>
-<p class="font-body-sm text-on-surface font-medium">Offer Accepted</p>
-<p class="font-body-sm text-on-surface-variant">David Chen accepted the Data Science role.</p>
-</div>
-<!-- Activity 5 -->
-<div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-outline ring-4 ring-surface"></div>
-<p class="font-label-caps text-outline mb-1 uppercase">Oct 11</p>
-<p class="font-body-sm text-on-surface font-medium">Background Check Cleared</p>
-<p class="font-body-sm text-on-surface-variant">Candidate: Sarah Jenkins</p>
-</div>
-</div>
-<!-- Summary Card -->
-<div class="mt-md bg-primary p-md rounded-none text-on-primary border-2 border-on-surface boxy-shadow-sm">
-<p class="font-label-caps opacity-80 uppercase tracking-widest mb-2">Weekly Hiring Funnel</p>
-<div class="flex flex-col lg:flex-row justify-between lg:items-end gap-4">
-<div>
-<span class="font-stats-tabular text-h1">24</span>
-<span class="font-body-sm opacity-80 block">New Applicants</span>
-</div>
-<div class="text-left md:text-right">
-<span class="text-secondary-container font-medium">+8%</span>
-<span class="font-body-sm opacity-80 block">vs Last week</span>
-</div>
-</div>
-</div>
-</aside>
-</div>
 </main>
-<!-- SideNavBar (Right Context Panel) -->
-<aside class="hidden lg:flex fixed right-0 top-0 h-full w-80 z-30 flex flex-col bg-surface-container-low dark:bg-surface-container border-l-2 border-on-surface pt-20">
-<div class="flex flex-col h-full p-md">
-<div class="mb-md">
-<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-1">Company Insights</p>
-<h4 class="font-h3 text-h3 text-primary uppercase tracking-tighter">Recruitment Layer</h4>
-</div>
 
-<div class="space-y-md overflow-y-auto pr-xs">
-
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.4s;">
-<div class="flex items-center gap-2 mb-xs text-primary">
-<span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
-<span class="font-body-sm font-bold">Recommendations</span>
-</div>
-<p class="font-body-sm text-on-surface-variant">Based on your activity, we recommend promoting your 'UX Architect' job to reach more talent.</p>
-</div>
-
-<!-- Insight 2: Alerts -->
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer border-l-8 border-l-tertiary" style="animation-delay: 0.45s;">
-<div class="flex items-center gap-2 mb-xs text-on-tertiary-container">
-<span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">warning</span>
-<span class="font-body-sm font-bold">Action Needed</span>
-</div>
-<p class="font-body-sm text-on-surface-variant">You have 5 unreviewed applications that are older than 48 hours.</p>
-</div>
-
-<!-- Insight 3: Insights -->
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.5s;">
-<div class="flex items-center gap-2 mb-xs text-primary">
-<span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">analytics</span>
-<span class="font-body-sm font-bold">Market Intelligence</span>
-</div>
-<img alt="Data trend" class="w-full h-24 object-cover rounded-none mb-sm border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfMFzqvpSLgw1tyaqPJbSwT8Py6XHBCvjA72m1dCYbPg2PyrpWGDVivENxNpTOTHaGqIRFBr_5hQPvJsFeDflGUDgQAVgrs-7UxAe2d1xvVqTuh8U0cD7zOrRtm4TirKpV3a0MUCVhZgdpsov8wjltNoID30dgsz5io25z9tN10Ra5obbQ0f8zGVB7l_DoCj3e4ySaQOr7RfwgTwwhktuDc-AZWRBAfHxuOUd1hpNlxnrPyHlrj2vZfhPZuC3jL1yA6TnhxhCqznE"/>
-<p class="font-body-sm text-on-surface-variant">Average time-to-hire for engineering roles decreased by 3 days.</p>
-</div>
-
-<!-- Insight 4: History -->
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.55s;">
-<div class="flex items-center gap-2 mb-xs text-on-surface-variant">
-<span class="material-symbols-outlined text-body-md">history</span>
-<span class="font-body-sm font-bold">Data Sync</span>
-</div>
-<p class="font-body-sm text-on-surface-variant italic">Last intelligence refresh: 2 mins ago</p>
-</div>
-
-</div>
-<!-- Context Footer -->
-<div class="mt-auto pt-md border-t border-outline-variant">
-<button class="w-full py-sm bg-primary text-on-primary border-2 border-on-surface font-label-caps rounded-none boxy-shadow-sm hover:translate-y-[-2px] transition-all btn-pop">
-                    Download Recruitment Report
-                </button>
-</div>
-</div>
-</aside>
 
 <!-- Mobile Top Navigation -->
-<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-on-surface flex justify-around items-center h-16 boxy-shadow">
+<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-outline-variant flex justify-around items-center h-16 shadow hover:shadow-lg transition-shadow duration-300">
 <a href="employer-dashboard.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
 <span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
 </a>
-<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<a href="talent-pool.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
 <span class="material-symbols-outlined text-[20px]">group</span>
 <span class="text-[10px] font-black uppercase tracking-tighter">Talent</span>
 </a>
-<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<a href="manage-jobs.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
 <span class="material-symbols-outlined text-[20px]">assignment</span>
 <span class="text-[10px] font-black uppercase tracking-tighter">Jobs</span>
 </a>
-<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<a href="applications.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
 <span class="material-symbols-outlined text-[20px]">how_to_reg</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Hires</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Apps</span>
 </a>
-<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">monitoring</span>
-<span class="text-[10px] font-black uppercase tracking-tighter">Insights</span>
+<a href="company-profile.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">business</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Profile</span>
 </a>
 </nav>
-
-
-<!-- Floating Action Button -->
-<div class="fixed bottom-24 right-6 lg:right-[340px] z-50">
-
-
-
-
-<a href="post-job.html" class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow hover:translate-y-[-4px] transition-all btn-pop group cursor-pointer">
-<span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
-</a>
-</div>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         const user = JSON.parse(localStorage.getItem('user') || '{}');
@@ -294,13 +158,15 @@
             });
             const stats = await res.json();
             
+            
+            
             if (res.ok) {
                 document.getElementById('stat-active-jobs').textContent = stats.active_jobs || 0;
                 document.getElementById('stat-total-applicants').textContent = stats.total_applicants || 0;
                 document.getElementById('stat-interviews').textContent = stats.interviews || 0;
                 document.getElementById('stat-hires').textContent = stats.hires || 0;
             }
-        } catch(e) {
+} catch(e) {
             console.error("Failed to load dashboard stats", e);
         }
     }
@@ -314,10 +180,12 @@
             });
             const candidates = await res.json();
             
-            if (!candidates || !candidates.length) {
+            
+                        if (!candidates || !candidates.length) {
                 feed.innerHTML = '<div class="col-span-2 text-center py-10 text-on-surface-variant text-xs font-bold">No candidates available right now. Check back soon.</div>';
                 return;
             }
+
             
             feed.innerHTML = candidates.map((cand, i) => {
                 const delay = (i * 0.05).toFixed(2);
@@ -329,10 +197,10 @@
                 
                 return `
                 <div class="animate-slide-in" style="animation-delay:${delay}s;" id="app-card-${appId}">
-                    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-4 boxy-shadow-sm group hover:border-primary transition-colors h-full flex flex-col">
+                    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow duration-300 group hover:border-primary transition-colors h-full flex flex-col">
                         <div class="flex justify-between mb-3 gap-2">
                             <div class="flex gap-4">
-                                <div class="w-12 h-12 rounded-none border-2 border-on-surface overflow-hidden bg-surface-variant shrink-0">
+                                <div class="w-12 h-12 rounded-xl border border-outline-variant overflow-hidden bg-surface-variant shrink-0">
                                     <img src="${avatar}" onerror="this.src='assets/img/profile_icon.jpg'" alt="Candidate Avatar" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300">
                                 </div>
                                 <div>
@@ -347,14 +215,14 @@
                         </div>
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between pt-3 border-t-2 border-outline-variant gap-3">
                             <div class="flex items-center gap-2">
-                                <select onchange="updateApplicationStatus(${appId}, this.value)" class="text-xs font-black uppercase tracking-widest border-2 border-on-surface bg-surface px-2 py-1 focus:ring-0 focus:border-primary">
+                                <select onchange="updateApplicationStatus(${appId}, this.value)" class="text-xs font-black uppercase tracking-widest border border-outline-variant bg-surface px-2 py-1 focus:ring-0 focus:border-primary">
                                     <option value="Applied" ${status==='Applied'?'selected':''}>Applied</option>
                                     <option value="Under Review" ${status==='Under Review'?'selected':''}>Under Review</option>
                                     <option value="Shortlisted" ${status==='Shortlisted'?'selected':''}>Shortlisted</option>
                                     <option value="Rejected" ${status==='Rejected'?'selected':''}>Rejected</option>
                                 </select>
                             </div>
-                            <button class="px-4 py-2 bg-primary text-on-primary text-[10px] font-black uppercase tracking-widest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all btn-pop">View Resume</button>
+                            <button class="px-4 py-2 bg-primary text-on-primary text-[10px] font-black uppercase tracking-widest border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">View Resume</button>
                         </div>
                     </div>
                 </div>`;
@@ -367,7 +235,7 @@
     async function updateApplicationStatus(appId, newStatus) {
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`/api/applications/${appId}`, {
+            const res = await fetch(`/api/recruiter/applications/${appId}/status`, {
                 method: 'PUT',
                 headers: { 
                     'Authorization': 'Bearer ' + token,

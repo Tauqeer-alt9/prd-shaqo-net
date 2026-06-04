@@ -23,7 +23,8 @@ exports.register = async (req, res) => {
         const hashedPassword = bcrypt.hashSync(password, 10);
         
         // Fetch role_id by role_name
-        const roleName = role || 'candidate';
+        let roleName = 'candidate';
+        if (role === 'employer') roleName = 'employer';
         const [rolesQuery] = await db.query('SELECT id FROM user_roles WHERE role_name = ?', [roleName]);
         const finalRoleId = rolesQuery[0] ? rolesQuery[0].id : 10; // Fallback
 
@@ -33,7 +34,12 @@ exports.register = async (req, res) => {
             [name || null, email, hashedPassword, finalRoleId, 'active']
         );
 
-        // roleName is already defined above
+        if (roleName === 'employer') {
+            await db.query(
+                'INSERT INTO companies (name, created_by) VALUES (?, ?)',
+                [name || 'New Company', result.insertId]
+            );
+        }
 
         const token = jwt.sign(
             { id: result.insertId, email, role_id: finalRoleId, role_name: roleName },
@@ -270,6 +276,36 @@ exports.getProfile = async (req, res) => {
     }
 };
 
+exports.updateProfile = async (req, res) => {
+    try {
+        const { user_id, email, first_name, last_name, phone_number, domain_preference, stream_preference } = req.body;
+        
+        if (req.user.id !== parseInt(user_id, 10)) return res.status(403).json({ message: 'Unauthorized' });
+
+        // Update profile
+        await db.query(`
+            INSERT INTO profiles (user_id, first_name, last_name, phone_number, domain_preference, stream_preference)
+            VALUES (?, ?, ?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE 
+                first_name=VALUES(first_name), 
+                last_name=VALUES(last_name), 
+                phone_number=VALUES(phone_number), 
+                domain_preference=VALUES(domain_preference), 
+                stream_preference=VALUES(stream_preference)
+        `, [user_id, first_name, last_name, phone_number, domain_preference, stream_preference]);
+        
+        // Return updated user info
+        const [users] = await db.query('SELECT id, name, email, role_id, status FROM users WHERE id = ?', [user_id]);
+        const [profiles] = await db.query('SELECT * FROM profiles WHERE user_id = ?', [user_id]);
+        const user = users[0];
+        user.profile = profiles[0];
+        res.json({ message: 'Profile updated', user });
+    } catch(err) {
+        console.error('UpdateProfile Error:', err);
+        res.status(500).json({ error: err.message });
+    }
+};
+
 // Get Candidates (For Employers)
 exports.getCandidates = async (req, res) => {
     try {
@@ -285,4 +321,33 @@ exports.getCandidates = async (req, res) => {
         console.error('GetCandidates Error:', err);
         res.status(500).json({ message: 'Server error fetching candidates.', error: err.message });
     }
+};
+
+const crypto = require('crypto');
+exports.forgotPassword = async (req, res) => {
+    try {
+        const { email } = req.body;
+        const [users] = await db.query('SELECT id FROM users WHERE email=?', [email]);
+        if(users.length === 0) return res.json({message: 'If email exists, reset link sent'}); // Avoid enumeration
+        
+        const token = crypto.randomBytes(32).toString('hex');
+        const expires = new Date(Date.now() + 3600000); // 1 hour
+        await db.query('UPDATE users SET reset_token=?, reset_token_expires=? WHERE email=?', [token, expires, email]);
+        
+        // Log it (simulating email send)
+        console.log(`Password reset token for ${email}: ${token}`);
+        res.json({message: 'If email exists, reset link sent', token_dev: token});
+    } catch(err) { res.status(500).json({error: err.message}); }
+};
+
+exports.resetPassword = async (req, res) => {
+    try {
+        const { token, newPassword } = req.body;
+        const [users] = await db.query('SELECT id FROM users WHERE reset_token=? AND reset_token_expires > NOW()', [token]);
+        if(users.length === 0) return res.status(400).json({message: 'Invalid or expired token'});
+        
+        const hashed = require('bcryptjs').hashSync(newPassword, 10);
+        await db.query('UPDATE users SET password=?, reset_token=NULL, reset_token_expires=NULL WHERE id=?', [hashed, users[0].id]);
+        res.json({message: 'Password reset successful'});
+    } catch(err) { res.status(500).json({error: err.message}); }
 };

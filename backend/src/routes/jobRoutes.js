@@ -6,6 +6,10 @@ const { isEmployerOrAbove, isCandidate, isStaffOrAbove } = require('../middlewar
 
 // Public Search Routes
 router.get('/', jobController.getJobs);
+
+router.get('/types/all', jobController.getJobTypes);
+router.post('/types/add', auth, jobController.addJobType);
+
 router.get('/:id', jobController.getJobById);
 
 // Protected Operations

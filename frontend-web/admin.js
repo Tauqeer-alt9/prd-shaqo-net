@@ -148,10 +148,10 @@ function initLogsConsole() {
     // Run first logs fetch
     fetchConsoleLogs();
 
-    // Auto update interval cycle (polled every 2 seconds if checkbox is checked)
+    // Auto update interval cycle (polled every 10 seconds if checkbox is checked)
     setInterval(() => {
         if (autoCheckbox.checked) {
             fetchConsoleLogs();
         }
-    }, 2000);
+    }, 10000);
 }

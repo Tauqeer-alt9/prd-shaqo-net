@@ -16,9 +16,9 @@
 <body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
 
 <!-- TopAppBar -->
-<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-4 md:px-lg glass-header">
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b border-outline-variant shadow-sm flex justify-between items-center px-4 md:px-lg glass-header">
 <a href="landing.html" class="flex items-center gap-4 group">
-<div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center group-hover:bg-primary transition-colors">
 <span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span>
 </div>
 <div>
@@ -27,30 +27,34 @@
 </a>
 
 <nav class="hidden xl:flex items-center gap-1 mx-auto">
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:bg-primary-container transition-colors duration-200" href="index.html">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:bg-primary-container transition-colors duration-200" href="index.html">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
 <span class="text-body-sm whitespace-nowrap">Dashboard</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="jobs.html">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="jobs.html">
 <span class="material-symbols-outlined text-[20px]">work</span>
 <span class="text-body-sm whitespace-nowrap">Explore Jobs</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="tenders.html">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="tenders.html">
 <span class="material-symbols-outlined text-[20px]">request_quote</span>
 <span class="text-body-sm whitespace-nowrap">Tenders</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="marketplace.html">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="marketplace.html">
 <span class="material-symbols-outlined text-[20px]">storefront</span>
 <span class="text-body-sm whitespace-nowrap">Marketplace</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="applications.html">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="applications.html">
 <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
 <span class="text-body-sm whitespace-nowrap">Applications</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="messages.html">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="text-body-sm whitespace-nowrap">Messages</span>
 </a>
 </nav>
 
 <div class="flex items-center gap-4">
-<div class="hidden md:flex items-center bg-surface-container-low px-sm py-1.5 rounded-none border-2 border-on-surface w-full max-w-[200px] boxy-shadow-sm">
+<div class="hidden md:flex items-center bg-surface-container-low px-sm py-1.5 rounded-xl border border-outline-variant w-full max-w-[200px] shadow-sm hover:shadow-md transition-shadow duration-300">
 <span class="material-symbols-outlined text-outline text-body-sm">search</span>
 <input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-outline" placeholder="Search..." type="text"/>
 </div>
@@ -66,7 +70,7 @@
 <span class="material-symbols-outlined">logout</span>
 </button>
 
-<a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
+<a class="w-8 h-8 rounded-xl overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
 <img id="header-avatar" alt="User profile" data-alt="Professional profile illustration" src="assets/img/profile_icon.jpg"/>
 </a>
 </div>
@@ -83,7 +87,7 @@
 <h1 id="greeting-header" class="font-h1 text-h1 text-primary">Good morning, Alexander.</h1>
 </div>
 <div class="flex gap-sm w-full md:w-auto">
-<button class="w-full md:w-auto px-md py-sm rounded-none border-2 border-on-surface bg-primary text-on-primary font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2 btn-pop">
+<button class="w-full md:w-auto px-md py-sm rounded-xl border border-outline-variant bg-primary text-on-primary font-black uppercase tracking-widest text-xs shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">
 <span class="material-symbols-outlined text-body-md">add</span> New Application
 </button>
 </div>
@@ -92,12 +96,12 @@
 <!-- Candidate Dashboard Widgets -->
 <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-8">
     <!-- Profile Completion -->
-    <div class="lg:col-span-1 bg-surface-container-lowest border-2 border-on-surface p-4 boxy-shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-all">
+    <div class="lg:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between hover:translate-y-[-2px] transition-all">
         <div class="flex justify-between items-center mb-2">
             <span class="text-xs font-black uppercase text-on-surface-variant tracking-widest">Profile Status</span>
             <span class="text-xs font-black text-primary">80%</span>
         </div>
-        <div class="w-full h-3 bg-surface-variant border-2 border-on-surface rounded-none overflow-hidden">
+        <div class="w-full h-3 bg-surface-variant border border-outline-variant rounded-xl overflow-hidden">
             <div class="h-full bg-primary" style="width: 80%"></div>
         </div>
         <p class="text-[9px] text-on-surface-variant uppercase mt-3 font-medium">Resume ✅ Skills ✅ Education ❌ Exp ✅</p>
@@ -105,23 +109,23 @@
     
     <!-- Application Stats -->
     <div class="lg:col-span-3 grid grid-cols-2 md:grid-cols-5 gap-2">
-        <div class="bg-surface-container-lowest border-2 border-on-surface p-3 boxy-shadow-sm flex flex-col justify-between">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between">
             <span class="text-[10px] font-black uppercase text-on-surface-variant tracking-wider">Applied</span>
             <span class="text-xl font-black text-on-surface mt-1">12</span>
         </div>
-        <div class="bg-surface-container-lowest border-2 border-on-surface p-3 boxy-shadow-sm flex flex-col justify-between">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between">
             <span class="text-[10px] font-black uppercase text-tertiary tracking-wider">Reviewing</span>
             <span class="text-xl font-black text-tertiary mt-1">4</span>
         </div>
-        <div class="bg-surface-container-lowest border-2 border-on-surface p-3 boxy-shadow-sm flex flex-col justify-between border-l-4 border-l-secondary">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between border-l-4 border-l-secondary">
             <span class="text-[10px] font-black uppercase text-secondary tracking-wider">Interviews</span>
             <span class="text-xl font-black text-secondary mt-1">2</span>
         </div>
-        <div class="bg-surface-container-lowest border-2 border-on-surface p-3 boxy-shadow-sm flex flex-col justify-between">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between">
             <span class="text-[10px] font-black uppercase text-primary tracking-wider">Hired</span>
             <span class="text-xl font-black text-primary mt-1">1</span>
         </div>
-        <div class="bg-surface-container-lowest border-2 border-on-surface p-3 boxy-shadow-sm flex flex-col justify-between opacity-70">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between opacity-70">
             <span class="text-[10px] font-black uppercase text-on-surface-variant tracking-wider">Rejected</span>
             <span class="text-xl font-black text-on-surface mt-1">5</span>
         </div>
@@ -134,7 +138,7 @@
 <section class="lg:col-span-8 flex flex-col gap-8 order-1 lg:order-1">
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
 <h3 class="text-3xl font-black text-on-surface uppercase tracking-tighter">Your Matched Roles</h3>
-<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-none border-2 border-on-surface boxy-shadow-sm text-label-caps">Curated for you</span>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 text-label-caps">Curated for you</span>
 </div>
 <div id="jobs-feed" class="grid grid-cols-1 md:grid-cols-2 gap-4">
   <div class="col-span-2 text-center py-10 text-on-surface-variant text-xs font-bold">Matching roles to your profile...</div>
@@ -142,59 +146,22 @@
 </section>
 
 <aside class="lg:col-span-4 flex flex-col gap-md order-2 lg:order-2">
-<h3 class="text-3xl font-black text-on-surface uppercase tracking-tighter">Recent Activity</h3>
-<div class="relative pl-6 space-y-lg border-l border-outline-variant ml-2">
-<!-- Activity 1 -->
-<div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-primary ring-4 ring-surface"></div>
-<p class="font-label-caps text-outline mb-1 uppercase">Today, 09:42 AM</p>
-<p class="font-body-sm text-on-surface font-medium">Viewed your profile</p>
-<p class="font-body-sm text-on-surface-variant">Hiring Lead at Meta-Logistics</p>
-</div>
-<!-- Activity 2 -->
-<div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-secondary ring-4 ring-surface"></div>
-<p class="font-label-caps text-outline mb-1 uppercase">Today, 08:15 AM</p>
-<p class="font-body-sm text-on-surface font-medium">Market Pulse Update</p>
-<p class="font-body-sm text-on-surface-variant">Design salaries in London increased by 4.2% this quarter.</p>
-</div>
-<!-- Activity 3 -->
-<div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-outline ring-4 ring-surface"></div>
-<p class="font-label-caps text-outline mb-1 uppercase">Yesterday</p>
-<p class="font-body-sm text-on-surface font-medium">Application Submitted</p>
-<p class="font-body-sm text-on-surface-variant">Project Lead at Studio 24</p>
-</div>
-<!-- Activity 4 -->
-<div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-outline ring-4 ring-surface"></div>
-<p class="font-label-caps text-outline mb-1 uppercase">Oct 12</p>
-<p class="font-body-sm text-on-surface font-medium">Document Verified</p>
-<p class="font-body-sm text-on-surface-variant">Updated Portfolio Intelligence</p>
-</div>
-<!-- Activity 5 -->
-<div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-outline ring-4 ring-surface"></div>
-<p class="font-label-caps text-outline mb-1 uppercase">Oct 11</p>
-<p class="font-body-sm text-on-surface font-medium">Invitation Received</p>
-<p class="font-body-sm text-on-surface-variant">Exclusive Design Circle Networking</p>
-</div>
-</div>
+
 <!-- Upcoming Interviews Widget -->
-<div class="mt-md bg-surface border-2 border-on-surface p-md rounded-none boxy-shadow-sm">
+<div class="mt-md bg-surface border border-outline-variant p-md rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
   <div class="flex items-center gap-2 mb-3 text-primary">
     <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">event</span>
     <h4 class="font-label-caps uppercase tracking-wider font-black">Upcoming Interviews</h4>
   </div>
   <div class="space-y-3">
-    <div class="p-2 border border-on-surface/20 bg-surface-variant flex flex-col gap-1">
+    <div class="p-2 border border-outline-variant/20 bg-surface-variant flex flex-col gap-1">
       <div class="flex justify-between items-center">
         <span class="text-xs font-black uppercase text-primary">Technical Round</span>
         <span class="text-[9px] font-bold text-on-surface-variant bg-surface px-1.5 py-0.5 border">May 22, 2:00 PM</span>
       </div>
       <p class="text-xs font-bold uppercase tracking-tight">Cloud Infra Lead at Meta-Logistics</p>
     </div>
-    <div class="p-2 border border-on-surface/20 bg-surface-variant flex flex-col gap-1">
+    <div class="p-2 border border-outline-variant/20 bg-surface-variant flex flex-col gap-1">
       <div class="flex justify-between items-center">
         <span class="text-xs font-black uppercase text-secondary">Director of AI</span>
         <span class="text-[9px] font-bold text-on-surface-variant bg-surface px-1.5 py-0.5 border">Pending Offer Review</span>
@@ -205,18 +172,16 @@
 </div>
 
 <!-- Active Tenders Widget -->
-<div class="mt-4 bg-tertiary-container border-2 border-on-surface p-md rounded-none boxy-shadow-sm text-on-tertiary-fixed">
+<div class="mt-4 bg-tertiary-container border border-outline-variant p-md rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 text-on-tertiary-fixed">
   <div class="flex items-center gap-2 mb-2 text-on-tertiary-container">
     <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">request_quote</span>
     <h4 class="font-label-caps uppercase tracking-wider font-black">Matched Tenders</h4>
   </div>
   <p class="text-xs font-semibold mb-2">There are 3 new tenders matching your consultancy experience:</p>
-  <ul class="space-y-1 text-xs font-bold list-disc pl-4">
-    <li>Gov-Tech Cloud Infrastructure Design</li>
-    <li>Enterprise Security Audit Consultancy</li>
-    <li>Generative AI Search Engine RFP</li>
+  <ul id="matched-tenders-list" class="space-y-1 text-xs font-bold list-disc pl-4">
+    <li>Loading live tenders...</li>
   </ul>
-  <a href="tenders.html" class="inline-block mt-3 px-3 py-1 bg-surface text-on-surface border border-on-surface text-[9px] font-black uppercase tracking-wider hover:translate-y-[-1px] transition-all">Explore Tenders</a>
+  <a href="tenders.html" class="inline-block mt-3 px-3 py-1 bg-surface text-on-surface border border-outline-variant text-[9px] font-black uppercase tracking-wider hover:translate-y-[-1px] transition-all">Explore Tenders</a>
 </div>
 </aside>
 </div>
@@ -227,9 +192,9 @@
   <!-- Backdrop -->
   <div id="job-detail-backdrop" onclick="closeJobPanel()" class="absolute inset-0 bg-black/50"></div>
   <!-- Panel -->
-  <div class="absolute right-0 top-0 h-full w-full max-w-lg bg-surface border-l-4 border-on-surface flex flex-col shadow-2xl overflow-hidden" style="transform:translateX(100%);transition:transform 0.3s ease;" id="job-detail-drawer">
+  <div class="absolute right-0 top-0 h-full w-full max-w-lg bg-surface border-l-4 border-outline-variant flex flex-col shadow-2xl overflow-hidden" style="transform:translateX(100%);transition:transform 0.3s ease;" id="job-detail-drawer">
     <!-- Header -->
-    <div class="flex items-center justify-between px-6 py-5 border-b-4 border-on-surface bg-primary text-on-primary">
+    <div class="flex items-center justify-between px-6 py-5 border-b-4 border-outline-variant bg-primary text-on-primary">
       <div>
         <p class="text-[10px] font-black uppercase tracking-widest opacity-70">Job Details</p>
         <h2 id="panel-title" class="text-xl font-black uppercase tracking-tight">Loading...</h2>
@@ -240,19 +205,19 @@
     <div class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
       <!-- Meta row -->
       <div class="grid grid-cols-2 gap-4">
-        <div class="bg-surface-container border-2 border-on-surface p-3">
+        <div class="bg-surface-container border border-outline-variant rounded-xl p-3">
           <p class="text-[9px] font-black uppercase tracking-widest text-on-surface-variant mb-1">Company</p>
           <p id="panel-company" class="text-sm font-black text-on-surface">—</p>
         </div>
-        <div class="bg-surface-container border-2 border-on-surface p-3">
+        <div class="bg-surface-container border border-outline-variant rounded-xl p-3">
           <p class="text-[9px] font-black uppercase tracking-widest text-on-surface-variant mb-1">Location</p>
           <p id="panel-location" class="text-sm font-black text-on-surface">—</p>
         </div>
-        <div class="bg-surface-container border-2 border-on-surface p-3">
+        <div class="bg-surface-container border border-outline-variant rounded-xl p-3">
           <p class="text-[9px] font-black uppercase tracking-widest text-on-surface-variant mb-1">Salary</p>
           <p id="panel-salary" class="text-sm font-black text-primary">—</p>
         </div>
-        <div class="bg-surface-container border-2 border-on-surface p-3">
+        <div class="bg-surface-container border border-outline-variant rounded-xl p-3">
           <p class="text-[9px] font-black uppercase tracking-widest text-on-surface-variant mb-1">Category</p>
           <p id="panel-type" class="text-sm font-black text-on-surface">—</p>
         </div>
@@ -264,15 +229,15 @@
       </div>
     </div>
     <!-- Footer -->
-    <div class="px-6 py-4 border-t-4 border-on-surface bg-surface flex gap-3">
-      <a id="panel-apply-link" href="jobs.html" class="flex-1 text-center bg-primary text-on-primary border-2 border-on-surface py-3 text-xs font-black uppercase tracking-widest boxy-shadow-sm hover:translate-y-[-2px] transition-all btn-pop">Apply Now</a>
-      <button onclick="closeJobPanel()" class="px-4 py-3 border-2 border-on-surface text-xs font-black uppercase tracking-widest hover:bg-surface-variant transition-all">Close</button>
+    <div class="px-6 py-4 border-t-4 border-outline-variant bg-surface flex gap-3">
+      <a id="panel-apply-link" href="jobs.html" class="flex-1 text-center bg-primary text-on-primary border border-outline-variant py-3 text-xs font-black uppercase tracking-widest shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Apply Now</a>
+      <button onclick="closeJobPanel()" class="px-4 py-3 border border-outline-variant text-xs font-black uppercase tracking-widest hover:bg-surface-variant transition-all">Close</button>
     </div>
   </div>
 </div>
 
 <!-- Mobile Top Navigation -->
-<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-on-surface flex justify-around items-center h-16 boxy-shadow">
+<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-outline-variant flex justify-around items-center h-16 shadow hover:shadow-lg transition-shadow duration-300">
 <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
 <span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
@@ -293,11 +258,15 @@
 <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
 <span class="text-[10px] font-black uppercase tracking-tighter">Apps</span>
 </a>
+<a href="messages.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Chat</span>
+</a>
 </nav>
 
 <!-- Floating Action Button -->
 <div class="fixed bottom-24 right-6 z-50">
-<button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow hover:translate-y-[-4px] transition-all btn-pop group">
+<button class="bg-primary text-on-primary border-2 md:border border-outline-variant w-12 h-12 md:w-16 md:h-16 rounded-xl flex items-center justify-center shadow hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1 hover:scale-[1.02] transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] group">
 <span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
 </button>
 </div>
@@ -340,10 +309,10 @@ async function loadJobsFeed() {
       const safeJob = JSON.stringify(job).replace(/'/g, '\\u0027');
       return `
       <div class="animate-slide-in" style="animation-delay:${delay}s;">
-        <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer">
           <div class="flex justify-between mb-2 gap-2">
             <div class="flex gap-3">
-              <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-xl border border-outline-variant bg-surface-variant flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined text-primary text-xl">${icon}</span>
               </div>
               <div>
@@ -356,20 +325,40 @@ async function loadJobsFeed() {
             </div>
           </div>
           <div class="flex flex-wrap gap-1 mb-2">
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">${job.type || 'General'}</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">${job.type || 'General'}</span>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
             <div class="flex items-center gap-1">
               <span class="material-symbols-outlined text-secondary text-[14px]" style="font-variation-settings: 'FILL' 1;">stars</span>
               <span class="text-[10px] text-secondary font-bold">${badge}</span>
             </div>
-            <button onclick='openJobPanel(${safeJob})' class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Preview</button>
+            <button onclick='openJobPanel(${safeJob})' class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Preview</button>
           </div>
         </div>
       </div>`;
     }).join('');
   } catch(e) {
     feed.innerHTML = '<div class="col-span-2 text-center py-10 text-red-500 text-xs font-bold">Could not load matched roles. Please try again.</div>';
+  }
+}
+
+// ── Tenders feed ────────────────────────────────────────────────────────────
+async function loadTendersFeed() {
+  const list = document.getElementById('matched-tenders-list');
+  if (!list) return;
+  try {
+    const res = await fetch('/api/tenders');
+    const tenders = await res.json();
+    if (!tenders || !tenders.length) {
+      list.innerHTML = '<li class="text-on-surface-variant font-medium list-none">No active tenders at the moment.</li>';
+      return;
+    }
+    // Show only top 3 recent
+    list.innerHTML = tenders.slice(0, 3).map(t => {
+      return `<li>${t.title}</li>`;
+    }).join('');
+  } catch(e) {
+    list.innerHTML = '<li class="text-red-500 font-medium list-none">Failed to load tenders.</li>';
   }
 }
 
@@ -412,8 +401,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const img = document.getElementById('header-avatar');
     if (img) img.src = user.profile.avatar_url;
   }
-  // Jobs
+  // Jobs and Tenders
   loadJobsFeed();
+  loadTendersFeed();
 });
 </script>
 </body></html>

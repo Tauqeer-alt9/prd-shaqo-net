@@ -18,27 +18,32 @@
 
     <!-- Loading Overlay -->
     <div id="loading-overlay" class="fixed inset-0 z-[100] bg-on-surface/80 backdrop-blur-sm flex flex-col items-center justify-center hidden opacity-0 transition-opacity duration-300">
-        <div class="w-16 h-16 border-4 border-primary border-t-transparent animate-spin mb-6"></div>
+        <div class="relative flex justify-center items-center w-20 h-20 mb-8">
+            <span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-ping"></span>
+            <span class="relative inline-flex rounded-full h-10 w-10 bg-primary flex items-center justify-center shadow-lg">
+                <span class="material-symbols-outlined text-white text-sm">lock</span>
+            </span>
+        </div>
         <p class="text-white font-black uppercase tracking-[0.2em] text-sm animate-pulse">Authenticating Identity...</p>
     </div>
 
     <!-- Header -->
     <header class="fixed top-0 left-0 right-0 z-50 glass-header h-20 flex items-center justify-between px-8 md:px-20">
         <a href="landing.html" class="flex items-center gap-4 group">
-            <div class="w-10 h-10 bg-primary border-2 border-on-surface flex items-center justify-center group-hover:bg-on-surface transition-colors">
+            <div class="w-10 h-10 bg-primary border border-outline-variant flex items-center justify-center group-hover:bg-on-surface transition-colors">
                 <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">work</span>
             </div>
             <h2 class="text-xl font-black tracking-tighter text-on-surface uppercase group-hover:text-primary transition-colors">Shaqonet</h2>
         </a>
         <div class="flex items-center gap-4">
             <span class="text-xs font-black uppercase tracking-widest text-secondary hidden md:block">New to the platform?</span>
-            <a href="signup.html" class="px-6 py-2.5 border-2 border-on-surface text-on-surface text-xs font-black uppercase tracking-widest hover:bg-on-surface hover:text-white transition-colors btn-pop">Sign Up</a>
+            <a href="signup.html" class="px-6 py-2.5 border border-outline-variant text-on-surface text-xs font-black uppercase tracking-widest hover:bg-on-surface hover:text-white transition-colors btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Sign Up</a>
         </div>
     </header>
 
     <!-- Main Content -->
     <main class="flex-grow flex items-center justify-center pt-32 pb-20 px-8">
-        <div class="w-full max-w-md bg-white border-4 border-on-surface p-10 boxy-shadow">
+        <div class="w-full max-w-md bg-white border border-outline-variant p-10 shadow hover:shadow-lg transition-shadow duration-300">
             <div class="mb-10 text-center">
                 <h1 class="text-4xl font-black uppercase tracking-tighter mb-2">Welcome Back</h1>
                 <p class="text-on-surface-variant font-medium">Access your intelligence dashboard</p>
@@ -47,22 +52,22 @@
             <form action="index.html" class="space-y-6">
                 <div>
                     <label class="block text-xs font-black uppercase tracking-widest mb-2">Institutional Email</label>
-                    <input type="email" required class="w-full border-2 border-on-surface p-4 text-sm font-medium bg-surface focus:bg-white transition-all" placeholder="name@firm.com">
+                    <input type="email" required class="w-full border border-outline-variant p-4 text-sm font-medium bg-surface focus:bg-white transition-all" placeholder="name@firm.com">
                 </div>
                 <div>
                     <div class="flex justify-between items-center mb-2">
                         <label class="text-xs font-black uppercase tracking-widest">Secure Password</label>
                         <a href="#" class="text-[10px] font-black uppercase tracking-widest text-primary hover:underline">Forgot?</a>
                     </div>
-                    <input type="password" required class="w-full border-2 border-on-surface p-4 text-sm font-medium bg-surface focus:bg-white transition-all" placeholder="••••••••">
+                    <input type="password" required class="w-full border border-outline-variant p-4 text-sm font-medium bg-surface focus:bg-white transition-all" placeholder="••••••••">
                 </div>
 
                 <div class="flex items-center gap-2 py-2">
-                    <input type="checkbox" id="remember" class="border-2 border-on-surface text-primary focus:ring-0 w-4 h-4 rounded-none">
+                    <input type="checkbox" id="remember" class="border border-outline-variant text-primary focus:ring-0 w-4 h-4 rounded-xl">
                     <label for="remember" class="text-xs font-black uppercase tracking-widest">Stay Logged In</label>
                 </div>
 
-                <button type="submit" class="w-full py-4 bg-primary text-white border-4 border-on-surface font-black uppercase tracking-widest text-lg boxy-shadow-sm transition-all">
+                <button type="submit" class="w-full py-4 bg-primary text-white border border-outline-variant font-black uppercase tracking-widest text-lg shadow-sm hover:shadow-md transition-shadow duration-300 transition-all">
                     Initialize Session
                 </button>
             </form>
@@ -70,18 +75,18 @@
             <div class="mt-10">
                 <div class="relative flex items-center justify-center mb-10">
                     <div class="absolute inset-0 flex items-center">
-                        <div class="w-full border-t-2 border-on-surface"></div>
+                        <div class="w-full border-t-2 border-outline-variant"></div>
                     </div>
                     <span class="relative px-4 bg-white text-[10px] font-black uppercase tracking-widest text-secondary">Or Deploy via SSO</span>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div id="google-login-btn" class="google-btn-container relative group">
-                        <button type="button" class="w-full flex items-center justify-center gap-3 py-3 border-2 border-on-surface font-black uppercase tracking-widest text-xs group-hover:bg-surface transition-all">
+                        <button type="button" class="w-full flex items-center justify-center gap-3 py-3 border border-outline-variant font-black uppercase tracking-widest text-xs group-hover:bg-surface transition-all">
                             <img src="https://www.google.com/favicon.ico" class="w-4 h-4 grayscale group-hover:grayscale-0 transition-all" alt="Google"> Google
                         </button>
                     </div>
-                    <button type="button" onclick="handleSocialLogin('linkedin')" class="flex items-center justify-center gap-3 py-3 border-2 border-on-surface font-black uppercase tracking-widest text-xs hover:bg-surface transition-all">
+                    <button type="button" onclick="handleSocialLogin('linkedin')" class="flex items-center justify-center gap-3 py-3 border border-outline-variant font-black uppercase tracking-widest text-xs hover:bg-surface transition-all">
                         <img src="https://www.linkedin.com/favicon.ico" class="w-4 h-4 grayscale" alt="LinkedIn"> LinkedIn
                     </button>
                 </div>
@@ -90,7 +95,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="py-12 px-8 md:px-20 border-t-4 border-on-surface flex flex-col lg:flex-row justify-between items-center gap-8 bg-white">
+    <footer class="py-12 px-8 md:px-20 border-t-4 border-outline-variant flex flex-col lg:flex-row justify-between items-center gap-8 bg-white">
         <p class="font-black uppercase tracking-widest text-sm">© 2026 Shaqonet Systems</p>
         <div class="flex gap-8 font-black uppercase tracking-widest text-xs text-secondary">
             <a href="features.html" class="hover:text-primary">Operational Status: Clear</a>

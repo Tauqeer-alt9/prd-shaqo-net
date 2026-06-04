@@ -16,9 +16,9 @@
 <body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
 
 <!-- TopAppBar -->
-<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-4 md:px-lg glass-header">
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b border-outline-variant shadow-sm flex justify-between items-center px-4 md:px-lg glass-header">
 <a href="landing.html" class="flex items-center gap-4 group">
-<div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center group-hover:bg-primary transition-colors">
 <span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span>
 </div>
 <div>
@@ -27,30 +27,34 @@
 </a>
 
 <nav class="hidden xl:flex items-center gap-1 mx-auto">
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:bg-primary-container transition-colors duration-200" href="index.html">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-primary dark:text-inverse-primary font-bold bg-surface-container-high dark:bg-primary-container transition-colors duration-200" href="index.html">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
 <span class="text-body-sm whitespace-nowrap">Dashboard</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="jobs.html">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="jobs.html">
 <span class="material-symbols-outlined text-[20px]">work</span>
 <span class="text-body-sm whitespace-nowrap">Explore Jobs</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="tenders.html">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="tenders.html">
 <span class="material-symbols-outlined text-[20px]">request_quote</span>
 <span class="text-body-sm whitespace-nowrap">Tenders</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="marketplace.html">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="marketplace.html">
 <span class="material-symbols-outlined text-[20px]">storefront</span>
 <span class="text-body-sm whitespace-nowrap">Marketplace</span>
 </a>
-<a class="flex items-center gap-2 px-3 py-2 rounded-none text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="applications.html">
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="applications.html">
 <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
 <span class="text-body-sm whitespace-nowrap">Applications</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-xl text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-primary-container transition-colors duration-200" href="messages.html">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="text-body-sm whitespace-nowrap">Messages</span>
 </a>
 </nav>
 
 <div class="flex items-center gap-4">
-<div class="hidden md:flex items-center bg-surface-container-low px-sm py-1.5 rounded-none border-2 border-on-surface w-full max-w-[200px] boxy-shadow-sm">
+<div class="hidden md:flex items-center bg-surface-container-low px-sm py-1.5 rounded-xl border border-outline-variant w-full max-w-[200px] shadow-sm hover:shadow-md transition-shadow duration-300">
 <span class="material-symbols-outlined text-outline text-body-sm">search</span>
 <input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-outline" placeholder="Search..." type="text"/>
 </div>
@@ -66,7 +70,7 @@
 <span class="material-symbols-outlined">logout</span>
 </button>
 
-<a class="w-8 h-8 rounded-none overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
+<a class="w-8 h-8 rounded-xl overflow-hidden border border-outline-variant hover:ring-2 ring-primary transition-all" href="profile.html">
 <img alt="User profile" data-alt="Professional profile illustration" src="assets/img/profile_icon.jpg"/>
 </a>
 </div>
@@ -83,7 +87,7 @@
 <h1 class="font-h1 text-h1 text-primary">Good morning, Alexander.</h1>
 </div>
 <div class="flex gap-sm w-full md:w-auto">
-<button class="w-full md:w-auto px-md py-sm rounded-none border-2 border-on-surface bg-primary text-on-primary font-black uppercase tracking-widest text-xs boxy-shadow-sm hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2 btn-pop">
+<button class="w-full md:w-auto px-md py-sm rounded-xl border border-outline-variant bg-primary text-on-primary font-black uppercase tracking-widest text-xs shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all flex items-center justify-center gap-2 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">
 <span class="material-symbols-outlined text-body-md">add</span> New Application
 </button>
 </div>
@@ -95,15 +99,15 @@
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
 <h3 class="text-3xl font-black text-on-surface uppercase tracking-tighter">Priority Opportunities</h3>
 <div class="flex gap-xs">
-<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-none border-2 border-on-surface boxy-shadow-sm text-label-caps">Recommended for you</span>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 text-label-caps">Recommended for you</span>
 </div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 <div class="animate-slide-in">
-    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer">
         <div class="flex justify-between mb-2 gap-2">
             <div class="flex gap-3">
-                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl border border-outline-variant bg-surface-variant flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-primary text-xl">corporate_fare</span>
                 </div>
                 <div>
@@ -116,15 +120,15 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-1 mb-2">
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Figma</span>
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">SaaS</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">Figma</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">SaaS</span>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
             <div class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-secondary text-[14px]" style="font-variation-settings: 'FILL' 1;">stars</span>
                 <span class="text-[10px] text-secondary font-bold">98% Match</span>
             </div>
-            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Details</button>
         </div>
     </div>
 </div>
@@ -133,10 +137,10 @@
 
 <!-- Opportunity Card 2 -->
 <div class="animate-slide-in" style="animation-delay: 0.05s;">
-    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer">
         <div class="flex justify-between mb-2 gap-2">
             <div class="flex gap-3">
-                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl border border-outline-variant bg-surface-variant flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-primary text-xl">rocket_launch</span>
                 </div>
                 <div>
@@ -149,15 +153,15 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-1 mb-2">
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">AI Design</span>
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Mobile</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">AI Design</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">Mobile</span>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
             <div class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-tertiary text-[14px]" style="font-variation-settings: 'FILL' 1;">trending_up</span>
                 <span class="text-[10px] text-tertiary font-bold">Urgent</span>
             </div>
-            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Details</button>
         </div>
     </div>
 </div>
@@ -166,10 +170,10 @@
 
 <!-- Opportunity Card 3 -->
 <div class="animate-slide-in" style="animation-delay: 0.1s;">
-    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer">
         <div class="flex justify-between mb-2 gap-2">
             <div class="flex gap-3">
-                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl border border-outline-variant bg-surface-variant flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-primary text-xl">account_balance</span>
                 </div>
                 <div>
@@ -182,15 +186,15 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-1 mb-2">
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Solidity</span>
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Rust</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">Solidity</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">Rust</span>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
             <div class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-secondary text-[14px]" style="font-variation-settings: 'FILL' 1;">stars</span>
                 <span class="text-[10px] text-secondary font-bold">95% Match</span>
             </div>
-            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Details</button>
         </div>
     </div>
 </div>
@@ -199,10 +203,10 @@
 
 <!-- Opportunity Card 4 -->
 <div class="animate-slide-in" style="animation-delay: 0.15s;">
-    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer">
         <div class="flex justify-between mb-2 gap-2">
             <div class="flex gap-3">
-                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl border border-outline-variant bg-surface-variant flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-primary text-xl">psychology</span>
                 </div>
                 <div>
@@ -215,15 +219,15 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-1 mb-2">
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Python</span>
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">PyTorch</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">Python</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">PyTorch</span>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
             <div class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-tertiary text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
                 <span class="text-[10px] text-tertiary font-bold">Featured</span>
             </div>
-            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Details</button>
         </div>
     </div>
 </div>
@@ -237,10 +241,10 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 <!-- Opportunity Card 5 -->
 <div class="animate-slide-in" style="animation-delay: 0.2s;">
-    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer">
         <div class="flex justify-between mb-2 gap-2">
             <div class="flex gap-3">
-                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl border border-outline-variant bg-surface-variant flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-primary text-xl">store</span>
                 </div>
                 <div>
@@ -253,15 +257,15 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-1 mb-2">
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">React</span>
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Node</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">React</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">Node</span>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
             <div class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-secondary text-[14px]">history</span>
                 <span class="text-[10px] text-secondary font-bold">New</span>
             </div>
-            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Details</button>
         </div>
     </div>
 </div>
@@ -270,10 +274,10 @@
 
 <!-- Opportunity Card 6 -->
 <div class="animate-slide-in" style="animation-delay: 0.25s;">
-    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer">
         <div class="flex justify-between mb-2 gap-2">
             <div class="flex gap-3">
-                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl border border-outline-variant bg-surface-variant flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-primary text-xl">security</span>
                 </div>
                 <div>
@@ -286,15 +290,15 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-1 mb-2">
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Infra</span>
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">DevSecOps</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">Infra</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">DevSecOps</span>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
             <div class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-tertiary text-[14px]">verified</span>
                 <span class="text-[10px] text-tertiary font-bold">Verified</span>
             </div>
-            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Details</button>
         </div>
     </div>
 </div>
@@ -303,10 +307,10 @@
 
 <!-- Opportunity Card 7 -->
 <div class="animate-slide-in" style="animation-delay: 0.3s;">
-    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer">
         <div class="flex justify-between mb-2 gap-2">
             <div class="flex gap-3">
-                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl border border-outline-variant bg-surface-variant flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-primary text-xl">language</span>
                 </div>
                 <div>
@@ -319,15 +323,15 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-1 mb-2">
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Vue</span>
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">Go</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">Vue</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">Go</span>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
             <div class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-secondary text-[14px]">bolt</span>
                 <span class="text-[10px] text-secondary font-bold">Active</span>
             </div>
-            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Details</button>
         </div>
     </div>
 </div>
@@ -336,10 +340,10 @@
 
 <!-- Opportunity Card 8 -->
 <div class="animate-slide-in" style="animation-delay: 0.35s;">
-    <div class="bg-surface-container-lowest border-2 border-on-surface rounded-none p-3 boxy-shadow-sm group cursor-pointer">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer">
         <div class="flex justify-between mb-2 gap-2">
             <div class="flex gap-3">
-                <div class="w-10 h-10 rounded-none border-2 border-on-surface bg-surface-variant flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl border border-outline-variant bg-surface-variant flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-primary text-xl">palette</span>
                 </div>
                 <div>
@@ -352,15 +356,15 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-1 mb-2">
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">UI</span>
-            <span class="px-1.5 py-0.5 bg-surface-container rounded-none text-[9px] text-on-surface-variant border border-on-surface">UX</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">UI</span>
+            <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">UX</span>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
             <div class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-tertiary text-[14px]">star</span>
                 <span class="text-[10px] text-tertiary font-bold">Top</span>
             </div>
-            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border-2 border-on-surface boxy-shadow-sm btn-pop">Details</button>
+            <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Details</button>
         </div>
     </div>
 </div>
@@ -375,42 +379,42 @@
 <div class="relative pl-6 space-y-lg border-l border-outline-variant ml-2">
 <!-- Activity 1 -->
 <div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-primary ring-4 ring-surface"></div>
+<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-xl bg-primary ring-4 ring-surface"></div>
 <p class="font-label-caps text-outline mb-1 uppercase">Today, 09:42 AM</p>
 <p class="font-body-sm text-on-surface font-medium">Viewed your profile</p>
 <p class="font-body-sm text-on-surface-variant">Hiring Lead at Meta-Logistics</p>
 </div>
 <!-- Activity 2 -->
 <div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-secondary ring-4 ring-surface"></div>
+<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-xl bg-secondary ring-4 ring-surface"></div>
 <p class="font-label-caps text-outline mb-1 uppercase">Today, 08:15 AM</p>
 <p class="font-body-sm text-on-surface font-medium">Market Pulse Update</p>
 <p class="font-body-sm text-on-surface-variant">Design salaries in London increased by 4.2% this quarter.</p>
 </div>
 <!-- Activity 3 -->
 <div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-outline ring-4 ring-surface"></div>
+<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-xl bg-outline ring-4 ring-surface"></div>
 <p class="font-label-caps text-outline mb-1 uppercase">Yesterday</p>
 <p class="font-body-sm text-on-surface font-medium">Application Submitted</p>
 <p class="font-body-sm text-on-surface-variant">Project Lead at Studio 24</p>
 </div>
 <!-- Activity 4 -->
 <div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-outline ring-4 ring-surface"></div>
+<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-xl bg-outline ring-4 ring-surface"></div>
 <p class="font-label-caps text-outline mb-1 uppercase">Oct 12</p>
 <p class="font-body-sm text-on-surface font-medium">Document Verified</p>
 <p class="font-body-sm text-on-surface-variant">Updated Portfolio Intelligence</p>
 </div>
 <!-- Activity 5 -->
 <div class="relative">
-<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-none bg-outline ring-4 ring-surface"></div>
+<div class="absolute -left-[31px] top-0 w-3 h-3 rounded-xl bg-outline ring-4 ring-surface"></div>
 <p class="font-label-caps text-outline mb-1 uppercase">Oct 11</p>
 <p class="font-body-sm text-on-surface font-medium">Invitation Received</p>
 <p class="font-body-sm text-on-surface-variant">Exclusive Design Circle Networking</p>
 </div>
 </div>
 <!-- Summary Card -->
-<div class="mt-md bg-primary p-md rounded-none text-on-primary border-2 border-on-surface boxy-shadow-sm">
+<div class="mt-md bg-primary p-md rounded-xl text-on-primary border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300">
 <p class="font-label-caps opacity-80 uppercase tracking-widest mb-2">Weekly Summary</p>
 <div class="flex flex-col lg:flex-row justify-between lg:items-end gap-4">
 <div>
@@ -427,7 +431,7 @@
 </div>
 </main>
 <!-- SideNavBar (Right Context Panel) -->
-<aside class="hidden lg:flex fixed right-0 top-0 h-full w-80 z-30 flex flex-col bg-surface-container-low dark:bg-surface-container border-l-2 border-on-surface pt-20">
+<aside class="hidden lg:flex fixed right-0 top-0 h-full w-80 z-30 flex flex-col bg-surface-container-low dark:bg-surface-container border-l border-outline-variant pt-20">
 <div class="flex flex-col h-full p-md">
 <div class="mb-md">
 <p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-1">Intelligence Panel</p>
@@ -436,7 +440,7 @@
 
 <div class="space-y-md overflow-y-auto pr-xs">
 
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.4s;">
+<div class="p-md rounded-xl bg-surface border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.4s;">
 
 <div class="flex items-center gap-2 mb-xs text-primary">
 <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
@@ -447,7 +451,7 @@
 
 
 <!-- Insight 2: Alerts -->
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer border-l-8 border-l-tertiary" style="animation-delay: 0.45s;">
+<div class="p-md rounded-xl bg-surface border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer border-l-8 border-l-tertiary" style="animation-delay: 0.45s;">
 
 <div class="flex items-center gap-2 mb-xs text-on-tertiary-container">
 <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">warning</span>
@@ -458,19 +462,19 @@
 
 
 <!-- Insight 3: Insights -->
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.5s;">
+<div class="p-md rounded-xl bg-surface border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.5s;">
 
 <div class="flex items-center gap-2 mb-xs text-primary">
 <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">analytics</span>
 <span class="font-body-sm font-bold">Market Insights</span>
 </div>
-<img alt="Data trend" class="w-full h-24 object-cover rounded-none mb-sm border border-outline-variant" data-alt="A clean, minimalist data visualization showing a line graph with an upward trend. The chart is rendered in a sophisticated dark indigo and emerald green palette against a pristine white background. The lighting is bright and even, conveying a sense of clarity, professional intelligence, and successful performance metrics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfMFzqvpSLgw1tyaqPJbSwT8Py6XHBCvjA72m1dCYbPg2PyrpWGDVivENxNpTOTHaGqIRFBr_5hQPvJsFeDflGUDgQAVgrs-7UxAe2d1xvVqTuh8U0cD7zOrRtm4TirKpV3a0MUCVhZgdpsov8wjltNoID30dgsz5io25z9tN10Ra5obbQ0f8zGVB7l_DoCj3e4ySaQOr7RfwgTwwhktuDc-AZWRBAfHxuOUd1hpNlxnrPyHlrj2vZfhPZuC3jL1yA6TnhxhCqznE"/>
+<img alt="Data trend" class="w-full h-24 object-cover rounded-xl mb-sm border border-outline-variant" data-alt="A clean, minimalist data visualization showing a line graph with an upward trend. The chart is rendered in a sophisticated dark indigo and emerald green palette against a pristine white background. The lighting is bright and even, conveying a sense of clarity, professional intelligence, and successful performance metrics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfMFzqvpSLgw1tyaqPJbSwT8Py6XHBCvjA72m1dCYbPg2PyrpWGDVivENxNpTOTHaGqIRFBr_5hQPvJsFeDflGUDgQAVgrs-7UxAe2d1xvVqTuh8U0cD7zOrRtm4TirKpV3a0MUCVhZgdpsov8wjltNoID30dgsz5io25z9tN10Ra5obbQ0f8zGVB7l_DoCj3e4ySaQOr7RfwgTwwhktuDc-AZWRBAfHxuOUd1hpNlxnrPyHlrj2vZfhPZuC3jL1yA6TnhxhCqznE"/>
 <p class="font-body-sm text-on-surface-variant">Skills in 'Product Strategy' are up 12% in demand this month.</p>
 </div>
 
 
 <!-- Insight 4: History -->
-<div class="p-md rounded-none bg-surface-container-highest border-2 border-on-surface boxy-shadow-sm hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.55s;">
+<div class="p-md rounded-xl bg-surface border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer" style="animation-delay: 0.55s;">
 
 <div class="flex items-center gap-2 mb-xs text-on-surface-variant">
 <span class="material-symbols-outlined text-body-md">history</span>
@@ -483,7 +487,7 @@
 </div>
 <!-- Context Footer -->
 <div class="mt-auto pt-md border-t border-outline-variant">
-<button class="w-full py-sm bg-primary text-on-primary border-2 border-on-surface font-label-caps rounded-none boxy-shadow-sm hover:translate-y-[-2px] transition-all btn-pop">
+<button class="w-full py-sm bg-primary text-on-primary border border-outline-variant font-label-caps rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">
                     Download Intelligence Report
                 </button>
 </div>
@@ -492,7 +496,7 @@
 </aside>
 
 <!-- Mobile Top Navigation -->
-<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-on-surface flex justify-around items-center h-16 boxy-shadow">
+<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-outline-variant flex justify-around items-center h-16 shadow hover:shadow-lg transition-shadow duration-300">
 
 <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
 <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
@@ -510,9 +514,13 @@
 <span class="material-symbols-outlined text-[20px]">storefront</span>
 <span class="text-[10px] font-black uppercase tracking-tighter">Market</span>
 </a>
-<a href="applications.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="applications.html">
 <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
 <span class="text-[10px] font-black uppercase tracking-tighter">Apps</span>
+</a>
+<a href="messages.html" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Chat</span>
 </a>
 </nav>
 
@@ -523,11 +531,115 @@
 
 
 
-<button class="bg-primary text-on-primary border-2 md:border-4 border-on-surface w-12 h-12 md:w-16 md:h-16 rounded-none flex items-center justify-center boxy-shadow hover:translate-y-[-4px] transition-all btn-pop group">
+<button class="bg-primary text-on-primary border-2 md:border border-outline-variant w-12 h-12 md:w-16 md:h-16 rounded-xl flex items-center justify-center shadow hover:shadow-lg transition-shadow duration-300 hover:-translate-y-1 hover:scale-[1.02] transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] group">
 <span class="material-symbols-outlined text-xl md:text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
 </button>
 </div>
-</body></html>
+
+<script>
+    const API_BASE = '/api';
+    const token = localStorage.getItem('token');
+    if(!token) window.location.href='login.html';
+
+    async function loadDashboard() {
+        try {
+            // Load Jobs (Priority Opportunities)
+            const jobsRes = await fetch(`${API_BASE}/jobs`);
+            if (jobsRes.ok) {
+                const jobs = await jobsRes.json();
+                const grid = document.querySelector('section .grid');
+                if (grid && jobs.length > 0) {
+                    grid.innerHTML = ''; // clear static
+                    jobs.slice(0,4).forEach(job => {
+                        grid.innerHTML += `
+                            <div class="animate-slide-in">
+                                <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-3 shadow-sm hover:shadow-md transition-shadow duration-300 group cursor-pointer" onclick="window.location.href='job-detail.html?id=${job.id}'">
+                                    <div class="flex justify-between mb-2 gap-2">
+                                        <div class="flex gap-3">
+                                            <div class="w-10 h-10 rounded-xl border border-outline-variant bg-surface-variant flex items-center justify-center shrink-0">
+                                                <span class="material-symbols-outlined text-primary text-xl">work</span>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-md font-bold text-primary group-hover:text-on-surface transition-colors leading-tight">${job.title}</h4>
+                                                <p class="text-[10px] text-on-surface-variant uppercase font-medium">${job.company_name} • ${job.location || 'Remote'}</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="font-stats-tabular text-md font-black text-primary">${job.salary || 'Negotiable'}</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1 mb-2">
+                                        <span class="px-1.5 py-0.5 bg-surface-container rounded-xl text-[9px] text-on-surface-variant border border-outline-variant">${job.type || 'Full-Time'}</span>
+                                    </div>
+                                    <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+                                        <div class="flex items-center gap-1">
+                                            <span class="material-symbols-outlined text-secondary text-[14px]">stars</span>
+                                            <span class="text-[10px] text-secondary font-bold">Recommended</span>
+                                        </div>
+                                        <button class="px-3 py-1 bg-primary text-on-primary text-[9px] font-black uppercase border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            }
+
+            // Load Recent Activity (Applications)
+            const appRes = await fetch(`${API_BASE}/jobs/my/applications`, { headers: { 'Authorization': 'Bearer ' + token } });
+            if (appRes.ok) {
+                const apps = await appRes.json();
+                const activityContainer = document.querySelector('aside .relative.pl-6');
+                if (activityContainer) {
+                    activityContainer.innerHTML = '';
+                    if(apps.length === 0) activityContainer.innerHTML = '<p class="text-sm text-on-surface-variant">No recent activity.</p>';
+                    apps.slice(0,5).forEach(app => {
+                        const date = new Date(app.applied_at).toLocaleDateString();
+                        activityContainer.innerHTML += `
+                            <div class="relative">
+                            <div class="absolute -left-[31px] top-0 w-3 h-3 rounded-xl bg-primary ring-4 ring-surface"></div>
+                            <p class="font-label-caps text-outline mb-1 uppercase">${date}</p>
+                            <p class="font-body-sm text-on-surface font-medium">Applied: ${app.status || 'Pending'}</p>
+                            <p class="font-body-sm text-on-surface-variant">Job ID: ${app.job_id}</p>
+                            </div>
+                        `;
+                    });
+                }
+                
+                // Update Summary Card
+                const totalApps = document.querySelector('.font-stats-tabular.text-h1');
+                if(totalApps) totalApps.textContent = apps.length;
+            }
+
+            // Load Notifications into context panel
+            const notifRes = await fetch(`${API_BASE}/notifications`, { headers: { 'Authorization': 'Bearer ' + token } });
+            if (notifRes.ok) {
+                const notifs = await notifRes.json();
+                const contextContainer = document.querySelector('.space-y-md.overflow-y-auto');
+                if (contextContainer && notifs.length > 0) {
+                    contextContainer.innerHTML = '';
+                    notifs.slice(0,4).forEach(n => {
+                        contextContainer.innerHTML += `
+                            <div class="p-md rounded-xl bg-surface border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all animate-slide-in cursor-pointer">
+                            <div class="flex items-center gap-2 mb-xs text-primary">
+                            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">notifications</span>
+                            <span class="font-body-sm font-bold">${new Date(n.created_at).toLocaleDateString()}</span>
+                            </div>
+                            <p class="font-body-sm text-on-surface-variant">${n.content}</p>
+                            </div>
+                        `;
+                    });
+                }
+            }
+        } catch (e) {
+            console.error('Error loading dashboard data', e);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadDashboard);
+</script>
+</body>
+</html>
 
 
 

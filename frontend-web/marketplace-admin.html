@@ -16,9 +16,9 @@
 <body class="bg-surface font-body-md text-on-surface hide-scrollbar overflow-x-hidden">
 
 <!-- TopAppBar -->
-<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b-2 border-on-surface flex justify-between items-center px-4 md:px-lg glass-header">
+<header class="fixed top-0 right-0 left-0 z-40 h-20 bg-surface-bright dark:bg-surface-dim border-b border-outline-variant shadow-sm flex justify-between items-center px-4 md:px-lg glass-header">
     <a href="landing.html" class="flex items-center gap-4 group">
-        <div class="w-10 h-10 bg-primary-container rounded-none flex items-center justify-center group-hover:bg-primary transition-colors">
+        <div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center group-hover:bg-primary transition-colors">
             <span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">work</span>
         </div>
         <div>
@@ -27,7 +27,7 @@
     </a>
 
     <div class="flex items-center gap-4">
-        <span class="hidden md:inline-block bg-secondary text-on-secondary px-3 py-1 font-black text-xs uppercase tracking-widest border-2 border-on-surface boxy-shadow-sm">
+        <span class="hidden md:inline-block bg-secondary text-on-secondary px-3 py-1 font-black text-xs uppercase tracking-widest border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300">
             MARKETPLACE CONSOLE
         </span>
         <button onclick="logoutUser()" class="text-on-surface-variant hover:text-red-600 transition-colors ease-in-out duration-200" title="Logout">
@@ -37,7 +37,7 @@
 </header>
 
 <!-- Mobile Navigation Header -->
-<div class="xl:hidden fixed top-20 left-0 right-0 z-40 bg-surface border-b-4 border-on-surface flex justify-around items-center h-12 boxy-shadow">
+<div class="xl:hidden fixed top-20 left-0 right-0 z-40 bg-surface border-b-4 border-outline-variant flex justify-around items-center h-12 shadow hover:shadow-lg transition-shadow duration-300">
     <span class="font-black text-xs uppercase tracking-widest text-primary">MARKETPLACE ADMIN PORTAL</span>
 </div>
 
@@ -46,17 +46,17 @@
     <div class="max-w-7xl mx-auto p-4 md:p-lg flex flex-col gap-8">
         
         <!-- Welcome Banner -->
-        <div class="bg-white border-4 border-on-surface p-6 md:p-8 boxy-shadow flex flex-col md:flex-row justify-between items-start md:items-center gap-6 animate-slide-in">
+        <div class="bg-white border border-outline-variant p-6 md:p-8 shadow hover:shadow-lg transition-shadow duration-300 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 animate-slide-in">
             <div>
                 <h1 class="text-3xl md:text-4xl font-black uppercase tracking-tighter text-on-surface">Marketplace Console</h1>
                 <p class="text-on-surface-variant text-sm font-bold mt-1 uppercase tracking-widest">Real-time Catalog & Asset Operations</p>
             </div>
             <!-- Tab Controls -->
-            <div class="flex border-2 border-on-surface bg-surface w-full md:w-auto shrink-0">
+            <div class="flex border border-outline-variant bg-surface w-full md:w-auto shrink-0">
                 <button onclick="switchTab('dashboard')" id="btn-tab-dashboard" class="flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase bg-primary text-on-primary transition-all">
                     DASHBOARD
                 </button>
-                <button onclick="switchTab('products')" id="btn-tab-products" class="flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all border-l-2 border-on-surface">
+                <button onclick="switchTab('products')" id="btn-tab-products" class="flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all border-l border-outline-variant">
                     MANAGE PRODUCTS
                 </button>
             </div>
@@ -67,32 +67,32 @@
             <!-- Stats Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Stat 1: Total Listed Assets -->
-                <div class="bg-white border-4 border-on-surface p-6 boxy-shadow-sm flex items-center justify-between">
+                <div class="bg-white border border-outline-variant p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex items-center justify-between">
                     <div>
                         <span class="text-xs font-black uppercase tracking-widest text-on-surface-variant">TOTAL ACTIVE LISTINGS</span>
                         <h2 id="stat-active-listings" class="text-4xl font-black text-primary tracking-tighter mt-1">0</h2>
                     </div>
-                    <div class="w-12 h-12 bg-primary/10 border-2 border-on-surface flex items-center justify-center">
+                    <div class="w-12 h-12 bg-primary/10 border border-outline-variant flex items-center justify-center">
                         <span class="material-symbols-outlined text-primary">storefront</span>
                     </div>
                 </div>
                 <!-- Stat 2: Total Valuation -->
-                <div class="bg-white border-4 border-on-surface p-6 boxy-shadow-sm flex items-center justify-between">
+                <div class="bg-white border border-outline-variant p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex items-center justify-between">
                     <div>
                         <span class="text-xs font-black uppercase tracking-widest text-on-surface-variant">TOTAL CATALOG VALUATION</span>
                         <h2 id="stat-valuation" class="text-4xl font-black text-primary tracking-tighter mt-1">$0.00</h2>
                     </div>
-                    <div class="w-12 h-12 bg-primary/10 border-2 border-on-surface flex items-center justify-center">
+                    <div class="w-12 h-12 bg-primary/10 border border-outline-variant flex items-center justify-center">
                         <span class="material-symbols-outlined text-primary">payments</span>
                     </div>
                 </div>
             </div>
 
             <!-- Activity Logs Section -->
-            <div class="bg-white border-4 border-on-surface p-6 boxy-shadow">
-                <div class="flex justify-between items-center border-b-2 border-on-surface pb-4 mb-4">
+            <div class="bg-white border border-outline-variant p-6 shadow hover:shadow-lg transition-shadow duration-300">
+                <div class="flex justify-between items-center border-b border-outline-variant shadow-sm pb-4 mb-4">
                     <h3 class="font-black text-lg uppercase tracking-tight">Marketplace Operations Log</h3>
-                    <span class="w-2.5 h-2.5 bg-green-500 rounded-none border border-on-surface animate-pulse"></span>
+                    <span class="w-2.5 h-2.5 bg-green-500 rounded-xl border border-outline-variant animate-pulse"></span>
                 </div>
                 <div id="simulated-logs" class="font-mono text-xs text-on-surface-variant space-y-2 max-h-60 overflow-y-auto">
                     <div>[INFO] System initialized. Waiting for user actions...</div>
@@ -104,8 +104,8 @@
         <div id="tab-products" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-slide-in">
             
             <!-- Left Panel: Create Listing Form -->
-            <div class="lg:col-span-5 bg-white border-4 border-on-surface p-6 md:p-8 boxy-shadow space-y-6">
-                <div class="border-b-2 border-on-surface pb-4">
+            <div class="lg:col-span-5 bg-white border border-outline-variant p-6 md:p-8 shadow hover:shadow-lg transition-shadow duration-300 space-y-6">
+                <div class="border-b border-outline-variant shadow-sm pb-4">
                     <h3 class="font-black text-xl uppercase tracking-tight">List New Asset</h3>
                     <p class="text-xs text-on-surface-variant mt-1">Publish a premium asset to the public marketplace</p>
                 </div>
@@ -113,21 +113,21 @@
                 <form id="create-product-form" class="space-y-5" enctype="multipart/form-data">
                     <div>
                         <label class="block text-xs font-black uppercase tracking-widest mb-2">Asset Title</label>
-                        <input type="text" id="p-title" required class="w-full border-2 border-on-surface p-3 text-sm font-medium bg-surface focus:ring-0" placeholder="e.g. MacBook Pro M3 Max">
+                        <input type="text" id="p-title" required class="w-full border border-outline-variant p-3 text-sm font-medium bg-surface focus:ring-0" placeholder="e.g. MacBook Pro M3 Max">
                     </div>
                     <div>
                         <label class="block text-xs font-black uppercase tracking-widest mb-2">Price (USD)</label>
-                        <input type="number" step="0.01" id="p-price" required class="w-full border-2 border-on-surface p-3 text-sm font-medium bg-surface focus:ring-0" placeholder="e.g. 2499.00">
+                        <input type="number" step="0.01" id="p-price" required class="w-full border border-outline-variant p-3 text-sm font-medium bg-surface focus:ring-0" placeholder="e.g. 2499.00">
                     </div>
                     <div>
                         <label class="block text-xs font-black uppercase tracking-widest mb-2">Address / Region</label>
-                        <input type="text" id="p-address" required class="w-full border-2 border-on-surface p-3 text-sm font-medium bg-surface focus:ring-0" placeholder="e.g. Mogadishu, Somalia">
+                        <input type="text" id="p-address" required class="w-full border border-outline-variant p-3 text-sm font-medium bg-surface focus:ring-0" placeholder="e.g. Mogadishu, Somalia">
                     </div>
 
                     <!-- Image Upload Zone -->
                     <div>
                         <label class="block text-xs font-black uppercase tracking-widest mb-2">Product Images</label>
-                        <div id="drop-zone" class="relative border-4 border-dashed border-on-surface/30 bg-surface p-6 text-center cursor-pointer hover:border-primary hover:bg-primary/5 transition-all group">
+                        <div id="drop-zone" class="relative border border-dashed border-outline-variant/30 bg-surface p-6 text-center cursor-pointer hover:border-primary hover:bg-primary/5 transition-all group">
                             <input type="file" id="p-images" name="images" multiple accept="image/jpeg,image/png,image/webp,image/gif" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
                             <div class="flex flex-col items-center gap-3 pointer-events-none">
                                 <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">cloud_upload</span>
@@ -143,18 +143,18 @@
 
                     <div>
                         <label class="block text-xs font-black uppercase tracking-widest mb-2">Full Specifications / Description</label>
-                        <textarea id="p-description" required rows="4" class="w-full border-2 border-on-surface p-3 text-xs font-medium bg-surface focus:ring-0" placeholder="Describe the physical condition, specifications, and accessories..."></textarea>
+                        <textarea id="p-description" required rows="4" class="w-full border border-outline-variant p-3 text-xs font-medium bg-surface focus:ring-0" placeholder="Describe the physical condition, specifications, and accessories..."></textarea>
                     </div>
 
-                    <button type="submit" id="submit-btn" class="w-full bg-primary text-on-primary border-4 border-on-surface py-4 font-black uppercase tracking-widest text-sm boxy-shadow-sm hover:translate-y-[-2px] hover:bg-on-surface hover:text-white transition-all">
+                    <button type="submit" id="submit-btn" class="w-full bg-primary text-on-primary border border-outline-variant py-4 font-black uppercase tracking-widest text-sm shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] hover:bg-on-surface hover:text-white transition-all">
                         DEPLOY LISTING TO MARKETPLACE
                     </button>
                 </form>
             </div>
 
             <!-- Right Panel: Active Catalog Database -->
-            <div class="lg:col-span-7 bg-white border-4 border-on-surface p-6 md:p-8 boxy-shadow space-y-6">
-                <div class="border-b-2 border-on-surface pb-4">
+            <div class="lg:col-span-7 bg-white border border-outline-variant p-6 md:p-8 shadow hover:shadow-lg transition-shadow duration-300 space-y-6">
+                <div class="border-b border-outline-variant shadow-sm pb-4">
                     <h3 class="font-black text-xl uppercase tracking-tight">Active Listings Catalog</h3>
                     <p class="text-xs text-on-surface-variant mt-1">Real-time product database with uploaded images</p>
                 </div>
@@ -162,7 +162,7 @@
                 <!-- Desktop Table View -->
                 <div class="hidden md:block overflow-x-auto">
                     <table class="w-full text-left border-collapse">
-                        <thead class="bg-surface-container-low border-b-2 border-on-surface">
+                        <thead class="bg-surface-container-low border-b border-outline-variant shadow-sm">
                             <tr>
                                 <th class="p-3 font-black uppercase text-[10px] tracking-widest text-on-surface-variant">Image</th>
                                 <th class="p-3 font-black uppercase text-[10px] tracking-widest text-on-surface-variant">Asset Title</th>
@@ -245,7 +245,7 @@
 
         selectedFiles.forEach((file, index) => {
             const wrapper = document.createElement('div');
-            wrapper.className = 'relative group border-2 border-on-surface overflow-hidden bg-surface-container-low aspect-square';
+            wrapper.className = 'relative group border border-outline-variant overflow-hidden bg-surface-container-low aspect-square';
 
             const img = document.createElement('img');
             img.className = 'w-full h-full object-cover';
@@ -253,7 +253,7 @@
 
             const removeBtn = document.createElement('button');
             removeBtn.type = 'button';
-            removeBtn.className = 'absolute top-1 right-1 w-6 h-6 bg-red-500 text-white flex items-center justify-center text-xs font-black opacity-0 group-hover:opacity-100 transition-opacity border border-on-surface';
+            removeBtn.className = 'absolute top-1 right-1 w-6 h-6 bg-red-500 text-white flex items-center justify-center text-xs font-black opacity-0 group-hover:opacity-100 transition-opacity border border-outline-variant';
             removeBtn.innerHTML = '✕';
             removeBtn.onclick = () => {
                 selectedFiles.splice(index, 1);
@@ -290,10 +290,10 @@
 
         if (tab === 'dashboard') {
             btnDash.className = "flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase bg-primary text-on-primary transition-all";
-            btnProd.className = "flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all border-l-2 border-on-surface";
+            btnProd.className = "flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all border-l border-outline-variant";
         } else {
             btnDash.className = "flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase hover:bg-surface-container-high transition-all";
-            btnProd.className = "flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase bg-primary text-on-primary transition-all border-l-2 border-on-surface";
+            btnProd.className = "flex-1 md:flex-none px-6 py-3 font-black text-[10px] tracking-widest uppercase bg-primary text-on-primary transition-all border-l border-outline-variant";
             loadAdminProducts();
         }
     }
@@ -359,7 +359,7 @@
                 tr.className = 'hover:bg-surface-container-low/50';
                 tr.innerHTML = `
                     <td class="p-3">
-                        <div class="w-14 h-14 border-2 border-on-surface overflow-hidden bg-surface-container-low">
+                        <div class="w-14 h-14 border border-outline-variant overflow-hidden bg-surface-container-low">
                             <img class="w-full h-full object-cover" src="${thumbUrl}" onerror="this.src='assets/img/cover.png'" />
                         </div>
                     </td>
@@ -381,7 +381,7 @@
                 const card = document.createElement('div');
                 card.className = 'p-4 flex gap-4 bg-surface';
                 card.innerHTML = `
-                    <div class="w-20 h-20 shrink-0 border-2 border-on-surface overflow-hidden bg-surface-container-low">
+                    <div class="w-20 h-20 shrink-0 border border-outline-variant overflow-hidden bg-surface-container-low">
                         <img class="w-full h-full object-cover" src="${thumbUrl}" onerror="this.src='assets/img/cover.png'" />
                     </div>
                     <div class="flex-1 flex flex-col justify-between">

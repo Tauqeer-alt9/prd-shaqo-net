@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shaqonet - Insights Dashboard</title>
+<script src="https://cdn.tailwindcss.com\?plugins=forms,container-queries"></script>
+    <script src="tailwind-config.js"></script>
+    
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<link rel="stylesheet" href="style.css">
+    <script src="guard.js"></script>
+</head>
+<body class="font-body-md text-on-surface bg-background antialiased overflow-x-hidden">
+
+<!-- Main Content Area -->
+<main class="h-screen w-screen flex flex-col p-4 md:p-6 bg-background overflow-hidden">
+    
+    <div class="flex items-center gap-4 mb-4 shrink-0">
+        <a href="index.html" class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/50 flex items-center justify-center text-on-surface hover:bg-primary hover:text-white transition-all shadow-sm">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <h1 class="font-h1 text-2xl font-black text-primary m-0 uppercase tracking-tighter">Messages</h1>
+    </div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-0 bg-white shadow-xl flex-grow rounded-3xl overflow-hidden border border-outline-variant/30">
+    <div class="md:col-span-1 border-r border-outline-variant/30 bg-surface-container-lowest p-2 overflow-y-auto" id="msg-list">
+        Loading conversations...
+    </div>
+    <div class="md:col-span-2 flex flex-col h-full hidden bg-surface" id="msg-window">
+        <div class="border-b border-outline-variant/30 shadow-sm px-6 py-4 bg-surface/80 backdrop-blur-md z-10 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-lg shrink-0" id="chat-avatar"></div>
+                <h3 class="font-black text-lg text-on-surface tracking-tight" id="chat-title">User Name</h3>
+            </div>
+        </div>
+        <div id="msg-history" class="flex-grow overflow-y-auto p-6 space-y-4 bg-surface-container-lowest/50"></div>
+        <div class="p-4 bg-surface border-t border-outline-variant/30">
+            <div class="flex gap-3 max-w-4xl mx-auto items-center relative">
+                <button type="button" onclick="toggleEmojiPicker()" class="text-on-surface-variant hover:text-primary transition-colors shrink-0">
+                    <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 0;">sentiment_satisfied</span>
+                </button>
+                <div id="emoji-picker" class="hidden absolute bottom-16 left-0 bg-surface shadow-2xl rounded-2xl border border-outline-variant/30 p-3 grid grid-cols-6 gap-2 z-50"></div>
+                
+                <input type="text" id="msg-input" onkeypress="if(event.key === 'Enter') sendMsg()" class="flex-grow border-none focus:ring-2 focus:ring-primary/50 p-4 text-sm bg-surface-container-lowest rounded-full shadow-inner" placeholder="Type a message...">
+                <button onclick="sendMsg()" class="bg-primary text-white w-12 h-12 flex items-center justify-center shadow-md hover:shadow-lg hover:-translate-y-1 transition-all shrink-0" style="border-radius: 50%;">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    // XSS Protection
+    function esc(str) {
+        if(!str) return '';
+        return str.toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    let activeUser = null;
+    const token = localStorage.getItem('token');
+    
+    async function loadConversations() {
+        const res = await fetch('/api/messages/conversations', { headers: { 'Authorization': 'Bearer '+token } });
+        const users = await res.json();
+        const list = document.getElementById('msg-list');
+        if(!users.length) { list.innerHTML = '<p class="text-sm">No conversations found.</p>'; return; }
+        list.innerHTML = users.map(u => `
+            <div class="flex items-center gap-4 p-3 rounded-2xl cursor-pointer mb-1 transition-all duration-200 ${u.unread>0?'bg-primary-container text-on-primary-container':'hover:bg-surface-container-low text-on-surface'}" onclick="openChat(${esc(u.id)}, '${esc(u.name)}')">
+                <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-lg shrink-0">
+                    ${esc(u.name).charAt(0).toUpperCase()}
+                </div>
+                <div class="flex-grow overflow-hidden">
+                    <div class="flex justify-between items-baseline mb-1">
+                        <h4 class="font-bold truncate text-sm">${esc(u.name)}</h4>
+                        ${u.unread>0 ? `<span class="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0">${esc(u.unread)}</span>` : ''}
+                    </div>
+                    <p class="text-xs truncate opacity-70">${u.last_message ? u.last_message.message : 'No messages yet'}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    let pollInterval = null;
+
+    async function openChat(id, name) {
+        activeUser = id;
+        document.getElementById('msg-window').classList.remove('hidden');
+        document.getElementById('chat-title').innerText = name;
+        document.getElementById('chat-avatar').innerText = name.charAt(0).toUpperCase();
+        if(pollInterval) clearInterval(pollInterval);
+        await fetchAndRenderMessages();
+        pollInterval = setInterval(fetchAndRenderMessages, 2000);
+    }
+    
+    async function fetchAndRenderMessages() {
+        if(!activeUser) return;
+        const res = await fetch(`/api/messages/${esc(activeUser)}`, { headers: { 'Authorization': 'Bearer '+token } });
+        const msgs = await res.json();
+        
+        const unreadMsgs = msgs.filter(m => m.sender_id == activeUser && !m.read_status);
+        if(unreadMsgs.length > 0) {
+            await Promise.all(unreadMsgs.map(m => 
+                fetch(`/api/messages/${esc(m.id)}/read`, { method: 'PUT', headers: { 'Authorization': 'Bearer '+token } })
+            ));
+            loadConversations();
+        }
+        
+        const history = document.getElementById('msg-history');
+        const isScrolledToBottom = history.scrollHeight - history.clientHeight <= history.scrollTop + 50 || history.innerHTML === '';
+
+        const newHTML = msgs.map(m => {
+            const isMe = m.sender_id != activeUser;
+            const tick = isMe ? (m.read_status ? '<span class="material-symbols-outlined text-[14px] text-black ml-1">done_all</span>' : '<span class="material-symbols-outlined text-[14px] opacity-50 ml-1">check</span>') : '';
+            const isDeleted = m.is_deleted;
+            
+            let actions = '';
+            if(isMe && !isDeleted) {
+                const encodedMsg = encodeURIComponent(m.message);
+                actions = `
+                <div class="hidden group-hover:flex items-center gap-2 px-2 transition-all">
+                    <button onclick="editMsg(${m.id}, '${encodedMsg}')" class="text-xs text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+                    <button onclick="deleteMsg(${m.id})" class="text-xs text-on-surface-variant hover:text-red-500"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                </div>
+                `;
+            }
+            
+            const editedLabel = m.is_edited && !isDeleted ? '<span class="text-[9px] opacity-70 ml-2 italic">Edited</span>' : '';
+            
+            return `
+            <div class="w-full flex ${isMe ? 'justify-end' : 'justify-start'} animate-slide-in group">
+                ${isMe ? actions : ''}
+                <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} max-w-[75%]">
+                    <div class="px-5 py-3 shadow-sm ${isMe ? 'bg-primary text-white rounded-2xl rounded-tr-sm' : 'bg-white border border-outline-variant/30 text-on-surface rounded-2xl rounded-tl-sm'} ${isDeleted ? 'opacity-50 italic' : ''}">
+                        <p class="text-sm leading-relaxed">${esc(m.message)}</p>
+                    </div>
+                    <div class="flex items-center mt-1 px-1">
+                        <span class="text-[10px] opacity-50 font-medium">${new Date(m.created_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                        ${editedLabel}
+                        ${tick}
+                    </div>
+                </div>
+                ${!isMe ? actions : ''}
+            </div>`;
+        }).join('');
+
+        if (history.innerHTML !== newHTML) {
+            history.innerHTML = newHTML;
+            if (isScrolledToBottom) {
+                history.scrollTop = history.scrollHeight;
+            }
+        }
+    }
+
+    async function sendMsg() {
+        const input = document.getElementById('msg-input');
+        if(!input.value.trim() || !activeUser) return;
+        await fetch('/api/messages/send', {
+            method: 'POST', headers: { 'Authorization': 'Bearer '+token, 'Content-Type': 'application/json' },
+            body: JSON.stringify({receiver_id: activeUser, message: input.value})
+        });
+        input.value = '';
+        openChat(activeUser, document.getElementById('chat-title').innerText);
+    }
+
+    async function editMsg(id, encodedOldText) {
+        const oldText = decodeURIComponent(encodedOldText);
+        const newText = prompt("Edit message:", oldText);
+        if(newText && newText.trim() !== oldText) {
+            const res = await fetch(`/api/messages/${id}`, {
+                method: 'PUT', headers: { 'Authorization': 'Bearer '+token, 'Content-Type': 'application/json' },
+                body: JSON.stringify({message: newText})
+            });
+            const data = await res.json();
+            if(data.error) alert(data.error);
+            else fetchAndRenderMessages();
+        }
+    }
+
+    async function deleteMsg(id) {
+        if(confirm("Delete this message for everyone?")) {
+            const res = await fetch(`/api/messages/${id}`, {
+                method: 'DELETE', headers: { 'Authorization': 'Bearer '+token }
+            });
+            const data = await res.json();
+            if(data.error) alert(data.error);
+            else fetchAndRenderMessages();
+        }
+    }
+
+    const emojis = ['😀','😂','🥰','😎','🤔','😭','👍','🙏','🔥','🎉','❤️','✨','🙌','💯','👀','🚀','💡','💼'];
+    function toggleEmojiPicker() {
+        const picker = document.getElementById('emoji-picker');
+        if(picker.classList.contains('hidden')) {
+            picker.innerHTML = emojis.map(e => `<button type="button" onclick="insertEmoji('${e}')" class="text-2xl hover:bg-surface-variant rounded-xl p-1 transition-colors">${e}</button>`).join('');
+            picker.classList.remove('hidden');
+        } else {
+            picker.classList.add('hidden');
+        }
+    }
+    function insertEmoji(e) {
+        const input = document.getElementById('msg-input');
+        input.value += e;
+        input.focus();
+        document.getElementById('emoji-picker').classList.add('hidden');
+    }
+
+    
+    // Check if redirecting from profile
+    const urlParams = new URLSearchParams(window.location.search);
+    const initChat = urlParams.get('uid');
+    const initName = urlParams.get('uname');
+    if(initChat && initName) openChat(initChat, initName);
+    
+    document.addEventListener('DOMContentLoaded', loadConversations);
+</script>
+
+</main>
+<!-- SideNavBar (Right Context Panel) -->
+
+
+<!-- Mobile Top Navigation -->
+<nav class="xl:hidden fixed top-20 left-0 right-0 z-50 bg-surface border-b-4 border-outline-variant flex justify-around items-center h-16 shadow hover:shadow-lg transition-shadow duration-300">
+<a href="employer-dashboard.html" class="flex flex-col items-center justify-center w-full h-full text-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Dash</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Talent</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Jobs</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Hires</span>
+</a>
+<a href="#" class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Insights</span>
+</a>
+</nav>
+
+
+
+<script>
+    // XSS Protection
+    function esc(str) {
+        if(!str) return '';
+        return str.toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        if (user.name) {
+            const firstName = user.name.split(' ')[0] || user.name;
+            const greetingElement = document.querySelector('.font-h1.text-h1');
+            if (greetingElement) {
+                greetingElement.textContent = `Welcome, ${esc(firstName)}.`;
+            }
+        }
+        
+        loadDashboardStats();
+        loadCandidatesFeed();
+    });
+
+    async function loadDashboardStats() {
+        try {
+            const token = localStorage.getItem('token');
+            const res = await fetch('/api/recruiter/dashboard', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const stats = await res.json();
+            
+            if (res.ok) {
+                document.getElementById('stat-active-jobs').textContent = stats.active_jobs || 0;
+                document.getElementById('stat-total-applicants').textContent = stats.total_applicants || 0;
+                document.getElementById('stat-interviews').textContent = stats.interviews || 0;
+                document.getElementById('stat-hires').textContent = stats.hires || 0;
+            }
+        } catch(e) {
+            console.error("Failed to load dashboard stats", e);
+        }
+    }
+
+    async function loadCandidatesFeed() {
+        const feed = document.getElementById('candidates-feed');
+        try {
+            const token = localStorage.getItem('token');
+            const res = await fetch('/api/recruiter/applicants', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const candidates = await res.json();
+            
+            if (!candidates || !candidates.length) {
+                feed.innerHTML = '<div class="col-span-2 text-center py-10 text-on-surface-variant text-xs font-bold">No candidates available right now. Check back soon.</div>';
+                return;
+            }
+            
+            feed.innerHTML = candidates.map((cand, i) => {
+                const delay = (i * 0.05).toFixed(2);
+                const name = cand.name || 'Anonymous User';
+                const avatar = cand.resume_url || 'assets/img/profile_icon.jpg'; // just using avatar for now
+                const job_title = cand.job_title || 'General Application';
+                const status = cand.status || 'Applied';
+                const appId = cand.application_id;
+                
+                return `
+                <div class="animate-slide-in" style="animation-delay:${esc(delay)}s;" id="app-card-${esc(appId)}">
+                    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow duration-300 group hover:border-primary transition-colors h-full flex flex-col">
+                        <div class="flex justify-between mb-3 gap-2">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-xl border border-outline-variant overflow-hidden bg-surface-variant shrink-0">
+                                    <img src="${esc(avatar)}" onerror="this.src='assets/img/profile_icon.jpg'" alt="Candidate Avatar" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300">
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-black text-primary group-hover:text-on-surface transition-colors leading-tight uppercase tracking-tight">${esc(name)}</h4>
+                                    <p class="text-xs text-on-surface-variant uppercase font-bold tracking-wider">Applied for: <span class="text-on-surface">${esc(job_title)}</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-4 flex-grow">
+                            <p class="text-sm font-medium text-on-surface line-clamp-2">Location: ${cand.location || 'Not specified'}</p>
+                            <p class="text-xs text-on-surface-variant mt-1">Applied: ${new Date(cand.applied_at).toLocaleDateString()}</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between pt-3 border-t-2 border-outline-variant gap-3">
+                            <div class="flex items-center gap-2">
+                                <select onchange="updateApplicationStatus(${esc(appId)}, this.value)" class="text-xs font-black uppercase tracking-widest border border-outline-variant bg-surface px-2 py-1 focus:ring-0 focus:border-primary">
+                                    <option value="Applied" ${status==='Applied'?'selected':''}>Applied</option>
+                                    <option value="Under Review" ${status==='Under Review'?'selected':''}>Under Review</option>
+                                    <option value="Shortlisted" ${status==='Shortlisted'?'selected':''}>Shortlisted</option>
+                                    <option value="Rejected" ${status==='Rejected'?'selected':''}>Rejected</option>
+                                </select>
+                            </div>
+                            <button class="px-4 py-2 bg-primary text-on-primary text-[10px] font-black uppercase tracking-widest border border-outline-variant shadow-sm hover:shadow-md transition-shadow duration-300 hover:translate-y-[-2px] transition-all btn-pop rounded-full shadow-md hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">View Resume</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        } catch(e) {
+            feed.innerHTML = '<div class="col-span-2 text-center py-10 text-red-500 text-xs font-bold">Could not load candidates. Please try again.</div>';
+        }
+    }
+
+    async function updateApplicationStatus(appId, newStatus) {
+        try {
+            const token = localStorage.getItem('token');
+            const res = await fetch(`/api/recruiter/applications/${esc(appId)}/status`, {
+                method: 'PUT',
+                headers: { 
+                    'Authorization': 'Bearer ' + token,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status: newStatus })
+            });
+            if (!res.ok) {
+                alert("Failed to update status.");
+            } else {
+                loadDashboardStats(); // Refresh stats on status update
+            }
+        } catch(e) {
+            console.error(e);
+            alert("Error updating status.");
+        }
+    }
+</script>
+</body></html>
+
+
+
+
+
+
+
+

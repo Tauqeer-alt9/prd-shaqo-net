@@ -3,13 +3,16 @@
     const publicPages = ['landing.html', 'features.html', 'about.html', 'login.html', 'signup.html'];
 
     // Pages only Super Admin (role_id=1) can access
-    const adminOnlyPages = ['admin.html'];
+    const adminOnlyPages = ['admin.html', 'admin-user-dash.html', 'admin-jobs-board.html', 'admin-tenders.html'];
 
     // Pages only Staff (role_id=2) can access
     const staffOnlyPages = ['staff.html'];
 
     // Pages only Marketplace Admin (role_id=5) and Super Admin (role_id=1) can access
     const marketplaceAdminPages = ['marketplace-admin.html'];
+
+    // Pages only Employers (role_id=3) can access
+    const employerOnlyPages = ['employer-dashboard.html', 'post-job.html'];
 
     const path = window.location.pathname;
     let page = path.split('/').pop() || '';
@@ -43,6 +46,7 @@
         if (roleId === 1) window.location.replace('admin.html');
         else if (roleId === 2) window.location.replace('staff.html');
         else if (roleId === 5) window.location.replace('marketplace-admin.html');
+        else if (roleId === 3) window.location.replace('employer-dashboard.html');
         else window.location.replace('index.html');
         return;
     }
@@ -70,6 +74,13 @@
         if (marketplaceAdminPages.includes(page) && roleId !== 5 && roleId !== 1) {
             console.warn('[GUARD] Unauthorized access to marketplace admin page — role:', roleId);
             window.location.replace('login.html');
+            return;
+        }
+
+        // Non-employers trying to access employer pages → kick out
+        if (employerOnlyPages.includes(page) && roleId !== 3 && roleId !== 1) {
+            console.warn('[GUARD] Unauthorized access to employer page — role:', roleId);
+            window.location.replace('index.html');
             return;
         }
     }
